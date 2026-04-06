@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Clothify Premium</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ══════════════════════════════════════════
+           DESIGN TOKENS — matches products.html
+        ══════════════════════════════════════════ */
+        :root {
+            --ink:        #0d0d0d;
+            --ink-mid:    #2a2a2a;
+            --ink-soft:   #6b6b6b;
+            --cream:      #faf8f4;
+            --cream-mid:  #f0ece4;
+            --cream-deep: #e4dfd5;
+            --gold:       #c9a84c;
+            --gold-light: #e8d5a3;
+            --white:      #ffffff;
+            --border:     rgba(0,0,0,0.08);
+            --success:    #2e7d52;
+            --warning:    #b8860b;
+            --danger:     #b91c1c;
+            --info:       #1e6f8e;
+            --success-bg: rgba(46,125,82,0.08);
+            --warning-bg: rgba(184,134,11,0.08);
+            --danger-bg:  rgba(185,28,28,0.08);
+            --info-bg:    rgba(30,111,142,0.08);
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--ink);
+            overflow-x: hidden;
+        }
+        h1,h2,h3,h4,h5,h6 { font-family: 'Cormorant Garamond', serif; font-weight: 600; }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: var(--cream); }
+        ::-webkit-scrollbar-thumb { background: var(--cream-deep); border-radius: 99px; }
+
+        /* ── ANNOUNCEMENT BAR ── */
+        .ann-bar {
+            background: var(--ink);
+            color: rgba(255,255,255,0.75);
+            font-size: 0.68rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            padding: 8px 0;
+            overflow: hidden;
+        }
+        .marquee-track {
+            display: flex;
+            white-space: nowrap;
+            animation: marquee 30s linear infinite;
+        }
+        .marquee-track span { padding: 0 2.5rem; flex-shrink: 0; }
+        .marquee-track span::after { content: '·'; margin-left: 2.5rem; color: var(--gold); }
+        @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+        /* ── NAVBAR ── */
+        .navbar-wrap {
+            position: sticky; top: 0; z-index: 1000;
+            background: rgba(250,248,244,0.95);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+            transition: box-shadow 0.3s;
+        }
+        .navbar-wrap.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,0.07); }
+        .navbar-inner {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0 2rem; height: 68px;
+            max-width: 1400px; margin: 0 auto;
+        }
+        .brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.65rem; font-weight: 700;
+            letter-spacing: 0.18em; color: var(--ink); text-decoration: none;
+        }
+        .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+        .nav-links a {
+            font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase;
+            font-weight: 500; color: var(--ink-soft); text-decoration: none;
+            transition: color 0.2s; position: relative; padding-bottom: 2px;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: 0; left: 0;
+            width: 0; height: 1px; background: var(--gold); transition: width 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active { color: var(--ink); }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-actions { display: flex; align-items: center; gap: 1.2rem; }
+        .nav-icon-btn {
+            background: none; border: none; cursor: pointer;
+            color: var(--ink-soft); font-size: 1.15rem;
+            position: relative; transition: color 0.2s;
+            display: flex; align-items: center;
+        }
+        .nav-icon-btn:hover { color: var(--ink); }
+        .cart-badge {
+            position: absolute; top: -6px; right: -8px;
+            background: var(--gold); color: white;
+            font-size: 0.6rem; font-weight: 700;
+            width: 16px; height: 16px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        /* ── LAYOUT ── */
+        .dashboard-wrap {
+            max-width: 1400px; margin: 0 auto;
+            padding: 2.5rem 2rem 5rem;
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        /* ── SIDEBAR ── */
+        .sidebar {
+            position: sticky; top: 90px;
+        }
+        .sidebar-profile {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            padding: 1.8rem 1.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        .avatar-wrap {
+            position: relative; display: inline-block; margin-bottom: 1rem;
+        }
+        .avatar {
+            width: 80px; height: 80px; border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--cream-deep);
+        }
+        .avatar-edit {
+            position: absolute; bottom: 0; right: 0;
+            width: 26px; height: 26px; border-radius: 50%;
+            background: var(--ink); color: white; border: none;
+            font-size: 0.65rem; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: background 0.2s;
+        }
+        .avatar-edit:hover { background: var(--gold); }
+        .sidebar-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.2rem; font-weight: 600; margin-bottom: 0.2rem;
+        }
+        .sidebar-email { font-size: 0.75rem; color: var(--ink-soft); margin-bottom: 0.8rem; }
+        .member-badge {
+            display: inline-block;
+            background: var(--ink);
+            color: var(--gold-light);
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border: 1px solid var(--gold);
+            border-radius: 1px;
+        }
+
+        .sidebar-nav {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            padding: 0.5rem;
+        }
+        .sidebar-nav-item {
+            display: flex; align-items: center; gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            border-radius: 2px;
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--ink-soft);
+            border: none; background: none; width: 100%;
+            text-align: left;
+            transition: all 0.2s;
+            margin-bottom: 2px;
+        }
+        .sidebar-nav-item i { font-size: 1rem; flex-shrink: 0; }
+        .sidebar-nav-item:hover { background: var(--cream); color: var(--ink); }
+        .sidebar-nav-item.active {
+            background: var(--ink); color: white;
+        }
+        .sidebar-nav-item.active i { color: var(--gold-light); }
+        .sidebar-nav-item .nav-count {
+            margin-left: auto;
+            background: var(--cream-mid);
+            color: var(--ink-soft);
+            font-size: 0.65rem;
+            padding: 1px 6px;
+            border-radius: 99px;
+        }
+        .sidebar-nav-item.active .nav-count {
+            background: rgba(255,255,255,0.15);
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* ── MAIN PANEL ── */
+        .main-panel { min-width: 0; }
+        .tab-pane { display: none; }
+        .tab-pane.active { display: block; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ── PANEL CARD ── */
+        .panel {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        .panel-header {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 1.8rem; padding-bottom: 1rem;
+            border-bottom: 1px solid var(--cream-mid);
+        }
+        .panel-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem; font-weight: 600;
+        }
+
+        /* ── BUTTONS ── */
+        .btn {
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            padding: 0.65rem 1.2rem;
+            border-radius: 2px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.75rem; font-weight: 600;
+            letter-spacing: 0.1em; text-transform: uppercase;
+            cursor: pointer; border: none; transition: all 0.22s;
+            text-decoration: none;
+        }
+        .btn-primary { background: var(--ink); color: white; }
+        .btn-primary:hover { background: var(--gold); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+        .btn-outline { background: none; color: var(--ink); border: 1.5px solid var(--border); }
+        .btn-outline:hover { border-color: var(--ink); background: var(--ink); color: white; }
+        .btn-danger-outline { background: none; color: var(--danger); border: 1.5px solid rgba(185,28,28,0.25); }
+        .btn-danger-outline:hover { background: var(--danger); color: white; border-color: var(--danger); }
+        .btn-sm { padding: 0.45rem 0.85rem; font-size: 0.68rem; }
+        .btn-gold { background: var(--gold); color: white; }
+        .btn-gold:hover { background: #b8973f; transform: translateY(-1px); }
+
+        /* ── STAT CARDS ── */
+        .stats-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .stat-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.25s;
+            position: relative; overflow: hidden;
+        }
+        .stat-card::before {
+            content: '';
+            position: absolute; bottom: 0; left: 0; right: 0;
+            height: 2px; background: var(--gold);
+            transform: scaleX(0); transition: transform 0.3s;
+        }
+        .stat-card:hover::before { transform: scaleX(1); }
+        .stat-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(0,0,0,0.07); }
+        .stat-icon { font-size: 1.5rem; color: var(--gold); margin-bottom: 0.75rem; }
+        .stat-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem; font-weight: 700; line-height: 1;
+            margin-bottom: 0.3rem;
+        }
+        .stat-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); }
+
+        /* ── PROFILE ── */
+        .profile-view-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+        .profile-field label {
+            font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+            font-weight: 600; color: var(--ink-soft); display: block; margin-bottom: 0.3rem;
+        }
+        .profile-field p { font-size: 0.9rem; font-weight: 500; color: var(--ink); }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label {
+            font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase;
+            font-weight: 600; color: var(--ink-soft); display: block; margin-bottom: 0.5rem;
+        }
+        .form-control {
+            width: 100%; padding: 0.7rem 0.9rem;
+            border: 1.5px solid var(--border); border-radius: 2px;
+            background: var(--cream); color: var(--ink);
+            font-family: 'DM Sans', sans-serif; font-size: 0.85rem;
+            outline: none; transition: border-color 0.2s;
+        }
+        .form-control:focus { border-color: var(--ink); background: white; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+        .form-actions { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
+
+        /* ── ORDER CARDS ── */
+        .order-card {
+            border: 1px solid var(--border);
+            border-radius: 2px; padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.25s;
+            background: var(--white);
+        }
+        .order-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.06); transform: translateY(-2px); }
+        .order-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem; }
+        .order-id { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 0.2rem; }
+        .order-date { font-size: 0.8rem; color: var(--ink-soft); }
+        .order-total { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; }
+        .status-badge {
+            font-size: 0.63rem; font-weight: 700; letter-spacing: 0.1em;
+            text-transform: uppercase; padding: 4px 10px; border-radius: 99px;
+        }
+        .status-delivered { background: var(--success-bg); color: var(--success); }
+        .status-shipped   { background: var(--info-bg);    color: var(--info); }
+        .status-processing{ background: var(--warning-bg); color: var(--warning); }
+        .status-cancelled { background: var(--danger-bg);  color: var(--danger); }
+        .order-products { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+        .order-product-thumb {
+            width: 60px; height: 72px; object-fit: cover;
+            border-radius: 2px; border: 1px solid var(--border);
+            transition: transform 0.2s; cursor: pointer;
+        }
+        .order-product-thumb:hover { transform: scale(1.05); }
+        .order-actions { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+        .order-search-bar { display: flex; gap: 0.8rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+        .order-search-bar .form-control { max-width: 280px; }
+        .select-control {
+            padding: 0.65rem 0.9rem;
+            border: 1.5px solid var(--border); border-radius: 2px;
+            background: var(--cream); color: var(--ink);
+            font-family: 'DM Sans', sans-serif; font-size: 0.82rem;
+            outline: none; cursor: pointer; transition: border-color 0.2s;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='7' viewBox='0 0 10 7'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236b6b6b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 10px center;
+            padding-right: 2rem;
+        }
+        .select-control:focus { border-color: var(--ink); }
+
+        /* ── WISHLIST ── */
+        .wishlist-item {
+            display: flex; align-items: center; gap: 1.2rem;
+            padding: 1.2rem 0;
+            border-bottom: 1px solid var(--cream-mid);
+            transition: padding 0.2s;
+        }
+        .wishlist-item:last-child { border-bottom: none; }
+        .wishlist-img {
+            width: 80px; height: 96px; object-fit: cover;
+            border-radius: 2px; border: 1px solid var(--border); flex-shrink: 0;
+            transition: transform 0.2s;
+        }
+        .wishlist-img:hover { transform: scale(1.04); cursor: zoom-in; }
+        .wishlist-info { flex: 1; min-width: 0; }
+        .wishlist-cat { font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 0.2rem; }
+        .wishlist-name { font-family: 'Cormorant Garamond', serif; font-size: 1.05rem; font-weight: 600; margin-bottom: 0.5rem; }
+        .wishlist-price-row { display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 0.75rem; }
+        .price-now { font-size: 1.05rem; font-weight: 700; }
+        .price-was { font-size: 0.8rem; text-decoration: line-through; color: var(--ink-soft); }
+        .disc-pill { font-size: 0.62rem; background: var(--danger-bg); color: var(--danger); padding: 2px 6px; border-radius: 99px; font-weight: 700; }
+        .out-stock { font-size: 0.72rem; color: var(--danger); font-weight: 600; }
+
+        /* ── ADDRESSES ── */
+        .addresses-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .address-card {
+            border: 1px solid var(--border); border-radius: 2px;
+            padding: 1.4rem; background: var(--white);
+            position: relative; transition: all 0.25s;
+        }
+        .address-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.06); transform: translateY(-2px); }
+        .address-card.default { border-color: var(--gold); }
+        .default-tag {
+            position: absolute; top: -1px; right: 12px;
+            background: var(--gold); color: white;
+            font-size: 0.58rem; font-weight: 700; letter-spacing: 0.1em;
+            text-transform: uppercase; padding: 3px 8px; border-radius: 0 0 3px 3px;
+        }
+        .address-name { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+        .address-text { font-size: 0.82rem; color: var(--ink-soft); line-height: 1.7; margin-bottom: 0.75rem; }
+        .address-phone { font-size: 0.78rem; font-weight: 500; color: var(--ink); margin-bottom: 0.8rem; }
+        .address-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+        /* ── PAYMENT METHODS ── */
+        .payment-card {
+            display: flex; align-items: center; gap: 1rem;
+            padding: 1.2rem 1.4rem;
+            border: 1px solid var(--border); border-radius: 2px;
+            background: var(--white); margin-bottom: 0.75rem;
+            transition: all 0.25s;
+        }
+        .payment-card:hover { box-shadow: 0 8px 20px rgba(0,0,0,0.06); transform: translateY(-2px); }
+        .payment-card.default-payment { border-color: var(--gold); }
+        .payment-icon-wrap {
+            width: 44px; height: 44px;
+            background: var(--cream-mid); border-radius: 2px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem; color: var(--ink); flex-shrink: 0;
+        }
+        .payment-info { flex: 1; }
+        .payment-name { font-size: 0.88rem; font-weight: 600; margin-bottom: 0.15rem; }
+        .payment-detail { font-size: 0.75rem; color: var(--ink-soft); }
+        .payment-actions { display: flex; gap: 0.5rem; align-items: center; }
+        .def-chip {
+            font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em;
+            text-transform: uppercase; padding: 3px 8px;
+            background: rgba(201,168,76,0.12); color: var(--gold);
+            border-radius: 99px; border: 1px solid rgba(201,168,76,0.3);
+        }
+
+        /* ── LOYALTY ── */
+        .loyalty-hero {
+            background: var(--ink); color: white;
+            border-radius: 2px; padding: 2.5rem;
+            text-align: center; margin-bottom: 1.5rem;
+            position: relative; overflow: hidden;
+        }
+        .loyalty-hero::before {
+            content: '★'; position: absolute;
+            font-size: 200px; color: rgba(255,255,255,0.02);
+            top: -40px; right: -20px; line-height: 1;
+            font-family: serif; pointer-events: none;
+        }
+        .loyalty-pts {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem; font-weight: 700; color: var(--gold-light);
+            line-height: 1; margin-bottom: 0.3rem;
+        }
+        .loyalty-label { font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.5); margin-bottom: 0.5rem; }
+        .loyalty-equiv { font-size: 0.9rem; color: rgba(255,255,255,0.65); margin-bottom: 1.5rem; }
+        .pts-table {
+            width: 100%; border-collapse: collapse; font-size: 0.82rem;
+        }
+        .pts-table th {
+            font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+            color: var(--ink-soft); font-weight: 600; padding: 0.6rem 0.8rem;
+            border-bottom: 1px solid var(--cream-mid); text-align: left;
+        }
+        .pts-table td { padding: 0.85rem 0.8rem; border-bottom: 1px solid var(--cream-mid); color: var(--ink-mid); }
+        .pts-table tr:last-child td { border-bottom: none; }
+        .pts-table tr:hover td { background: var(--cream); }
+        .pts-earned { color: var(--success); font-weight: 600; }
+        .pts-used   { color: var(--danger);  font-weight: 600; }
+        .earn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+        .earn-card {
+            display: flex; align-items: flex-start; gap: 1rem;
+            padding: 1.2rem; border: 1px solid var(--border); border-radius: 2px;
+            background: var(--white); transition: all 0.25s;
+        }
+        .earn-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+        .earn-icon { font-size: 1.5rem; color: var(--gold); flex-shrink: 0; margin-top: 2px; }
+        .earn-card h6 { font-family: 'Cormorant Garamond', serif; font-size: 1rem; margin-bottom: 0.2rem; }
+        .earn-card p { font-size: 0.78rem; color: var(--ink-soft); margin: 0; }
+
+        /* ── SETTINGS ── */
+        .settings-section { margin-bottom: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--cream-mid); }
+        .settings-section:last-child { border-bottom: none; }
+        .settings-section-title {
+            font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase;
+            font-weight: 600; color: var(--ink-soft); margin-bottom: 1.2rem;
+        }
+        .toggle-row {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 0.7rem 0; border-bottom: 1px solid var(--cream-mid);
+        }
+        .toggle-row:last-child { border-bottom: none; }
+        .toggle-label { font-size: 0.85rem; font-weight: 500; }
+        .toggle-desc { font-size: 0.75rem; color: var(--ink-soft); margin-top: 1px; }
+        .toggle-switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
+        .toggle-switch input { opacity: 0; width: 0; height: 0; }
+        .toggle-slider {
+            position: absolute; inset: 0; background: var(--cream-deep);
+            border-radius: 99px; cursor: pointer; transition: background 0.2s;
+        }
+        .toggle-slider::before {
+            content: ''; position: absolute;
+            width: 18px; height: 18px; border-radius: 50%;
+            background: white; left: 3px; top: 3px;
+            transition: transform 0.2s;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+        }
+        .toggle-switch input:checked + .toggle-slider { background: var(--ink); }
+        .toggle-switch input:checked + .toggle-slider::before { transform: translateX(20px); }
+        .danger-zone {
+            background: var(--danger-bg); border: 1px solid rgba(185,28,28,0.15);
+            border-radius: 2px; padding: 1.5rem;
+        }
+        .danger-zone p { font-size: 0.82rem; color: var(--danger); margin-bottom: 1rem; }
+
+        /* ── MODAL ── */
+        .modal-backdrop {
+            position: fixed; inset: 0;
+            background: rgba(13,13,13,0.65);
+            backdrop-filter: blur(5px);
+            z-index: 2000; display: flex;
+            align-items: center; justify-content: center;
+            padding: 2rem; opacity: 0; visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        .modal-backdrop.open { opacity: 1; visibility: visible; }
+        .modal-box {
+            background: var(--white); border-radius: 2px;
+            width: 100%; max-width: 560px;
+            max-height: 90vh; overflow-y: auto;
+            transform: translateY(20px) scale(0.97);
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+        .modal-backdrop.open .modal-box { transform: translateY(0) scale(1); }
+        .modal-header {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 1.5rem 1.8rem 1rem;
+            border-bottom: 1px solid var(--cream-mid);
+        }
+        .modal-title { font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; }
+        .modal-close {
+            width: 32px; height: 32px; border-radius: 50%;
+            background: none; border: 1px solid var(--border);
+            font-size: 0.9rem; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s;
+        }
+        .modal-close:hover { background: var(--ink); color: white; transform: rotate(90deg); }
+        .modal-body { padding: 1.5rem 1.8rem; }
+        .modal-footer {
+            padding: 1rem 1.8rem 1.5rem;
+            display: flex; justify-content: flex-end; gap: 0.75rem;
+            border-top: 1px solid var(--cream-mid);
+        }
+        .modal-lg { max-width: 820px; }
+
+        /* ── ORDER DETAIL MODAL ── */
+        .order-detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+        .order-detail-section-title {
+            font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+            font-weight: 600; color: var(--ink-soft); margin-bottom: 0.7rem;
+        }
+        .order-detail-text { font-size: 0.84rem; line-height: 1.8; color: var(--ink-mid); }
+        .order-detail-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 1rem; }
+        .order-detail-table th {
+            font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase;
+            color: var(--ink-soft); font-weight: 600; padding: 0.5rem 0.7rem;
+            border-bottom: 2px solid var(--cream-mid); text-align: left;
+        }
+        .order-detail-table td { padding: 0.8rem 0.7rem; border-bottom: 1px solid var(--cream-mid); }
+        .order-detail-table tfoot td { font-weight: 700; border-bottom: none; font-size: 0.88rem; }
+        .order-detail-table .product-cell { display: flex; align-items: center; gap: 0.7rem; }
+        .order-detail-table .product-cell img { width: 44px; height: 52px; object-fit: cover; border-radius: 2px; }
+
+        /* ── TOAST ── */
+        .toast-stack {
+            position: fixed; bottom: 2rem; right: 2rem;
+            z-index: 3000; display: flex; flex-direction: column-reverse; gap: 0.6rem;
+        }
+        .toast-item {
+            background: var(--ink); color: white;
+            padding: 0.9rem 1.3rem;
+            border-radius: 2px; font-size: 0.82rem;
+            display: flex; align-items: center; gap: 0.7rem;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.18);
+            transform: translateX(120%);
+            transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+            min-width: 240px; border-left: 3px solid var(--gold);
+        }
+        .toast-item.show { transform: translateX(0); }
+        .toast-item i { color: var(--gold); font-size: 1rem; }
+
+        /* ── EMPTY STATE ── */
+        .empty-state {
+            text-align: center; padding: 4rem 2rem;
+        }
+        .empty-state i { font-size: 2.5rem; color: var(--cream-deep); display: block; margin-bottom: 1rem; }
+        .empty-state h5 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+        .empty-state p { font-size: 0.83rem; color: var(--ink-soft); }
+
+        /* ── FORM CHECKBOX ── */
+        .form-check { display: flex; align-items: center; gap: 0.5rem; }
+        .form-check input[type="checkbox"] {
+            appearance: none; width: 16px; height: 16px;
+            border: 1.5px solid var(--border); border-radius: 1px;
+            cursor: pointer; position: relative; flex-shrink: 0; transition: all 0.2s;
+        }
+        .form-check input[type="checkbox"]:checked { background: var(--ink); border-color: var(--ink); }
+        .form-check input[type="checkbox"]:checked::after {
+            content: ''; position: absolute; top: 2px; left: 5px;
+            width: 4px; height: 7px;
+            border: 1.5px solid white; border-top: none; border-left: none;
+            transform: rotate(45deg);
+        }
+        .form-check label { font-size: 0.82rem; cursor: pointer; }
+
+        /* ── MOBILE ── */
+        @media (max-width: 991px) {
+            .dashboard-wrap { grid-template-columns: 1fr; }
+            .sidebar { position: static; }
+            .sidebar-nav { display: flex; flex-wrap: wrap; gap: 0.3rem; padding: 0.5rem; }
+            .sidebar-nav-item { flex: 1; min-width: 120px; justify-content: center; }
+            .sidebar-nav-item .nav-count { display: none; }
+        }
+        @media (max-width: 640px) {
+            .form-row, .form-row-3, .addresses-grid, .earn-grid, .profile-view-grid { grid-template-columns: 1fr; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+            .order-detail-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+        }
+
+        /* ── FOOTER ── */
+        .footer { background: var(--ink); color: white; padding: 4rem 2rem 2rem; margin-top: 4rem; }
+        .footer-inner { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 3rem; }
+        .footer-brand { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 700; letter-spacing: 0.15em; color: white; display: block; margin-bottom: 0.8rem; }
+        .footer p { color: rgba(255,255,255,0.4); font-size: 0.8rem; line-height: 1.8; }
+        .footer-socials { display: flex; gap: 1rem; margin-top: 1.2rem; }
+        .footer-soc { width: 34px; height: 34px; border: 1px solid rgba(255,255,255,0.12); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.5); font-size: 0.82rem; text-decoration: none; transition: all 0.2s; }
+        .footer-soc:hover { border-color: var(--gold); color: var(--gold); }
+        .footer-heading { font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 700; color: rgba(255,255,255,0.4); margin-bottom: 1rem; }
+        .footer-links { list-style: none; }
+        .footer-links li { margin-bottom: 0.5rem; }
+        .footer-links a { color: rgba(255,255,255,0.5); font-size: 0.82rem; text-decoration: none; transition: color 0.2s; }
+        .footer-links a:hover { color: white; }
+        .newsletter-wrap { display: flex; margin-top: 0.75rem; }
+        .newsletter-wrap input { flex: 1; padding: 0.65rem 1rem; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-right: none; color: white; font-family: 'DM Sans', sans-serif; font-size: 0.8rem; outline: none; }
+        .newsletter-wrap input::placeholder { color: rgba(255,255,255,0.28); }
+        .newsletter-wrap button { padding: 0.65rem 1rem; background: var(--gold); border: none; color: white; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: background 0.2s; }
+        .newsletter-wrap button:hover { background: #b8973f; }
+        .footer-bottom { max-width: 1400px; margin: 2.5rem auto 0; padding-top: 1.3rem; border-top: 1px solid rgba(255,255,255,0.07); display: flex; justify-content: space-between; align-items: center; }
+        .footer-bottom p { color: rgba(255,255,255,0.28); font-size: 0.72rem; margin: 0; }
+        .footer-pay { display: flex; gap: 0.8rem; color: rgba(255,255,255,0.25); font-size: 1.1rem; }
+        @media (max-width: 768px) { .footer-inner { grid-template-columns: 1fr 1fr; } }
+    </style>
+</head>
+<body>
+
+<!-- ── ANNOUNCEMENT BAR ── -->
+<div class="ann-bar">
+    <div class="marquee-track">
+        <span>Free Shipping on Premium Orders</span>
+        <span>Winter Silk Series — Now Available</span>
+        <span>Flagship Atelier · Mumbai</span>
+        <span>Members Club · Exclusive Access</span>
+        <span>Free Shipping on Premium Orders</span>
+        <span>Winter Silk Series — Now Available</span>
+        <span>Flagship Atelier · Mumbai</span>
+        <span>Members Club · Exclusive Access</span>
+    </div>
+</div>
+
+<!-- ── NAVBAR ── -->
+<div class="navbar-wrap" id="navbarWrap">
+    <div class="navbar-inner">
+        <a href="index.html" class="brand">CLOTHIFY</a>
+        <ul class="nav-links d-none d-lg-flex">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Shop</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="dashboard.html" class="active">Dashboard</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="nav-icon-btn"><i class="bi bi-search"></i></button>
+            <button class="nav-icon-btn" onclick="location.href='cart.html'">
+                <i class="bi bi-bag"></i>
+                <span class="cart-badge" id="cartBadge">0</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ── DASHBOARD ── -->
+<div class="dashboard-wrap">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-profile">
+            <div class="avatar-wrap">
+                <img src="assets/images/a1.jpg" alt="Profile" class="avatar" id="avatarImg">
+                <button class="avatar-edit" id="changeAvatarBtn" title="Change photo"><i class="bi bi-camera-fill"></i></button>
+            </div>
+            <div class="sidebar-name" id="sidebarName">Ananya Iyer</div>
+            <div class="sidebar-email" id="sidebarEmail">ananya.iyer@example.com</div>
+            <span class="member-badge">Elite Member</span>
+        </div>
+        <nav class="sidebar-nav">
+            <button class="sidebar-nav-item active" data-tab="profile"><i class="bi bi-person"></i> Profile <span class="nav-count" id="nc-"></span></button>
+            <button class="sidebar-nav-item" data-tab="orders"><i class="bi bi-box-seam"></i> Orders <span class="nav-count" id="nc-orders">3</span></button>
+            <button class="sidebar-nav-item" data-tab="wishlist"><i class="bi bi-heart"></i> Wishlist <span class="nav-count" id="nc-wishlist">4</span></button>
+            <button class="sidebar-nav-item" data-tab="addresses"><i class="bi bi-geo-alt"></i> Addresses <span class="nav-count" id="nc-addresses">3</span></button>
+            <button class="sidebar-nav-item" data-tab="payment"><i class="bi bi-credit-card"></i> Payment</button>
+            <button class="sidebar-nav-item" data-tab="loyalty"><i class="bi bi-award"></i> Loyalty <span class="nav-count" id="nc-loyalty">2,450</span></button>
+            <button class="sidebar-nav-item" data-tab="settings"><i class="bi bi-gear"></i> Settings</button>
+        </nav>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-panel">
+
+        <!-- ─── PROFILE TAB ─── -->
+        <div class="tab-pane active" id="tab-profile">
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-icon"><i class="bi bi-bag-check"></i></div><div class="stat-value" id="st-orders">3</div><div class="stat-label">Total Orders</div></div>
+                <div class="stat-card"><div class="stat-icon"><i class="bi bi-heart"></i></div><div class="stat-value" id="st-wishlist">4</div><div class="stat-label">Wishlist Items</div></div>
+                <div class="stat-card"><div class="stat-icon"><i class="bi bi-award"></i></div><div class="stat-value" id="st-points">2,450</div><div class="stat-label">Loyalty Points</div></div>
+            </div>
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">My Profile</h2>
+                    <button class="btn btn-outline btn-sm" id="editProfileBtn"><i class="bi bi-pencil"></i> Edit</button>
+                </div>
+                <!-- View Mode -->
+                <div id="profileView">
+                    <div class="profile-view-grid">
+                        <div class="profile-field"><label>First Name</label><p id="vFirstName">Ananya</p></div>
+                        <div class="profile-field"><label>Last Name</label><p id="vLastName">Iyer</p></div>
+                        <div class="profile-field"><label>Email</label><p id="vEmail">ananya.iyer@example.com</p></div>
+                        <div class="profile-field"><label>Phone</label><p id="vPhone">+91 9876543210</p></div>
+                        <div class="profile-field"><label>Birthday</label><p id="vBirthday">May 15, 1990</p></div>
+                        <div class="profile-field"><label>Member Since</label><p>October 2023</p></div>
+                    </div>
+                </div>
+                <!-- Edit Mode -->
+                <div id="profileEdit" style="display:none">
+                    <div class="form-row">
+                        <div class="form-group"><label>First Name</label><input type="text" class="form-control" id="eFirstName" value="Ananya"></div>
+                        <div class="form-group"><label>Last Name</label><input type="text" class="form-control" id="eLastName" value="Iyer"></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Email</label><input type="email" class="form-control" id="eEmail" value="ananya.iyer@example.com"></div>
+                        <div class="form-group"><label>Phone</label><input type="tel" class="form-control" id="ePhone" value="+91 9876543210"></div>
+                    </div>
+                    <div class="form-group"><label>Birthday</label><input type="date" class="form-control" id="eBirthday" value="1990-05-15"></div>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" id="saveProfileBtn"><i class="bi bi-check-lg"></i> Save Changes</button>
+                        <button class="btn btn-outline" id="cancelEditBtn">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─── ORDERS TAB ─── -->
+        <div class="tab-pane" id="tab-orders">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">Order History</h2>
+                </div>
+                <div class="order-search-bar">
+                    <input type="text" class="form-control" placeholder="Search by order ID…" id="orderSearch">
+                    <select class="select-control" id="statusFilter">
+                        <option value="all">All Orders</option>
+                        <option value="delivered">Delivered</option>
+                        <option value="shipped">Shipped</option>
+                        <option value="processing">Processing</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div id="ordersList"></div>
+            </div>
+        </div>
+
+        <!-- ─── WISHLIST TAB ─── -->
+        <div class="tab-pane" id="tab-wishlist">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">My Wishlist</h2>
+                    <button class="btn btn-primary btn-sm" id="addAllToCartBtn"><i class="bi bi-bag-plus"></i> Add All to Cart</button>
+                </div>
+                <div id="wishlistItems"></div>
+            </div>
+        </div>
+
+        <!-- ─── ADDRESSES TAB ─── -->
+        <div class="tab-pane" id="tab-addresses">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">Saved Addresses</h2>
+                    <button class="btn btn-primary btn-sm" id="openAddAddressBtn"><i class="bi bi-plus"></i> Add New</button>
+                </div>
+                <div class="addresses-grid" id="addressList"></div>
+            </div>
+        </div>
+
+        <!-- ─── PAYMENT TAB ─── -->
+        <div class="tab-pane" id="tab-payment">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">Payment Methods</h2>
+                    <button class="btn btn-primary btn-sm" id="openAddPaymentBtn"><i class="bi bi-plus"></i> Add Card</button>
+                </div>
+                <div id="paymentList"></div>
+                <div style="margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--cream-mid)">
+                    <p style="font-size:0.68rem;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:var(--ink-soft);margin-bottom:0.8rem">Billing Address</p>
+                    <div id="billingAddressDisplay"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─── LOYALTY TAB ─── -->
+        <div class="tab-pane" id="tab-loyalty">
+            <div class="panel">
+                <div class="panel-header"><h2 class="panel-title">Loyalty Points</h2></div>
+                <div class="loyalty-hero">
+                    <div class="loyalty-label">Available Points</div>
+                    <div class="loyalty-pts" id="loyaltyPtsDisplay">2,450</div>
+                    <div class="loyalty-equiv">Equivalent to ₹2,450 in discounts</div>
+                    <button class="btn btn-gold" id="redeemBtn"><i class="bi bi-gift"></i> Redeem Points</button>
+                </div>
+
+                <h4 style="font-size:1.1rem;margin-bottom:1rem">Points History</h4>
+                <div style="overflow-x:auto">
+                    <table class="pts-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th><th>Description</th><th>Earned</th><th>Used</th><th>Balance</th>
+                            </tr>
+                        </thead>
+                        <tbody id="pointsHistoryBody"></tbody>
+                    </table>
+                </div>
+
+                <h4 style="font-size:1.1rem;margin:2rem 0 1rem">How to Earn More</h4>
+                <div class="earn-grid">
+                    <div class="earn-card"><i class="bi bi-bag-check earn-icon"></i><div><h6>Purchase</h6><p>1 point for every ₹10 spent</p></div></div>
+                    <div class="earn-card"><i class="bi bi-star earn-icon"></i><div><h6>Review Products</h6><p>25 points per product review</p></div></div>
+                    <div class="earn-card"><i class="bi bi-person-plus earn-icon"></i><div><h6>Refer Friends</h6><p>500 points when they purchase</p></div></div>
+                    <div class="earn-card"><i class="bi bi-cake earn-icon"></i><div><h6>Birthday Bonus</h6><p>100 bonus points on your birthday</p></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ─── SETTINGS TAB ─── -->
+        <div class="tab-pane" id="tab-settings">
+            <div class="panel">
+                <div class="panel-header"><h2 class="panel-title">Account Settings</h2></div>
+
+                <div class="settings-section">
+                    <div class="settings-section-title">Email Preferences</div>
+                    <div class="toggle-row"><div><div class="toggle-label">Newsletter & Promotions</div><div class="toggle-desc">Receive curated offers and seasonal updates</div></div><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+                    <div class="toggle-row"><div><div class="toggle-label">Order Updates</div><div class="toggle-desc">Shipping and delivery notifications</div></div><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+                    <div class="toggle-row"><div><div class="toggle-label">New Arraival</div><div class="toggle-desc">Be first to know about new collections</div></div><label class="toggle-switch"><input type="checkbox" checked><span class="toggle-slider"></span></label></div>
+                    <div class="toggle-row"><div><div class="toggle-label">Special Offers</div><div class="toggle-desc">Exclusive discounts for members</div></div><label class="toggle-switch"><input type="checkbox"><span class="toggle-slider"></span></label></div>
+                </div>
+
+                <div class="settings-section">
+                    <div class="settings-section-title">Privacy</div>
+                    <div class="toggle-row"><div><div class="toggle-label">Profile Visibility</div><div class="toggle-desc">Make your profile visible to other members</div></div><label class="toggle-switch"><input type="checkbox"><span class="toggle-slider"></span></label></div>
+                    <div class="toggle-row"><div><div class="toggle-label">Data Sharing</div><div class="toggle-desc">Share data for personalised recommendations</div></div><label class="toggle-switch"><input type="checkbox"><span class="toggle-slider"></span></label></div>
+                </div>
+
+                <div class="settings-section">
+                    <div class="settings-section-title">Security</div>
+                    <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+                        <button class="btn btn-outline" id="openChangePwdBtn"><i class="bi bi-lock"></i> Change Password</button>
+                        <button class="btn btn-outline" id="open2FABtn"><i class="bi bi-shield-check"></i> Two-Factor Auth</button>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <div class="settings-section-title">Danger Zone</div>
+                    <div class="danger-zone">
+                        <p>Once you delete your account, all your data will be permanently removed. This action cannot be undone.</p>
+                        <button class="btn btn-danger-outline" id="deleteAccountBtn"><i class="bi bi-trash3"></i> Delete My Account</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<!-- ══ MODALS ══ -->
+
+<!-- Order Detail Modal -->
+<div class="modal-backdrop" id="orderDetailModal">
+    <div class="modal-box modal-lg">
+        <div class="modal-header">
+            <h3 class="modal-title">Order Details</h3>
+            <button class="modal-close" data-close="orderDetailModal"><i class="bi bi-x"></i></button>
+        </div>
+        <div class="modal-body" id="orderDetailContent"></div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" data-close="orderDetailModal">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- Add Address Modal -->
+<div class="modal-backdrop" id="addressModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 class="modal-title" id="addressModalTitle">Add New Address</h3>
+            <button class="modal-close" data-close="addressModal"><i class="bi bi-x"></i></button>
+        </div>
+        <div class="modal-body">
+            <input type="hidden" id="editAddressId" value="">
+            <div class="form-row">
+                <div class="form-group"><label>Address Label</label><input type="text" class="form-control" id="aLabel" placeholder="e.g. Home, Work"></div>
+                <div class="form-group"><label>Phone</label><input type="tel" class="form-control" id="aPhone" placeholder="+91 9876543210"></div>
+            </div>
+            <div class="form-group"><label>Address Line 1</label><input type="text" class="form-control" id="aLine1" placeholder="Street address, building"></div>
+            <div class="form-group"><label>Address Line 2 <span style="font-weight:400;text-transform:none;color:var(--ink-soft)">(optional)</span></label><input type="text" class="form-control" id="aLine2" placeholder="Apartment, suite, floor"></div>
+            <div class="form-row-3">
+                <div class="form-group"><label>City</label><input type="text" class="form-control" id="aCity"></div>
+                <div class="form-group"><label>State</label><input type="text" class="form-control" id="aState"></div>
+                <div class="form-group"><label>PIN Code</label><input type="text" class="form-control" id="aZip" maxlength="6"></div>
+            </div>
+            <div class="form-check"><input type="checkbox" id="aDefault"><label for="aDefault">Set as default address</label></div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" data-close="addressModal">Cancel</button>
+            <button class="btn btn-primary" id="saveAddressBtn"><i class="bi bi-check-lg"></i> Save Address</button>
+        </div>
+    </div>
+</div>
+
+<!-- Add Payment Modal -->
+<div class="modal-backdrop" id="paymentModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 class="modal-title">Add Payment Method</h3>
+            <button class="modal-close" data-close="paymentModal"><i class="bi bi-x"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group"><label>Cardholder Name</label><input type="text" class="form-control" id="cardName" placeholder="Name on card"></div>
+            <div class="form-group"><label>Card Number</label><input type="text" class="form-control" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19"></div>
+            <div class="form-row">
+                <div class="form-group"><label>Expiry (MM/YY)</label><input type="text" class="form-control" id="cardExpiry" placeholder="MM/YY" maxlength="5"></div>
+                <div class="form-group"><label>CVV</label><input type="text" class="form-control" id="cardCvv" placeholder="•••" maxlength="3"></div>
+            </div>
+            <div class="form-check"><input type="checkbox" id="cardDefault"><label for="cardDefault">Set as default payment method</label></div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" data-close="paymentModal">Cancel</button>
+            <button class="btn btn-primary" id="savePaymentBtn"><i class="bi bi-check-lg"></i> Save Card</button>
+        </div>
+    </div>
+</div>
+
+<!-- Change Password Modal -->
+<div class="modal-backdrop" id="pwdModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 class="modal-title">Change Password</h3>
+            <button class="modal-close" data-close="pwdModal"><i class="bi bi-x"></i></button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group"><label>Current Password</label><input type="password" class="form-control" id="curPwd"></div>
+            <div class="form-group"><label>New Password</label><input type="password" class="form-control" id="newPwd"><p style="font-size:0.72rem;color:var(--ink-soft);margin-top:4px">Min 8 characters with uppercase, lowercase & numbers.</p></div>
+            <div class="form-group"><label>Confirm New Password</label><input type="password" class="form-control" id="confPwd"></div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" data-close="pwdModal">Cancel</button>
+            <button class="btn btn-primary" id="savePwdBtn"><i class="bi bi-check-lg"></i> Update Password</button>
+        </div>
+    </div>
+</div>
+
+<!-- 2FA Modal -->
+<div class="modal-backdrop" id="tfaModal">
+    <div class="modal-box">
+        <div class="modal-header">
+            <h3 class="modal-title">Two-Factor Authentication</h3>
+            <button class="modal-close" data-close="tfaModal"><i class="bi bi-x"></i></button>
+        </div>
+        <div class="modal-body">
+            <p style="font-size:0.84rem;color:var(--ink-soft);margin-bottom:1.5rem">Scan the QR code with your authenticator app (Google Authenticator, Authy, etc.) to enable 2FA.</p>
+            <div style="text-align:center;margin-bottom:1.5rem">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=otpauth://totp/Clothify:ananya.iyer@example.com?secret=JBSWY3DPEHPK3PXP&issuer=Clothify" alt="QR Code" style="border:4px solid var(--cream-mid);border-radius:4px">
+            </div>
+            <div class="form-group"><label>Enter 6-digit Code</label><input type="text" class="form-control" id="tfaCode" placeholder="000000" maxlength="6" style="text-align:center;letter-spacing:0.3em;font-size:1.2rem"></div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-outline" data-close="tfaModal">Cancel</button>
+            <button class="btn btn-primary" id="saveTfaBtn"><i class="bi bi-shield-check"></i> Enable 2FA</button>
+        </div>
+    </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div>
+            <span class="footer-brand">CLOTHIFY</span>
+            <p>Define your elegance with our premium collections. Crafted for those who appreciate the finer things.</p>
+            <div class="footer-socials">
+                <a href="#" class="footer-soc"><i class="bi bi-instagram"></i></a>
+                <a href="#" class="footer-soc"><i class="bi bi-facebook"></i></a>
+                <a href="#" class="footer-soc"><i class="bi bi-twitter-x"></i></a>
+                <a href="#" class="footer-soc"><i class="bi bi-pinterest"></i></a>
+            </div>
+        </div>
+        <div>
+            <p class="footer-heading">Collections</p>
+            <ul class="footer-links">
+                <li><a href="#">Menswear</a></li>
+                <li><a href="#">Womenswear</a></li>
+                <li><a href="#">Kidswear</a></li>
+                <li><a href="#">New Arraival</a></li>
+            </ul>
+        </div>
+        <div>
+            <p class="footer-heading">Brand</p>
+            <ul class="footer-links">
+                <li><a href="#">Our Story</a></li>
+                <li><a href="#">Sustainability</a></li>
+                <li><a href="#">Privacy Policy</a></li>
+                <li><a href="#">Careers</a></li>
+            </ul>
+        </div>
+        <div>
+            <p class="footer-heading">Newsletter</p>
+            <p>Subscribe for exclusive offers and New Arraival.</p>
+            <div class="newsletter-wrap">
+                <input type="email" placeholder="your@email.com">
+                <button>Join</button>
+            </div>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>© 2024 CLOTHIFY. All rights reserved.</p>
+        <div class="footer-pay">
+            <i class="bi bi-credit-card"></i>
+            <i class="bi bi-paypal"></i>
+            <i class="bi bi-wallet2"></i>
+        </div>
+    </div>
+</footer>
+
+<!-- ── TOAST STACK ── -->
+<div class="toast-stack" id="toastStack"></div>
+
+<script>
+/* ══════════════════════════════════════════
+   DATA
+══════════════════════════════════════════ */
+const defaultData = {
+    profile: { firstName:'Ananya', lastName:'Iyer', email:'ananya.iyer@example.com', phone:'+91 9876543210', birthday:'1990-05-15', avatar:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&h=150' },
+    orders: [
+        { id:'ORD2024051501', date:'May 15, 2024', status:'delivered', total:12450, products:[{name:'Silk Evening Gown',image:'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?auto=format&fit=crop&w=150&h=150',price:8950,qty:1},{name:'Designer Handbag',image:'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=150&h=150',price:3500,qty:1}], shippingAddr:{name:'Home',line1:'123, Brigade Road, 5th Floor',line2:'',city:'Bangalore',state:'Karnataka',zip:'560034',phone:'+91 9876543210'}, payment:'Visa ending in 4242', tracking:'TRK123456789' },
+        { id:'ORD2024050802', date:'May 8, 2024',  status:'shipped',   total:8750,  products:[{name:'Classic Blazer',image:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=150&h=150',price:6750,qty:1},{name:'Silk Tie',image:'https://images.unsplash.com/photo-1578632292335-df3abbb0d586?auto=format&fit=crop&w=150&h=150',price:2000,qty:1}], shippingAddr:{name:'Work',line1:'Tech Park, Building 8, 3rd Floor',line2:'',city:'Bangalore',state:'Karnataka',zip:'560066',phone:'+91 9876543210'}, payment:'Mastercard ending in 8888', tracking:'TRK987654321' },
+        { id:'ORD2024050303', date:'May 3, 2024',  status:'processing', total:15200, products:[{name:'Summer Dress',image:'https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=150&h=150',price:5450,qty:1},{name:'Leather Jacket',image:'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=150&h=150',price:9750,qty:1}], shippingAddr:{name:'Home',line1:'123, Brigade Road, 5th Floor',line2:'',city:'Bangalore',state:'Karnataka',zip:'560034',phone:'+91 9876543210'}, payment:'Visa ending in 4242', tracking:'TRK456789123' }
+    ],
+    wishlist: [
+        { id:1, name:'Silk Evening Gown',   category:'Womens', price:8950,  originalPrice:12500, image:'https://images.unsplash.com/photo-1551698618-1dfe5d97d256?auto=format&fit=crop&w=200&h=250', inStock:true },
+        { id:2, name:'Classic Blazer',       category:'Mens',   price:6750,  originalPrice:9000,  image:'https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=200&h=250', inStock:true },
+        { id:3, name:'Casual Summer Dress',  category:'Womens', price:3450,  originalPrice:4500,  image:'https://images.unsplash.com/photo-1551698809-2b75d1d42f53?auto=format&fit=crop&w=200&h=250', inStock:true },
+        { id:4, name:'Premium Denim Jeans',  category:'Mens',   price:4250,  originalPrice:5500,  image:'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=200&h=250', inStock:false }
+    ],
+    addresses: [
+        { id:1, name:'Home',    line1:'123, Brigade Road, 5th Floor', line2:'', city:'Bangalore', state:'Karnataka', zip:'560034', phone:'+91 9876543210', isDefault:true  },
+        { id:2, name:'Work',    line1:'Tech Park, Building 8, 3rd Floor', line2:'', city:'Bangalore', state:'Karnataka', zip:'560066', phone:'+91 9876543210', isDefault:false },
+        { id:3, name:'Parents', line1:'45, Gandhi Nagar', line2:'', city:'Mysore', state:'Karnataka', zip:'570001', phone:'+91 9876543210', isDefault:false }
+    ],
+    payments: [
+        { id:1, type:'card',   name:'Visa ending in 4242',            expiry:'08/26', isDefault:true  },
+        { id:2, type:'card',   name:'Mastercard ending in 8888',       expiry:'12/25', isDefault:false },
+        { id:3, type:'paypal', name:'PayPal', email:'ananya.iyer@example.com', isDefault:false }
+    ],
+    loyaltyPts: 2450,
+    pointsHistory: [
+        { date:'May 15, 2024', desc:'Purchase — Order #ORD2024051501', earned:125, used:0,   balance:2450 },
+        { date:'May 8, 2024',  desc:'Purchase — Order #ORD2024050802', earned:87,  used:0,   balance:2325 },
+        { date:'May 1, 2024',  desc:'Birthday Bonus',                   earned:100, used:0,   balance:2238 },
+        { date:'Apr 20, 2024', desc:'Redeemed — Order #ORD2024042001', earned:0,   used:200, balance:2138 },
+        { date:'Apr 15, 2024', desc:'Purchase — Order #ORD2024041501', earned:150, used:0,   balance:2338 }
+    ]
+};
+
+let D = JSON.parse(localStorage.getItem('clothifyDashboard') || 'null') || JSON.parse(JSON.stringify(defaultData));
+function save() { localStorage.setItem('clothifyDashboard', JSON.stringify(D)); }
+
+/* ══ TABS ══ */
+const tabs = document.querySelectorAll('.sidebar-nav-item');
+tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+        tabs.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+        renderTab(btn.dataset.tab);
+    });
+});
+
+function renderTab(tab) {
+    if (tab === 'orders')    renderOrders(D.orders);
+    if (tab === 'wishlist')  renderWishlist();
+    if (tab === 'addresses') renderAddresses();
+    if (tab === 'payment')   renderPayments();
+    if (tab === 'loyalty')   renderLoyalty();
+}
+
+/* ══ INIT ══ */
+document.addEventListener('DOMContentLoaded', () => {
+    updateProfileUI();
+    updateCartBadge();
+    renderOrders(D.orders); // pre-render orders even if not active tab
+    renderLoyalty();
+    bindGlobalEvents();
+    window.addEventListener('scroll', () => {
+        document.getElementById('navbarWrap').classList.toggle('scrolled', window.scrollY > 20);
+    });
+});
+
+/* ══ PROFILE ══ */
+function updateProfileUI() {
+    const p = D.profile;
+    document.getElementById('avatarImg').src       = p.avatar;
+    document.getElementById('sidebarName').textContent  = `${p.firstName} ${p.lastName}`;
+    document.getElementById('sidebarEmail').textContent = p.email;
+    document.getElementById('vFirstName').textContent   = p.firstName;
+    document.getElementById('vLastName').textContent    = p.lastName;
+    document.getElementById('vEmail').textContent       = p.email;
+    document.getElementById('vPhone').textContent       = p.phone;
+    document.getElementById('vBirthday').textContent    = formatDate(p.birthday);
+    document.getElementById('eFirstName').value = p.firstName;
+    document.getElementById('eLastName').value  = p.lastName;
+    document.getElementById('eEmail').value     = p.email;
+    document.getElementById('ePhone').value     = p.phone;
+    document.getElementById('eBirthday').value  = p.birthday;
+    document.getElementById('st-orders').textContent   = D.orders.length;
+    document.getElementById('st-wishlist').textContent = D.wishlist.length;
+    document.getElementById('st-points').textContent   = D.loyaltyPts.toLocaleString('en-IN');
+}
+
+document.getElementById('editProfileBtn').addEventListener('click', () => {
+    document.getElementById('profileView').style.display = 'none';
+    document.getElementById('profileEdit').style.display = 'block';
+});
+document.getElementById('cancelEditBtn').addEventListener('click', () => {
+    document.getElementById('profileView').style.display = 'block';
+    document.getElementById('profileEdit').style.display = 'none';
+});
+document.getElementById('saveProfileBtn').addEventListener('click', () => {
+    const fn = document.getElementById('eFirstName').value.trim();
+    const ln = document.getElementById('eLastName').value.trim();
+    const em = document.getElementById('eEmail').value.trim();
+    const ph = document.getElementById('ePhone').value.trim();
+    const bd = document.getElementById('eBirthday').value;
+    if (!fn || !ln || !em || !ph || !bd) { toast('Please fill in all fields.', 'bi-exclamation-circle'); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) { toast('Enter a valid email address.', 'bi-exclamation-circle'); return; }
+    D.profile = { ...D.profile, firstName:fn, lastName:ln, email:em, phone:ph, birthday:bd };
+    save(); updateProfileUI();
+    document.getElementById('profileView').style.display = 'block';
+    document.getElementById('profileEdit').style.display = 'none';
+    toast('Profile updated successfully!', 'bi-check-circle-fill');
+});
+
+const avatarUrls = [
+    'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&h=150',
+    'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&h=150',
+    'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?auto=format&fit=crop&w=150&h=150',
+    'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=150&h=150'
+];
+document.getElementById('changeAvatarBtn').addEventListener('click', () => {
+    const idx = (avatarUrls.indexOf(D.profile.avatar) + 1) % avatarUrls.length;
+    D.profile.avatar = avatarUrls[idx];
+    save(); updateProfileUI();
+    toast('Profile photo updated!', 'bi-person-circle');
+});
+
+/* ══ ORDERS ══ */
+function renderOrders(list) {
+    const el = document.getElementById('ordersList');
+    if (!list.length) { el.innerHTML = `<div class="empty-state"><i class="bi bi-box-seam"></i><h5>No Orders Found</h5><p>Try a different filter.</p></div>`; return; }
+    el.innerHTML = list.map(o => `
+        <div class="order-card">
+            <div class="order-top">
+                <div>
+                    <div class="order-id">Order ${o.id}</div>
+                    <div class="order-date"><i class="bi bi-calendar3" style="margin-right:4px"></i>${o.date}</div>
+                </div>
+                <div style="text-align:right">
+                    <span class="status-badge status-${o.status}">${o.status}</span>
+                    <div class="order-total" style="margin-top:4px">₹${o.total.toLocaleString('en-IN')}</div>
+                </div>
+            </div>
+            <div class="order-products">
+                ${o.products.map(p => `<img src="${p.image}" alt="${p.name}" class="order-product-thumb" title="${p.name}">`).join('')}
+                <div style="margin-left:0.5rem;display:flex;align-items:center">
+                    <span style="font-size:0.78rem;color:var(--ink-soft)">${o.products.length} item${o.products.length>1?'s':''}</span>
+                </div>
+            </div>
+            <div class="order-actions">
+                <button class="btn btn-outline btn-sm" onclick="openOrderDetail('${o.id}')"><i class="bi bi-eye"></i> View Details</button>
+                ${o.status === 'shipped' || o.status === 'processing'
+                    ? `<button class="btn btn-outline btn-sm"><i class="bi bi-truck"></i> Track Order</button>` : ''}
+                ${o.status === 'delivered'
+                    ? `<button class="btn btn-outline btn-sm" onclick="reorder('${o.id}')"><i class="bi bi-arrow-repeat"></i> Reorder</button>` : ''}
+                ${o.status === 'processing'
+                    ? `<button class="btn btn-danger-outline btn-sm" onclick="cancelOrder('${o.id}')"><i class="bi bi-x-circle"></i> Cancel</button>` : ''}
+            </div>
+        </div>`).join('');
+}
+
+document.getElementById('orderSearch').addEventListener('input', filterOrders);
+document.getElementById('statusFilter').addEventListener('change', filterOrders);
+function filterOrders() {
+    const q  = document.getElementById('orderSearch').value.toLowerCase();
+    const st = document.getElementById('statusFilter').value;
+    renderOrders(D.orders.filter(o =>
+        (st === 'all' || o.status === st) &&
+        (!q || o.id.toLowerCase().includes(q))
+    ));
+}
+
+function openOrderDetail(id) {
+    const o = D.orders.find(x => x.id === id);
+    document.getElementById('orderDetailContent').innerHTML = `
+        <div class="order-detail-grid">
+            <div>
+                <div class="order-detail-section-title">Order Information</div>
+                <div class="order-detail-text">
+                    <strong>Order:</strong> ${o.id}<br>
+                    <strong>Date:</strong> ${o.date}<br>
+                    <strong>Status:</strong> <span class="status-badge status-${o.status}">${o.status}</span><br>
+                    <strong>Payment:</strong> ${o.payment}<br>
+                    ${o.tracking ? `<strong>Tracking:</strong> ${o.tracking}` : ''}
+                </div>
+            </div>
+            <div>
+                <div class="order-detail-section-title">Shipping Address</div>
+                <div class="order-detail-text">
+                    <strong>${o.shippingAddr.name}</strong><br>
+                    ${o.shippingAddr.line1}<br>
+                    ${o.shippingAddr.city}, ${o.shippingAddr.state} — ${o.shippingAddr.zip}<br>
+                    <strong>Phone:</strong> ${o.shippingAddr.phone}
+                </div>
+            </div>
+        </div>
+        <div class="order-detail-section-title">Items</div>
+        <table class="order-detail-table">
+            <thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Total</th></tr></thead>
+            <tbody>
+                ${o.products.map(p => `
+                    <tr>
+                        <td><div class="product-cell"><img src="${p.image}" alt="${p.name}"><span>${p.name}</span></div></td>
+                        <td>₹${p.price.toLocaleString('en-IN')}</td>
+                        <td>${p.qty}</td>
+                        <td>₹${(p.price*p.qty).toLocaleString('en-IN')}</td>
+                    </tr>`).join('')}
+            </tbody>
+            <tfoot><tr><td colspan="3" style="text-align:right;color:var(--ink-soft);font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase">Order Total</td><td>₹${o.total.toLocaleString('en-IN')}</td></tr></tfoot>
+        </table>`;
+    openModal('orderDetailModal');
+}
+
+function reorder(id) {
+    const o = D.orders.find(x => x.id === id);
+    let cart = JSON.parse(localStorage.getItem('clothifyCart') || '[]');
+    o.products.forEach(p => {
+        const ex = cart.find(i => i.name === p.name);
+        if (ex) ex.quantity++;
+        else cart.push({ ...p, quantity: 1 });
+    });
+    localStorage.setItem('clothifyCart', JSON.stringify(cart));
+    updateCartBadge();
+    toast('Items added to your cart!', 'bi-bag-check-fill');
+}
+
+function cancelOrder(id) {
+    if (!confirm('Cancel this order?')) return;
+    const o = D.orders.find(x => x.id === id);
+    o.status = 'cancelled';
+    save(); filterOrders();
+    toast('Order cancelled.', 'bi-x-circle');
+}
+
+/* ══ WISHLIST ══ */
+function renderWishlist() {
+    const el = document.getElementById('wishlistItems');
+    if (!D.wishlist.length) {
+        el.innerHTML = `<div class="empty-state"><i class="bi bi-heart"></i><h5>Wishlist is Empty</h5><p>Browse collections and save your favourites.</p></div>`;
+        return;
+    }
+    el.innerHTML = D.wishlist.map(item => {
+        const disc = Math.round((1 - item.price / item.originalPrice) * 100);
+        return `
+        <div class="wishlist-item">
+            <img src="${item.image}" class="wishlist-img" alt="${item.name}">
+            <div class="wishlist-info">
+                <div class="wishlist-cat">${item.category}</div>
+                <div class="wishlist-name">${item.name}</div>
+                <div class="wishlist-price-row">
+                    <span class="price-now">₹${item.price.toLocaleString('en-IN')}</span>
+                    <span class="price-was">₹${item.originalPrice.toLocaleString('en-IN')}</span>
+                    <span class="disc-pill">−${disc}%</span>
+                </div>
+                ${!item.inStock ? '<div class="out-stock"><i class="bi bi-x-circle"></i> Out of Stock</div>' : ''}
+                <div style="display:flex;gap:0.5rem;margin-top:0.5rem;flex-wrap:wrap">
+                    <button class="btn btn-primary btn-sm" onclick="wishlistAddToCart(${item.id})" ${!item.inStock ? 'disabled style="opacity:0.5;cursor:not-allowed"' : ''}><i class="bi bi-bag-plus"></i> Add to Cart</button>
+                    <button class="btn btn-danger-outline btn-sm" onclick="removeFromWishlist(${item.id})"><i class="bi bi-trash3"></i> Remove</button>
+                </div>
+            </div>
+        </div>`;
+    }).join('');
+    document.getElementById('nc-wishlist').textContent = D.wishlist.length;
+    document.getElementById('st-wishlist').textContent = D.wishlist.length;
+}
+
+function wishlistAddToCart(id) {
+    const item = D.wishlist.find(w => w.id === id);
+    if (!item || !item.inStock) return;
+    let cart = JSON.parse(localStorage.getItem('clothifyCart') || '[]');
+    const ex = cart.find(i => i.id === id);
+    if (ex) ex.quantity++; else cart.push({ ...item, quantity: 1 });
+    localStorage.setItem('clothifyCart', JSON.stringify(cart));
+    updateCartBadge();
+    toast(`${item.name} added to cart!`, 'bi-bag-check-fill');
+}
+
+function removeFromWishlist(id) {
+    const name = D.wishlist.find(w => w.id === id)?.name;
+    D.wishlist = D.wishlist.filter(w => w.id !== id);
+    save(); renderWishlist();
+    toast(`${name} removed from wishlist.`, 'bi-heart');
+}
+
+document.getElementById('addAllToCartBtn').addEventListener('click', () => {
+    let cart = JSON.parse(localStorage.getItem('clothifyCart') || '[]');
+    let count = 0;
+    D.wishlist.forEach(item => {
+        if (!item.inStock) return;
+        const ex = cart.find(i => i.id === item.id);
+        if (ex) ex.quantity++; else cart.push({ ...item, quantity: 1 });
+        count++;
+    });
+    localStorage.setItem('clothifyCart', JSON.stringify(cart));
+    updateCartBadge();
+    toast(`${count} item${count !== 1 ? 's' : ''} added to cart!`, 'bi-bag-check-fill');
+});
+
+/* ══ ADDRESSES ══ */
+function renderAddresses() {
+    const el = document.getElementById('addressList');
+    el.innerHTML = D.addresses.map(a => `
+        <div class="address-card ${a.isDefault ? 'default' : ''}">
+            ${a.isDefault ? '<div class="default-tag">Default</div>' : ''}
+            <div class="address-name">${a.name}</div>
+            <div class="address-text">${D.profile.firstName} ${D.profile.lastName}<br>${a.line1}${a.line2 ? '<br>' + a.line2 : ''}<br>${a.city}, ${a.state} — ${a.zip}</div>
+            <div class="address-phone"><i class="bi bi-telephone" style="margin-right:4px"></i>${a.phone}</div>
+            <div class="address-actions">
+                <button class="btn btn-outline btn-sm" onclick="editAddress(${a.id})"><i class="bi bi-pencil"></i> Edit</button>
+                <button class="btn btn-danger-outline btn-sm" onclick="removeAddress(${a.id})"><i class="bi bi-trash3"></i></button>
+                ${!a.isDefault ? `<button class="btn btn-outline btn-sm" onclick="setDefaultAddress(${a.id})">Set Default</button>` : ''}
+            </div>
+        </div>`).join('');
+    document.getElementById('nc-addresses').textContent = D.addresses.length;
+}
+
+function editAddress(id) {
+    const a = D.addresses.find(x => x.id === id);
+    document.getElementById('editAddressId').value = id;
+    document.getElementById('aLabel').value   = a.name;
+    document.getElementById('aPhone').value   = a.phone;
+    document.getElementById('aLine1').value   = a.line1;
+    document.getElementById('aLine2').value   = a.line2 || '';
+    document.getElementById('aCity').value    = a.city;
+    document.getElementById('aState').value   = a.state;
+    document.getElementById('aZip').value     = a.zip;
+    document.getElementById('aDefault').checked = a.isDefault;
+    document.getElementById('addressModalTitle').textContent = 'Edit Address';
+    openModal('addressModal');
+}
+
+function removeAddress(id) {
+    if (!confirm('Remove this address?')) return;
+    D.addresses = D.addresses.filter(a => a.id !== id);
+    save(); renderAddresses();
+    toast('Address removed.', 'bi-geo-alt');
+}
+
+function setDefaultAddress(id) {
+    D.addresses.forEach(a => a.isDefault = (a.id === id));
+    save(); renderAddresses();
+    toast('Default address updated.', 'bi-geo-alt-fill');
+}
+
+document.getElementById('openAddAddressBtn').addEventListener('click', () => {
+    document.getElementById('editAddressId').value = '';
+    document.getElementById('addressModalTitle').textContent = 'Add New Address';
+    ['aLabel','aPhone','aLine1','aLine2','aCity','aState','aZip'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('aDefault').checked = false;
+    openModal('addressModal');
+});
+
+document.getElementById('saveAddressBtn').addEventListener('click', () => {
+    const label = document.getElementById('aLabel').value.trim();
+    const phone = document.getElementById('aPhone').value.trim();
+    const line1 = document.getElementById('aLine1').value.trim();
+    const city  = document.getElementById('aCity').value.trim();
+    const state = document.getElementById('aState').value.trim();
+    const zip   = document.getElementById('aZip').value.trim();
+    if (!label || !phone || !line1 || !city || !state || !zip) { toast('Please fill in all required fields.', 'bi-exclamation-circle'); return; }
+    const isDef = document.getElementById('aDefault').checked;
+    if (isDef) D.addresses.forEach(a => a.isDefault = false);
+    const editId = document.getElementById('editAddressId').value;
+    if (editId) {
+        const idx = D.addresses.findIndex(a => a.id === parseInt(editId));
+        D.addresses[idx] = { ...D.addresses[idx], name:label, phone, line1, line2:document.getElementById('aLine2').value, city, state, zip, isDefault:isDef };
+        toast('Address updated!', 'bi-check-circle-fill');
+    } else {
+        D.addresses.push({ id: Date.now(), name:label, phone, line1, line2:document.getElementById('aLine2').value, city, state, zip, isDefault:isDef });
+        toast('Address added!', 'bi-check-circle-fill');
+    }
+    save(); renderAddresses();
+    closeModal('addressModal');
+});
+
+/* ══ PAYMENTS ══ */
+function renderPayments() {
+    const el = document.getElementById('paymentList');
+    el.innerHTML = D.payments.map(m => `
+        <div class="payment-card ${m.isDefault ? 'default-payment' : ''}">
+            <div class="payment-icon-wrap">
+                <i class="bi bi-${m.type === 'paypal' ? 'paypal' : 'credit-card'}"></i>
+            </div>
+            <div class="payment-info">
+                <div class="payment-name">${m.name}</div>
+                <div class="payment-detail">${m.expiry ? 'Expires ' + m.expiry : m.email || ''}</div>
+            </div>
+            <div class="payment-actions">
+                ${m.isDefault ? '<span class="def-chip">Default</span>' : `<button class="btn btn-outline btn-sm" onclick="setDefaultPayment(${m.id})">Set Default</button>`}
+                <button class="btn btn-danger-outline btn-sm" onclick="removePayment(${m.id})"><i class="bi bi-trash3"></i></button>
+            </div>
+        </div>`).join('');
+
+    // Billing address
+    const def = D.addresses.find(a => a.isDefault);
+    document.getElementById('billingAddressDisplay').innerHTML = def
+        ? `<div style="font-size:0.84rem;color:var(--ink-mid);line-height:1.8">${D.profile.firstName} ${D.profile.lastName}<br>${def.line1}<br>${def.city}, ${def.state} — ${def.zip}</div>`
+        : '<p style="font-size:0.82rem;color:var(--ink-soft)">No default address set.</p>';
+}
+
+function setDefaultPayment(id) {
+    D.payments.forEach(m => m.isDefault = (m.id === id));
+    save(); renderPayments();
+    toast('Default payment updated.', 'bi-credit-card');
+}
+
+function removePayment(id) {
+    if (!confirm('Remove this payment method?')) return;
+    D.payments = D.payments.filter(m => m.id !== id);
+    save(); renderPayments();
+    toast('Payment method removed.', 'bi-credit-card');
+}
+
+document.getElementById('openAddPaymentBtn').addEventListener('click', () => {
+    ['cardName','cardNumber','cardExpiry','cardCvv'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('cardDefault').checked = false;
+    openModal('paymentModal');
+});
+
+document.getElementById('savePaymentBtn').addEventListener('click', () => {
+    const name   = document.getElementById('cardName').value.trim();
+    const num    = document.getElementById('cardNumber').value.replace(/\s/g,'');
+    const expiry = document.getElementById('cardExpiry').value.trim();
+    const cvv    = document.getElementById('cardCvv').value.trim();
+    if (!name || num.length < 12 || !expiry || cvv.length < 3) { toast('Please fill in all card details.', 'bi-exclamation-circle'); return; }
+    const isDef = document.getElementById('cardDefault').checked;
+    if (isDef) D.payments.forEach(m => m.isDefault = false);
+    D.payments.push({ id: Date.now(), type:'card', name:`${detectCardType(num)} ending in ${num.slice(-4)}`, expiry, isDefault: isDef });
+    save(); renderPayments();
+    closeModal('paymentModal');
+    toast('Card added successfully!', 'bi-check-circle-fill');
+});
+
+function detectCardType(num) {
+    if (/^4/.test(num)) return 'Visa';
+    if (/^5[1-5]/.test(num)) return 'Mastercard';
+    if (/^3[47]/.test(num)) return 'Amex';
+    return 'Card';
+}
+
+// Card number formatting
+document.getElementById('cardNumber').addEventListener('input', e => {
+    e.target.value = e.target.value.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim();
+});
+document.getElementById('cardExpiry').addEventListener('input', e => {
+    let v = e.target.value.replace(/\D/g,'').slice(0,4);
+    if (v.length >= 2) v = v.slice(0,2) + '/' + v.slice(2);
+    e.target.value = v;
+});
+
+/* ══ LOYALTY ══ */
+function renderLoyalty() {
+    document.getElementById('loyaltyPtsDisplay').textContent = D.loyaltyPts.toLocaleString('en-IN');
+    document.querySelector('.loyalty-equiv').textContent = `Equivalent to ₹${D.loyaltyPts.toLocaleString('en-IN')} in discounts`;
+    document.getElementById('nc-loyalty').textContent = D.loyaltyPts.toLocaleString('en-IN');
+    document.getElementById('st-points').textContent = D.loyaltyPts.toLocaleString('en-IN');
+    const tbody = document.getElementById('pointsHistoryBody');
+    tbody.innerHTML = D.pointsHistory.map(e => `
+        <tr>
+            <td>${e.date}</td>
+            <td>${e.desc}</td>
+            <td class="${e.earned ? 'pts-earned' : ''}">${e.earned ? '+'+e.earned : '—'}</td>
+            <td class="${e.used ? 'pts-used' : ''}">${e.used ? '-'+e.used : '—'}</td>
+            <td><strong>${e.balance.toLocaleString('en-IN')}</strong></td>
+        </tr>`).join('');
+}
+
+document.getElementById('redeemBtn').addEventListener('click', () => {
+    if (D.loyaltyPts < 100) { toast('You need at least 100 points to redeem.', 'bi-exclamation-circle'); return; }
+    const amt = parseInt(prompt(`You have ${D.loyaltyPts.toLocaleString('en-IN')} points.\nHow many would you like to redeem? (min 100, 1 pt = ₹1)`));
+    if (!amt || isNaN(amt)) return;
+    if (amt < 100) { toast('Minimum redemption is 100 points.', 'bi-exclamation-circle'); return; }
+    if (amt > D.loyaltyPts) { toast('You don\'t have enough points.', 'bi-exclamation-circle'); return; }
+    D.loyaltyPts -= amt;
+    D.pointsHistory.unshift({ date: new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'}), desc:'Points Redeemed', earned:0, used:amt, balance:D.loyaltyPts });
+    save(); renderLoyalty();
+    toast(`₹${amt} discount applied! 🎉`, 'bi-gift-fill');
+});
+
+/* ══ SETTINGS ══ */
+document.getElementById('openChangePwdBtn').addEventListener('click', () => openModal('pwdModal'));
+document.getElementById('open2FABtn').addEventListener('click', () => openModal('tfaModal'));
+
+document.getElementById('savePwdBtn').addEventListener('click', () => {
+    const cur  = document.getElementById('curPwd').value;
+    const nw   = document.getElementById('newPwd').value;
+    const conf = document.getElementById('confPwd').value;
+    if (!cur || !nw || !conf) { toast('Please fill in all fields.', 'bi-exclamation-circle'); return; }
+    if (nw !== conf) { toast('New passwords do not match.', 'bi-exclamation-circle'); return; }
+    if (nw.length < 8) { toast('Password must be at least 8 characters.', 'bi-exclamation-circle'); return; }
+    closeModal('pwdModal');
+    ['curPwd','newPwd','confPwd'].forEach(id => document.getElementById(id).value = '');
+    toast('Password updated successfully!', 'bi-shield-check');
+});
+
+document.getElementById('saveTfaBtn').addEventListener('click', () => {
+    const code = document.getElementById('tfaCode').value.trim();
+    if (code.length !== 6 || isNaN(code)) { toast('Enter a valid 6-digit code.', 'bi-exclamation-circle'); return; }
+    closeModal('tfaModal');
+    document.getElementById('tfaCode').value = '';
+    toast('Two-factor authentication enabled!', 'bi-shield-lock-fill');
+});
+
+document.getElementById('deleteAccountBtn').addEventListener('click', () => {
+    if (!confirm('Delete your account permanently? This cannot be undone.')) return;
+    if (!confirm('Last chance — ALL your data will be erased. Continue?')) return;
+    localStorage.removeItem('clothifyDashboard');
+    localStorage.removeItem('clothifyCart');
+    toast('Account deleted. Redirecting…', 'bi-trash3');
+    setTimeout(() => location.href = 'index.html', 1800);
+});
+
+/* ══ MODAL HELPERS ══ */
+function openModal(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow = 'hidden'; }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow = ''; }
+
+function bindGlobalEvents() {
+    document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.close));
+    });
+    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+        backdrop.addEventListener('click', e => {
+            if (e.target === backdrop) closeModal(backdrop.id);
+        });
+    });
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(m => closeModal(m.id));
+    });
+}
+
+/* ══ CART BADGE ══ */
+function updateCartBadge() {
+    const cart = JSON.parse(localStorage.getItem('clothifyCart') || '[]');
+    document.getElementById('cartBadge').textContent = cart.reduce((t,i) => t + (i.quantity||1), 0);
+}
+
+/* ══ TOAST ══ */
+function toast(msg, icon = 'bi-check-circle-fill') {
+    const stack = document.getElementById('toastStack');
+    const t = document.createElement('div');
+    t.className = 'toast-item';
+    t.innerHTML = `<i class="bi ${icon}"></i><span>${msg}</span>`;
+    stack.appendChild(t);
+    requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add('show')));
+    setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 400); }, 3200);
+}
+
+/* ══ UTILS ══ */
+function formatDate(str) {
+    return new Date(str).toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+}
+</script>
+</body>
+</html>

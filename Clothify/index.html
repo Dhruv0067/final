@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clothify | Premium Fashion Brand</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/bootstrap-icons-1.11.3/font/bootstrap-icons.min.css">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --accent: #c8973a;
+            --accent-light: #e8c97a;
+            --light-bg: #faf9f7;
+            --border: rgba(0,0,0,0.07);
+            --shadow-sm: 0 2px 20px rgba(0,0,0,0.06);
+            --shadow-md: 0 8px 40px rgba(0,0,0,0.10);
+            --shadow-lg: 0 20px 60px rgba(0,0,0,0.14);
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; background: var(--light-bg); color: var(--primary); overflow-x: hidden; }
+
+        /* ── PAGE LOADER ── */
+        #pageLoader {
+            position: fixed; inset: 0; background: #fff; z-index: 99999;
+            display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 20px;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        #pageLoader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .loader-brand { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; letter-spacing: 6px; color: var(--primary); }
+        .loader-brand span { color: var(--accent); }
+        .loader-track { width: 180px; height: 2px; background: #eee; overflow: hidden; }
+        .loader-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--accent-light)); animation: loadfill 1.8s var(--ease) forwards; }
+        @keyframes loadfill { to { width: 100%; } }
+
+        /* ── ANNOUNCEMENT BAR ── */
+        #announcementBar {
+            background: var(--primary); color: #fff; padding: 9px 0;
+            font-size: 11.5px; letter-spacing: 1px; overflow: hidden;
+            transition: height 0.4s ease, padding 0.4s ease, opacity 0.3s ease;
+        }
+        #announcementBar.hide { height: 0 !important; padding: 0 !important; opacity: 0; }
+        .marquee-wrap { overflow: hidden; white-space: nowrap; }
+        .marquee-inner { display: inline-block; animation: mq 30s linear infinite; }
+        .marquee-inner span { margin: 0 36px; }
+        .marquee-inner .dot { color: var(--accent); }
+        @keyframes mq { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+        /* ── NAVBAR ── */
+        #mainNavbar {
+            background: #fff; border-bottom: 1px solid var(--border);
+            transition: box-shadow 0.4s ease, top 0.4s ease; position: relative; z-index: 1000;
+        }
+        #mainNavbar.sticky {
+            position: fixed; top: 0; left: 0; right: 0;
+            box-shadow: var(--shadow-md);
+            animation: navSlideDown 0.4s var(--ease);
+        }
+        @keyframes navSlideDown { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+        .nav-container { max-width: 1320px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; height: 72px; gap: 24px; }
+        .brand { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; letter-spacing: 3px; color: var(--primary) !important; text-decoration: none; white-space: nowrap; }
+        .brand span { color: var(--accent); }
+
+        /* Nav Links */
+        .nav-list { display: flex; align-items: center; list-style: none; gap: 2px; margin: 0; padding: 0; flex: 1; justify-content: center; }
+        .nav-list > li > a {
+            display: flex; align-items: center; gap: 4px; padding: 8px 14px;
+            font-size: 13px; font-weight: 500; color: var(--primary); text-decoration: none;
+            border-radius: 6px; transition: all 0.3s ease; position: relative; letter-spacing: 0.2px;
+        }
+        .nav-list > li > a::after {
+            content: ''; position: absolute; bottom: 4px; left: 14px; right: 14px;
+            height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: center;
+            transition: transform 0.3s ease; border-radius: 2px;
+        }
+        .nav-list > li > a:hover, .nav-list > li > a.active { color: var(--accent); background: rgba(200,151,58,0.07); }
+        .nav-list > li > a:hover::after, .nav-list > li > a.active::after { transform: scaleX(1); }
+        .nav-chevron { font-size: 10px; transition: transform 0.3s ease; display: inline-block; }
+        .has-mega:hover .nav-chevron { transform: rotate(180deg); }
+
+        /* ── MEGA MENU ── */
+        .has-mega { position: relative; }
+        /* Bridge the gap between menu and dropdown */
+        .has-mega::after {
+            content: ''; position: absolute; top: 100%; left: 0; right: 0;
+            height: 20px; background: transparent;
+        }
+        .mega-dd {
+            position: absolute; top: calc(100% + 10px); left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            width: 660px; background: #fff; border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg); display: grid; grid-template-columns: 1fr 1fr 1fr;
+            opacity: 0; pointer-events: none;
+            transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+            overflow: hidden; z-index: 100;
+        }
+        .mega-dd::before {
+            content: ''; position: absolute; top: -6px; left: 50%; transform: translateX(-50%);
+            border: 6px solid transparent; border-bottom-color: #fff; border-top: none;
+        }
+        .has-mega:hover .mega-dd { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+        .mega-item {
+            display: block; text-decoration: none; border-right: 1px solid var(--border);
+            overflow: hidden; transition: background 0.3s; position: relative;
+        }
+        .mega-item:last-child { border-right: none; }
+        .mega-item:hover { background: #faf9f7; }
+        .mega-img { overflow: hidden; aspect-ratio: 1 / 1.1; }
+        .mega-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease), filter 0.4s; filter: brightness(0.88); }
+        .mega-item:hover .mega-img img { transform: scale(1.07); filter: brightness(1); }
+        .mega-body { padding: 14px 16px 18px; }
+        .mega-title { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 600; color: var(--primary); margin-bottom: 3px; }
+        .mega-sub { font-size: 11.5px; color: var(--accent); font-weight: 500; }
+        .mega-arrow {
+            position: absolute; bottom: 14px; right: 14px;
+            width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: #fff;
+            display: flex; align-items: center; justify-content: center; font-size: 12px;
+            opacity: 0; transform: translateX(6px); transition: all 0.3s;
+        }
+        .mega-item:hover .mega-arrow { opacity: 1; transform: translateX(0); }
+
+        /* Nav Right */
+        .nav-right { display: flex; align-items: center; gap: 6px; }
+        .nav-icon {
+            width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            background: transparent; border: 1.5px solid transparent; color: var(--primary); font-size: 18px;
+            transition: all 0.3s ease; cursor: pointer; text-decoration: none; position: relative;
+        }
+        .nav-icon:hover { background: var(--primary); color: #fff; border-color: var(--primary); transform: scale(1.05); }
+        .cart-count {
+            position: absolute; top: -2px; right: -2px; width: 18px; height: 18px;
+            background: var(--accent); border-radius: 50%; font-size: 9px; font-weight: 700;
+            color: var(--primary); display: flex; align-items: center; justify-content: center;
+            border: 2px solid #fff; transition: transform 0.2s;
+        }
+        .btn-nav {
+            background: var(--primary); color: #fff; border: none;
+            padding: 9px 22px; font-size: 12.5px; font-weight: 500;
+            font-family: 'Poppins', sans-serif; cursor: pointer; text-decoration: none;
+            transition: all 0.3s ease; border-radius: 4px; letter-spacing: 0.2px;
+        }
+        .btn-nav:hover { background: var(--accent); color: var(--primary); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(200,151,58,0.35); }
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; margin-left: auto; }
+        .hamburger span { width: 24px; height: 2px; background: var(--primary); border-radius: 2px; transition: all 0.3s; display: block; }
+
+        /* ── MOBILE NAV ── */
+        .mobile-nav {
+            position: fixed; inset: 0; background: #fff; z-index: 9999; overflow-y: auto;
+            transform: translateX(-100%); transition: transform 0.4s var(--ease);
+        }
+        .mobile-nav.open { transform: translateX(0); }
+        .mob-header { display: flex; justify-content: space-between; align-items: center; padding: 20px 28px; border-bottom: 1px solid var(--border); }
+        .mob-close { width: 40px; height: 40px; background: #f5f5f5; border: none; border-radius: 50%; font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .mob-links a { display: block; padding: 18px 28px; font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 600; color: var(--primary); text-decoration: none; border-bottom: 1px solid var(--border); transition: color 0.3s; }
+        .mob-links a:hover { color: var(--accent); }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 90vh; display: flex; align-items: center;
+            background: url('assets/images/hero-bg.jpg') center/cover no-repeat;
+            position: relative; overflow: hidden;
+        }
+        .hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(110deg, rgba(255,255,255,0.97) 0%, rgba(255,255,255,0.82) 40%, rgba(255,255,255,0.1) 100%); }
+        .hero::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 100px; background: linear-gradient(to top, var(--light-bg), transparent); }
+        .hero-inner { position: relative; z-index: 2; padding: 80px 0; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(200,151,58,0.1); border: 1px solid rgba(200,151,58,0.25);
+            color: var(--accent); font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
+            text-transform: uppercase; padding: 6px 16px; border-radius: 20px; margin-bottom: 22px;
+            opacity: 0; animation: fadeUp 0.7s 0.3s forwards;
+        }
+        .hero-h1 {
+            font-family: 'Playfair Display', serif; font-size: clamp(48px, 7vw, 88px);
+            font-weight: 700; line-height: 1.0; color: var(--primary); margin-bottom: 22px;
+            opacity: 0; animation: fadeUp 0.8s 0.5s forwards;
+        }
+        .hero-h1 em { font-style: italic; color: var(--accent); display: block; }
+        .hero-p { font-size: 15.5px; color: #6b7280; max-width: 460px; line-height: 1.85; margin-bottom: 36px; font-weight: 300; opacity: 0; animation: fadeUp 0.7s 0.7s forwards; }
+        .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.7s 0.9s forwards; }
+        .btn-main { background: var(--primary); color: #fff; padding: 14px 34px; font-size: 13.5px; font-weight: 600; font-family: 'Poppins', sans-serif; border: 2px solid var(--primary); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all 0.35s ease; border-radius: 4px; position: relative; overflow: hidden; }
+        .btn-main::after { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(120deg, transparent, rgba(255,255,255,0.15), transparent); transition: left 0.5s; }
+        .btn-main:hover { background: var(--accent); border-color: var(--accent); color: var(--primary); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(200,151,58,0.35); }
+        .btn-main:hover::after { left: 100%; }
+        .btn-ghost { background: transparent; color: var(--primary); padding: 14px 34px; font-size: 13.5px; font-weight: 500; font-family: 'Poppins', sans-serif; border: 2px solid var(--primary); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: all 0.35s ease; border-radius: 4px; }
+        .btn-ghost:hover { background: var(--primary); color: #fff; transform: translateY(-2px); }
+        .hero-numbers { display: flex; gap: 36px; margin-top: 52px; padding-top: 32px; border-top: 1px solid var(--border); opacity: 0; animation: fadeUp 0.7s 1.1s forwards; }
+        .hero-num-val { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: var(--primary); display: block; }
+        .hero-num-lbl { font-size: 11px; color: #9ca3af; letter-spacing: 0.5px; }
+
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ── TICKER STRIP ── */
+        .ticker { background: var(--primary); padding: 15px 0; overflow: hidden; }
+        .ticker-inner { display: inline-block; white-space: nowrap; animation: mq 22s linear infinite; font-size: 12.5px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.65); }
+        .ticker-inner .gold { color: var(--accent); margin: 0 18px; font-size: 14px; }
+
+        /* ── SECTION COMMONS ── */
+        .sec-tag { font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); display: block; margin-bottom: 8px; }
+        .sec-title { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 48px); font-weight: 700; color: var(--primary); line-height: 1.15; margin-bottom: 14px; }
+        .sec-title em { font-style: italic; color: var(--accent); }
+        .divider { width: 50px; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-light)); border-radius: 2px; margin: 12px 0 24px; }
+        .divider.center { margin: 12px auto 24px; }
+        .sec-desc { font-size: 14.5px; color: #6b7280; line-height: 1.8; max-width: 520px; }
+
+        /* ── FEATURES ── */
+        .features-section { padding: 70px 0; background: var(--light-bg); }
+        .feat-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 32px 24px; text-align: center; transition: all 0.4s var(--ease); height: 100%; position: relative; overflow: hidden; }
+        .feat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-light)); transform: scaleX(0); transition: transform 0.4s ease; }
+        .feat-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+        .feat-card:hover::before { transform: scaleX(1); }
+        .feat-icon { width: 64px; height: 64px; border-radius: 50%; background: rgba(200,151,58,0.1); border: 1.5px solid rgba(200,151,58,0.2); display: flex; align-items: center; justify-content: center; font-size: 26px; color: var(--accent); margin: 0 auto 18px; transition: all 0.4s var(--ease); }
+        .feat-card:hover .feat-icon { background: var(--primary); color: #fff; border-color: var(--primary); transform: rotate(8deg) scale(1.05); }
+        .feat-title { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+        .feat-text { font-size: 13px; color: #6b7280; line-height: 1.75; }
+
+        /* ── CATEGORIES ── */
+        .cats-section { padding: 100px 0; background: #fff; }
+        .cat-card { position: relative; overflow: hidden; cursor: pointer; border-radius: 6px; aspect-ratio: 3/4; box-shadow: var(--shadow-sm); transition: all 0.45s var(--ease); }
+        .cat-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+        .cat-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease), filter 0.5s; filter: brightness(0.72); }
+        .cat-card:hover img { transform: scale(1.08); filter: brightness(0.88); }
+        .cat-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(26,26,46,0.88) 0%, transparent 55%); display: flex; flex-direction: column; justify-content: flex-end; padding: 26px; }
+        .cat-badge { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); background: rgba(200,151,58,0.15); border: 1px solid rgba(200,151,58,0.3); padding: 4px 12px; border-radius: 20px; margin-bottom: 10px; transform: translateY(8px); opacity: 0; transition: all 0.4s 0.05s; }
+        .cat-card:hover .cat-badge { transform: translateY(0); opacity: 1; }
+        .cat-title { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+        .cat-sub { font-size: 12px; color: rgba(255,255,255,0.55); }
+        .cat-link { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-size: 12.5px; font-weight: 500; margin-top: 14px; transform: translateX(-4px); opacity: 0; transition: all 0.4s 0.1s; text-decoration: none; }
+        .cat-link .ci { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 13px; transition: transform 0.3s; }
+        .cat-card:hover .cat-link { opacity: 1; transform: translateX(0); }
+        .cat-card:hover .cat-link .ci { transform: translateX(3px); }
+
+        /* ── PRODUCTS ── */
+        .products-section { padding: 100px 0; background: var(--light-bg); }
+        .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 36px; }
+        .ftab { padding: 8px 22px; border-radius: 25px; font-size: 12.5px; font-weight: 500; border: 1.5px solid var(--border); background: transparent; cursor: pointer; transition: all 0.3s ease; font-family: 'Poppins', sans-serif; color: #6b7280; }
+        .ftab:hover, .ftab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .pcard { background: #fff; border-radius: 8px; overflow: hidden; transition: all 0.4s var(--ease); box-shadow: var(--shadow-sm); border: 1px solid var(--border); display: none; }
+        .pcard.show { display: block; animation: pIn 0.5s var(--ease) both; }
+        @keyframes pIn { from { opacity: 0; transform: scale(0.95) translateY(12px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+        .pcard:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+        .pimg { position: relative; overflow: hidden; aspect-ratio: 3/4; }
+        .pimg img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.65s var(--ease); }
+        .pcard:hover .pimg img { transform: scale(1.06); }
+        .pbadges { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; }
+        .bnew { background: var(--accent); color: var(--primary); font-size: 9.5px; font-weight: 700; letter-spacing: 1.5px; padding: 4px 10px; border-radius: 3px; text-transform: uppercase; }
+        .bsale { background: var(--primary); color: #fff; font-size: 9.5px; font-weight: 700; letter-spacing: 1.5px; padding: 4px 10px; border-radius: 3px; text-transform: uppercase; }
+        .pwish { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 17px; cursor: pointer; transition: all 0.3s; opacity: 0; transform: translateX(6px); box-shadow: var(--shadow-sm); }
+        .pcard:hover .pwish { opacity: 1; transform: translateX(0); }
+        .pwish:hover { background: #fee; color: #e74c3c; transform: scale(1.1) !important; }
+        .pactions { position: absolute; bottom: 0; left: 0; right: 0; display: flex; transform: translateY(100%); transition: transform 0.4s var(--ease); }
+        .pcard:hover .pactions { transform: translateY(0); }
+        .pac { flex: 1; background: var(--primary); color: #fff; border: none; padding: 13px; font-size: 12px; font-weight: 500; font-family: 'Poppins', sans-serif; cursor: pointer; transition: background 0.3s; border-right: 1px solid rgba(255,255,255,0.1); }
+        .pac:last-child { border-right: none; }
+        .pac:hover { background: var(--accent); color: var(--primary); }
+        .pbody { padding: 18px; }
+        .pcat { font-size: 10.5px; color: var(--accent); font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 5px; }
+        .pname { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 600; color: var(--primary); margin-bottom: 10px; line-height: 1.3; }
+        .pprices { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .pcur { font-size: 16px; font-weight: 700; color: var(--primary); }
+        .pold { font-size: 13px; color: #9ca3af; text-decoration: line-through; }
+        .psave { font-size: 11px; font-weight: 600; color: #16a34a; background: rgba(22,163,74,0.1); padding: 2px 8px; border-radius: 10px; }
+        .pstars { display: flex; align-items: center; gap: 4px; margin-top: 8px; font-size: 13px; color: var(--accent); }
+        .pstars span { font-size: 11px; color: #9ca3af; }
+
+        /* ── PROMO BANNER ── */
+        .promo { background: var(--primary); padding: 80px 0; position: relative; overflow: hidden; }
+        .promo::before { content: 'CLOTHIFY'; position: absolute; font-family: 'Playfair Display', serif; font-size: 160px; font-weight: 700; font-style: italic; color: rgba(255,255,255,0.025); top: 50%; left: 50%; transform: translate(-50%,-50%); white-space: nowrap; pointer-events: none; }
+        .promo-tag { font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; display: block; }
+        .promo-title { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4.5vw, 52px); font-weight: 700; color: #fff; line-height: 1.1; margin-bottom: 18px; }
+        .promo-title em { font-style: italic; color: var(--accent-light); }
+        .promo-desc { font-size: 14.5px; color: rgba(255,255,255,0.55); max-width: 400px; line-height: 1.8; margin-bottom: 28px; }
+        .countdown { display: flex; gap: 16px; margin-bottom: 36px; }
+        .cdItem { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; padding: 14px 18px; text-align: center; min-width: 70px; }
+        .cdVal { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; color: #fff; display: block; line-height: 1; }
+        .cdLbl { font-size: 9.5px; color: rgba(255,255,255,0.35); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px; display: block; }
+        .promo-img { border-radius: 8px; overflow: hidden; box-shadow: 0 32px 80px rgba(0,0,0,0.45); transform: rotate(2deg); transition: transform 0.5s var(--ease); }
+        .promo-img:hover { transform: rotate(0deg) scale(1.02); }
+        .promo-img img { width: 100%; display: block; }
+
+        /* ── TESTIMONIALS ── */
+        .testi-section { padding: 100px 0; background: #fff; }
+        .tcard { background: var(--light-bg); border: 1px solid var(--border); border-radius: 8px; padding: 36px; transition: all 0.4s var(--ease); height: 100%; position: relative; overflow: hidden; }
+        .tcard::before { content: '"'; font-family: 'Playfair Display', serif; font-size: 120px; font-weight: 700; color: rgba(200,151,58,0.08); position: absolute; top: -8px; right: 18px; line-height: 1; pointer-events: none; }
+        .tcard:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); background: #fff; border-color: rgba(200,151,58,0.2); }
+        .t-stars { color: var(--accent); font-size: 15px; margin-bottom: 16px; }
+        .t-text { font-family: 'Playfair Display', serif; font-size: 16.5px; font-style: italic; line-height: 1.75; color: var(--primary); margin-bottom: 24px; }
+        .t-author { display: flex; align-items: center; gap: 14px; }
+        .t-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(200,151,58,0.3); }
+        .t-name { font-size: 14px; font-weight: 600; color: var(--primary); margin-bottom: 2px; }
+        .t-loc { font-size: 12px; color: #9ca3af; }
+        .t-verified { font-size: 10.5px; color: var(--accent); font-weight: 600; display: flex; align-items: center; gap: 4px; margin-top: 2px; }
+
+        /* ── MEMBERS CLUB ── */
+        .members-section { padding: 100px 0; background: var(--light-bg); }
+        .members-card { background: var(--primary); border-radius: 12px; padding: 68px 60px; position: relative; overflow: hidden; }
+        .members-card::before { content: ''; position: absolute; inset: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23c8973a' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/svg%3E"); pointer-events: none; }
+        .members-blob { position: absolute; right: -80px; top: -80px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(200,151,58,0.12), transparent 70%); pointer-events: none; animation: blobPulse 6s ease-in-out infinite; }
+        @keyframes blobPulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+        .mem-tag { font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; display: block; }
+        .mem-title { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 44px); font-weight: 700; color: #fff; line-height: 1.1; margin-bottom: 16px; }
+        .mem-title em { font-style: italic; color: var(--accent-light); }
+        .mem-desc { font-size: 14.5px; color: rgba(255,255,255,0.5); max-width: 480px; line-height: 1.85; margin-bottom: 28px; }
+        .mem-perks { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
+        .mem-perk { display: flex; align-items: center; gap: 7px; font-size: 13px; color: rgba(255,255,255,0.65); }
+        .mem-perk i { color: var(--accent); font-size: 15px; }
+        .mem-form { display: flex; max-width: 460px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); border-radius: 6px; overflow: hidden; }
+        .mem-form input { flex: 1; background: transparent; border: none; padding: 14px 20px; font-size: 13.5px; color: #fff; font-family: 'Poppins', sans-serif; outline: none; }
+        .mem-form input::placeholder { color: rgba(255,255,255,0.3); }
+        .mem-form button { background: var(--accent); color: var(--primary); border: none; padding: 14px 26px; font-size: 13px; font-weight: 700; font-family: 'Poppins', sans-serif; cursor: pointer; white-space: nowrap; transition: background 0.3s; }
+        .mem-form button:hover { background: var(--accent-light); }
+
+        /* ── SCROLL REVEAL ── */
+        .reveal { opacity: 0; transform: translateY(36px); transition: opacity 0.85s ease, transform 0.85s var(--ease); }
+        .reveal-l { opacity: 0; transform: translateX(-36px); transition: opacity 0.85s ease, transform 0.85s var(--ease); }
+        .reveal-r { opacity: 0; transform: translateX(36px); transition: opacity 0.85s ease, transform 0.85s var(--ease); }
+        .reveal.vis, .reveal-l.vis, .reveal-r.vis { opacity: 1; transform: none; }
+        .d1 { transition-delay: 0.1s !important; } .d2 { transition-delay: 0.2s !important; } .d3 { transition-delay: 0.3s !important; } .d4 { transition-delay: 0.4s !important; }
+
+        /* ── FOOTER ── */
+        .footer { background: var(--primary); padding: 80px 0 0; }
+        .footer-logo { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; letter-spacing: 4px; color: #fff; text-decoration: none; display: block; margin-bottom: 16px; }
+        .footer-logo span { color: var(--accent); }
+        .footer-desc { font-size: 13.5px; color: rgba(255,255,255,0.4); line-height: 1.9; margin-bottom: 24px; max-width: 280px; }
+        .footer-socials { display: flex; gap: 10px; }
+        .fsocial { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.55); font-size: 16px; transition: all 0.3s; text-decoration: none; }
+        .fsocial:hover { background: var(--accent); color: var(--primary); border-color: var(--accent); transform: translateY(-3px); }
+        .fhd { font-size: 11px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 20px; }
+        .flinks { list-style: none; padding: 0; }
+        .flinks li { margin-bottom: 10px; }
+        .flinks a { font-size: 13.5px; color: rgba(255,255,255,0.45); text-decoration: none; transition: color 0.3s; display: inline-flex; align-items: center; gap: 0; }
+        .flinks a:hover { color: var(--accent); padding-left: 4px; }
+        .fnl-wrap { display: flex; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 4px; overflow: hidden; }
+        .fnl-wrap input { flex: 1; background: transparent; border: none; padding: 12px 16px; font-size: 13px; color: #fff; font-family: 'Poppins', sans-serif; outline: none; }
+        .fnl-wrap input::placeholder { color: rgba(255,255,255,0.28); }
+        .fnl-wrap button { background: var(--accent); color: var(--primary); border: none; padding: 12px 20px; font-size: 13px; font-weight: 700; font-family: 'Poppins', sans-serif; cursor: pointer; transition: background 0.3s; }
+        .fnl-wrap button:hover { background: var(--accent-light); }
+        .footer-bottom { margin-top: 60px; padding: 22px 0; border-top: 1px solid rgba(255,255,255,0.07); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .fcopy { font-size: 12.5px; color: rgba(255,255,255,0.28); }
+        .fpay { display: flex; gap: 10px; }
+        .fpay i { font-size: 22px; color: rgba(255,255,255,0.25); transition: color 0.3s; cursor: default; }
+        .fpay i:hover { color: var(--accent); }
+
+        /* ── BACK TO TOP ── */
+        #btt { position: fixed; bottom: 30px; right: 30px; width: 46px; height: 46px; background: var(--primary); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; z-index: 999; box-shadow: var(--shadow-md); border: 2px solid var(--accent); opacity: 0; transform: translateY(10px); transition: all 0.35s ease; text-decoration: none; }
+        #btt.show { opacity: 1; transform: translateY(0); }
+        #btt:hover { background: var(--accent); color: var(--primary); transform: translateY(-3px) !important; }
+
+        /* ── TOAST ── */
+        #toast { position: fixed; bottom: 82px; right: 30px; background: var(--primary); color: #fff; padding: 12px 22px; font-size: 13px; font-family: 'Poppins',sans-serif; border-left: 3px solid var(--accent); box-shadow: var(--shadow-md); z-index: 9999; border-radius: 4px; opacity: 0; transform: translateX(10px); transition: all 0.35s; pointer-events: none; }
+        #toast.show { opacity: 1; transform: translateX(0); }
+
+        @media (max-width: 992px) {
+            .nav-list, .nav-right { display: none; }
+            .hamburger { display: flex; }
+        }
+        @media (max-width: 576px) {
+            .hero-numbers { flex-wrap: wrap; gap: 20px; }
+            .countdown { flex-wrap: wrap; }
+            .mem-form { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- PAGE LOADER -->
+<div id="pageLoader">
+    <div class="loader-brand">CLOTH<span>I</span>FY</div>
+    <div class="loader-track"><div class="loader-fill"></div></div>
+</div>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+    <div class="mob-header">
+        <span class="brand">CLOTH<span>I</span>FY</span>
+        <button class="mob-close" onclick="closeMob()"><i class="bi bi-x"></i></button>
+    </div>
+    <div class="mob-links">
+        <a href="#">Home</a>
+        <a href="about.html">About</a>
+        <a href="products.html?category=Womens">Womens</a>
+        <a href="products.html?category=Mens">Mens</a>
+        <a href="products.html?category=Kids">Kids</a>
+        <a href="products.html">New Arraival</a>
+        <a href="login.html">Login</a>
+        <a href="cart.html">Cart</a>
+    </div>
+</div>
+
+<!-- BACK TO TOP -->
+<a id="btt" href="#"><i class="bi bi-arrow-up"></i></a>
+<!-- TOAST -->
+<div id="toast">✓ Item added to cart!</div>
+
+<!-- ANNOUNCEMENT BAR -->
+<div id="announcementBar">
+    <div class="marquee-wrap">
+        <div class="marquee-inner">
+            <span>✦ Free Complimentary Shipping on all Premium Orders</span>
+            <span class="dot"> ◆ </span>
+            <span>Limited Edition: The Winter Silk Series is Here</span>
+            <span class="dot"> ◆ </span>
+            <span>Visit our New Flagship Atelier in Mumbai</span>
+            <span class="dot"> ◆ </span>
+            <span>Join the Elite: Member's Club — Exclusive Early Access Now Open</span>
+            <span class="dot"> ◆ </span>
+            <span>✦ Free Complimentary Shipping on all Premium Orders</span>
+            <span class="dot"> ◆ </span>
+            <span>Limited Edition: The Winter Silk Series is Here</span>
+            <span class="dot"> ◆ </span>
+            <span>Visit our New Flagship Atelier in Mumbai</span>
+            <span class="dot"> ◆ </span>
+            <span>Join the Elite: Member's Club — Exclusive Early Access Now Open</span>
+            <span class="dot"> ◆ </span>
+        </div>
+    </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="mainNavbar">
+    <div class="nav-container">
+        <a class="brand" href="#">CLOTH<span>I</span>FY</a>
+
+        <ul class="nav-list">
+            <li><a href="#" class="active">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li class="has-mega">
+                <a href="#">Shop <i class="bi bi-chevron-down nav-chevron"></i></a>
+                <div class="mega-dd">
+                    <a class="mega-item" href="products.html?category=Womens">
+                        <div class="mega-img"><img src="assets/images/womens-category.jpg" alt="Womens"></div>
+                        <div class="mega-body"><div class="mega-title">Womens</div><div class="mega-sub">Timeless Grace · 48 Pieces</div></div>
+                        <div class="mega-arrow"><i class="bi bi-arrow-right"></i></div>
+                    </a>
+                    <a class="mega-item" href="products.html?category=Mens">
+                        <div class="mega-img"><img src="assets/images/mens-category.jpg" alt="Mens"></div>
+                        <div class="mega-body"><div class="mega-title">Mens</div><div class="mega-sub">Modern Sophistication · 36 Pieces</div></div>
+                        <div class="mega-arrow"><i class="bi bi-arrow-right"></i></div>
+                    </a>
+                    <a class="mega-item" href="products.html?category=Kids">
+                        <div class="mega-img"><img src="assets/images/kids-category.jpg" alt="Kids"></div>
+                        <div class="mega-body"><div class="mega-title">Kids</div><div class="mega-sub">Playful Elegance · 24 Pieces</div></div>
+                        <div class="mega-arrow"><i class="bi bi-arrow-right"></i></div>
+                    </a>
+                </div>
+            </li>
+            <li><a href="#grid">New Arraival</a></li>
+            
+        </ul>
+
+        <div class="nav-right">
+            
+            
+            <a class="nav-icon" href="cart.html" title="Cart" style="position:relative">
+                <i class="bi bi-bag"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </a>
+            <a class="btn-nav" href="login.html">Login</a>
+        </div>
+
+        <div class="hamburger" onclick="openMob()">
+            <span></span><span></span><span></span>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="hero-inner">
+                    <div class="hero-badge"><i class="bi bi-stars"></i> SS 2026 Collection</div>
+                    <h1 class="hero-h1">Elevate Your<br><em>Style Quotient</em></h1>
+                    <p class="hero-p">Discover the essence of premium fashion with Clothify. Curated collections crafted for the modern, discerning lifestyle.</p>
+                    <div class="hero-btns">
+                        <a href="#shop" class="btn-main"><i class="bi bi-bag-heart"></i> Shop Now</a>
+                        <a href="about.html" class="btn-ghost"><i class="bi bi-play-circle"></i> Our Story</a>
+                    </div>
+                    <div class="hero-numbers">
+                        <div><span class="hero-num-val">500+</span><span class="hero-num-lbl">Curated Pieces</span></div>
+                        <div><span class="hero-num-val">12K+</span><span class="hero-num-lbl">Happy Clients</span></div>
+                        <div><span class="hero-num-val">4.9★</span><span class="hero-num-lbl">Avg. Rating</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker">
+    <div class="ticker-inner">
+        <span>Premium Quality</span><span class="gold">✦</span><span>Free Shipping</span><span class="gold">✦</span><span>Handcrafted</span><span class="gold">✦</span><span>Luxury Fashion</span><span class="gold">✦</span><span>New Arraival</span><span class="gold">✦</span><span>Exclusive Members</span><span class="gold">✦</span>
+        <span>Premium Quality</span><span class="gold">✦</span><span>Free Shipping</span><span class="gold">✦</span><span>Handcrafted</span><span class="gold">✦</span><span>Luxury Fashion</span><span class="gold">✦</span><span>New Arraival</span><span class="gold">✦</span><span>Exclusive Members</span><span class="gold">✦</span>
+    </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features-section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-6 col-md-3 reveal d1"><div class="feat-card"><div class="feat-icon"><i class="bi bi-truck"></i></div><div class="feat-title">Free Shipping</div><div class="feat-text">Complimentary express delivery on all premium orders above ₹2,000</div></div></div>
+            <div class="col-6 col-md-3 reveal d2"><div class="feat-card"><div class="feat-icon"><i class="bi bi-award"></i></div><div class="feat-title">Artisan Crafted</div><div class="feat-text">Every piece handcrafted by master tailors using heritage techniques</div></div></div>
+            <div class="col-6 col-md-3 reveal d3"><div class="feat-card"><div class="feat-icon"><i class="bi bi-arrow-counterclockwise"></i></div><div class="feat-title">Easy Returns</div><div class="feat-text">Hassle-free 30-day returns with full concierge customer support</div></div></div>
+            <div class="col-6 col-md-3 reveal d4"><div class="feat-card"><div class="feat-icon"><i class="bi bi-shield-check"></i></div><div class="feat-title">Secure Payment</div><div class="feat-text">100% secure checkout with encrypted payment processing</div></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="shop" class="cats-section">
+    <div class="container">
+        <div class="text-center mb-5 reveal">
+            <span class="sec-tag">Our Collections</span>
+            <h2 class="sec-title">Shop By <em>Category</em></h2>
+            <div class="divider center"></div>
+            <p class="sec-desc mx-auto">Explore our carefully curated collections for every member of your family, designed with love and crafted with precision.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4 reveal d1">
+                <div class="cat-card" onclick="location.href='products.html?category=Womens'">
+                    <img src="assets/images/womens-category.jpg" alt="Womens">
+                    <div class="cat-overlay">
+                        <span class="cat-badge">New Season</span>
+                        <h3 class="cat-title">Womens</h3>
+                        <p class="cat-sub">Timeless Grace · 48 Pieces</p>
+                        <a class="cat-link" href="products.html?category=Womens">Explore Now <span class="ci"><i class="bi bi-arrow-right"></i></span></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 reveal d2">
+                <div class="cat-card" onclick="location.href='products.html?category=Mens'">
+                    <img src="assets/images/mens-category.jpg" alt="Mens">
+                    <div class="cat-overlay">
+                        <span class="cat-badge">Exclusive</span>
+                        <h3 class="cat-title">Mens</h3>
+                        <p class="cat-sub">Modern Sophistication · 36 Pieces</p>
+                        <a class="cat-link" href="products.html?category=Mens">Explore Now <span class="ci"><i class="bi bi-arrow-right"></i></span></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 reveal d3">
+                <div class="cat-card" onclick="location.href='products.html?category=Kids'">
+                    <img src="assets/images/kids-category.jpg" alt="Kids">
+                    <div class="cat-overlay">
+                        <span class="cat-badge">Limited</span>
+                        <h3 class="cat-title">Kids</h3>
+                        <p class="cat-sub">Playful Elegance · 24 Pieces</p>
+                        <a class="cat-link" href="products.html?category=Kids">Explore Now <span class="ci"><i class="bi bi-arrow-right"></i></span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-section">
+    <div class="container">
+        <div class="row align-items-end mb-4 reveal">
+            <div class="col"><span class="sec-tag">Featured Items</span><h2 class="sec-title">New <em>Arrivals</em></h2><div class="divider"></div></div>
+            <div class="col-auto"><a href="products.html" class="btn-ghost" style="padding:10px 24px;font-size:13px">View All <i class="bi bi-arrow-right ms-1"></i></a></div>
+        </div>
+        <div class="filter-row reveal">
+            <button class="ftab active" data-f="all">All Items</button>
+
+        </div>
+        <div class="row g-4" id="grid">
+            <div class="col-6 col-lg-3 pcard show" data-c="womens"><div class="pimg"><img src="./assets/images/hero.jpg" alt=""><div class="pbadges"><span class="bnew">New</span></div><div class="pwish"><i class="bi bi-heart"></i></div><div class="pactions"><button class="pac" onclick="addCart()"><i class="bi bi-bag-plus"></i> Add to Cart</button><button class="pac" style="flex:0;padding:13px 14px"><i class="bi bi-eye"></i></button></div></div><div class="pbody"><div class="pcat">Womens</div><div class="pname">Ivory Silk Wrap Dress</div><div class="pprices"><span class="pcur">₹6,999</span><span class="pold">₹8,500</span><span class="psave">18% off</span></div><div class="pstars">★★★★★ <span>(124)</span></div></div></div>
+            <div class="col-6 col-lg-3 pcard show" data-c="mens"><div class="pimg"><img src="assets/images/mens-category.jpg" alt=""><div class="pbadges"><span class="bsale">Limited</span></div><div class="pwish"><i class="bi bi-heart"></i></div><div class="pactions"><button class="pac" onclick="addCart()"><i class="bi bi-bag-plus"></i> Add to Cart</button><button class="pac" style="flex:0;padding:13px 14px"><i class="bi bi-eye"></i></button></div></div><div class="pbody"><div class="pcat">Mens</div><div class="pname">Heritage Linen Blazer</div><div class="pprices"><span class="pcur">₹12,499</span></div><div class="pstars">★★★★☆ <span>(86)</span></div></div></div>
+            <div class="col-6 col-lg-3 pcard show" data-c="kids"><div class="pimg"><img src="assets/images/kids-category.jpg" alt=""><div class="pbadges"><span class="bnew">New</span></div><div class="pwish"><i class="bi bi-heart"></i></div><div class="pactions"><button class="pac" onclick="addCart()"><i class="bi bi-bag-plus"></i> Add to Cart</button><button class="pac" style="flex:0;padding:13px 14px"><i class="bi bi-eye"></i></button></div></div><div class="pbody"><div class="pcat">Kids</div><div class="pname">Floral Cotton Dress</div><div class="pprices"><span class="pcur">₹1,899</span><span class="pold">₹2,400</span><span class="psave">21% off</span></div><div class="pstars">★★★★★ <span>(203)</span></div></div></div>
+            <div class="col-6 col-lg-3 pcard show" data-c="womens sale"><div class="pimg"><img src="assets/images/womens-category.jpg" alt=""><div class="pbadges"><span class="bsale">Sale</span></div><div class="pwish"><i class="bi bi-heart"></i></div><div class="pactions"><button class="pac" onclick="addCart()"><i class="bi bi-bag-plus"></i> Add to Cart</button><button class="pac" style="flex:0;padding:13px 14px"><i class="bi bi-eye"></i></button></div></div><div class="pbody"><div class="pcat">Womens</div><div class="pname">Embroidered Anarkali</div><div class="pprices"><span class="pcur">₹7,499</span><span class="pold">₹10,000</span><span class="psave">25% off</span></div><div class="pstars">★★★★★ <span>(158)</span></div></div></div>
+            <div class="col-6 col-lg-3 pcard show" data-c="mens sale"><div class="pimg"><img src="assets/images/product-mens-2.jpg" alt=""><div class="pbadges"><span class="bsale">Sale</span></div><div class="pwish"><i class="bi bi-heart"></i></div><div class="pactions"><button class="pac" onclick="addCart()"><i class="bi bi-bag-plus"></i> Add to Cart</button><button class="pac" style="flex:0;padding:13px 14px"><i class="bi bi-eye"></i></button></div></div><div class="pbody"><div class="pcat">Mens</div><div class="pname">Winter Wool Kurta</div><div class="pprices"><span class="pcur">₹3,299</span><span class="pold">₹4,500</span><span class="psave">27% off</span></div><div class="pstars">★★★★☆ <span>(72)</span></div></div></div>
+            <div class="col-6 col-lg-3 pcard show" data-c="kids"><div class="pimg"><img src="assets/images/product-kids-2.jpg" alt=""><div class="pbadges"><span class="bnew">New</span></div><div class="pwish"><i class="bi bi-heart"></i></div><div class="pactions"><button class="pac" onclick="addCart()"><i class="bi bi-bag-plus"></i> Add to Cart</button><button class="pac" style="flex:0;padding:13px 14px"><i class="bi bi-eye"></i></button></div></div><div class="pbody"><div class="pcat">Kids</div><div class="pname">Festive Sherwani Set</div><div class="pprices"><span class="pcur">₹2,799</span></div><div class="pstars">★★★★★ <span>(41)</span></div></div></div>
+            <div class="col-6 col-lg-3 pcard show" data-c="womens"><div class="pimg"><img src="assets/images/product-womens-3.jpg" alt=""><div class="pwish"><i class="bi bi-heart"></i></div><div class="pactions"><button class="pac" onclick="addCart()"><i class="bi bi-bag-plus"></i> Add to Cart</button><button class="pac" style="flex:0;padding:13px 14px"><i class="bi bi-eye"></i></button></div></div><div class="pbody"><div class="pcat">Womens</div><div class="pname">Velvet Evening Gown</div><div class="pprices"><span class="pcur">₹15,200</span></div><div class="pstars">★★★★★ <span>(29)</span></div></div></div>
+            <div class="col-6 col-lg-3 pcard show" data-c="mens"><div class="pimg"><img src="assets/images/product-mens-4.jpg" alt=""><div class="pbadges"><span class="bnew">New</span></div><div class="pwish"><i class="bi bi-heart"></i></div><div class="pactions"><button class="pac" onclick="addCart()"><i class="bi bi-bag-plus"></i> Add to Cart</button><button class="pac" style="flex:0;padding:13px 14px"><i class="bi bi-eye"></i></button></div></div><div class="pbody"><div class="pcat">Mens</div><div class="pname">Slim Fit Formal Suit</div><div class="pprices"><span class="pcur">₹18,999</span><span class="pold">₹22,000</span><span class="psave">14% off</span></div><div class="pstars">★★★★★ <span>(55)</span></div></div></div>
+        </div>
+    </div>
+</section>
+
+<!-- PROMO BANNER -->
+<section class="promo">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6 reveal-l">
+                <span class="promo-tag">Limited Time Offer</span>
+                <h2 class="promo-title">Winter Silk <em>Series</em><br>Up to 40% Off</h2>
+                <p class="promo-desc">Don't miss our most exclusive collection of the season. Handwoven silk pieces crafted with centuries of artisan tradition.</p>
+                <div class="countdown">
+                    <div class="cdItem"><span class="cdVal" id="cdH">08</span><span class="cdLbl">Hours</span></div>
+                    <div class="cdItem"><span class="cdVal" id="cdM">24</span><span class="cdLbl">Mins</span></div>
+                    <div class="cdItem"><span class="cdVal" id="cdS">55</span><span class="cdLbl">Secs</span></div>
+                </div>
+                <a href="products.html" class="btn-main" style="background:#fff;color:var(--primary);border-color:#fff;">Shop the Sale <i class="bi bi-arrow-right"></i></a>
+            </div>
+            <div class="col-lg-6 reveal-r">
+                <div class="promo-img"><img src="assets/images/womens-category.jpg" alt="Promo"></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- MEMBERS CLUB -->
+<section class="members-section">
+    <div class="container">
+        <div class="members-card reveal">
+            <div class="members-blob"></div>
+            <div class="row align-items-center position-relative" style="z-index:1">
+                <div class="col-lg-8">
+                    <span class="mem-tag"><i class="bi bi-gem me-1"></i> By Invitation Only</span>
+                    <h2 class="mem-title">The Member's <em>Club</em></h2>
+                    <p class="mem-desc">Join an exclusive circle of fashion enthusiasts. Receive early access to private collections, atelier events, and limited edition drops.</p>
+                    <div class="mem-perks">
+                        <div class="mem-perk"><i class="bi bi-lightning-charge-fill"></i> Early Access</div>
+                        <div class="mem-perk"><i class="bi bi-truck"></i> Free Shipping</div>
+                        <div class="mem-perk"><i class="bi bi-gift"></i> Exclusive Gifts</div>
+                        <div class="mem-perk"><i class="bi bi-star-fill"></i> VIP Events</div>
+                    </div>
+                    <form class="mem-form" onsubmit="return false;">
+                        <input type="email" placeholder="Your Atelier ID (Email Address)">
+                        <button type="submit">Request Access</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-4">
+                <a href="#" class="footer-logo">CLOTH<span>I</span>FY</a>
+                <p class="footer-desc">Define your elegance with our premium collections. Crafted for those who appreciate the finer things in life.</p>
+                <div class="footer-socials">
+                    <a class="fsocial" href="#"><i class="bi bi-instagram"></i></a>
+                    <a class="fsocial" href="#"><i class="bi bi-facebook"></i></a>
+                    <a class="fsocial" href="#"><i class="bi bi-twitter-x"></i></a>
+                    <a class="fsocial" href="#"><i class="bi bi-youtube"></i></a>
+                    <a class="fsocial" href="#"><i class="bi bi-pinterest"></i></a>
+                </div>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6 class="fhd">Collections</h6>
+                <ul class="flinks">
+                    <li><a href="products.html?category=Mens">Mens Wear</a></li>
+                    <li><a href="products.html?category=Womens">Womens Wear</a></li>
+                    <li><a href="products.html?category=Kids">Kids Wear</a></li>
+                    <li><a href="products.html">New Arraival</a></li>
+                    <li><a href="#">Sale Items</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6 class="fhd">Brand</h6>
+                <ul class="flinks">
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press Kit</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-4">
+                <h6 class="fhd">Newsletter</h6>
+                <p style="font-size:13.5px;color:rgba(255,255,255,0.38);line-height:1.8;margin-bottom:16px">Subscribe to receive updates, New Arraival and exclusive offers.</p>
+                <div class="fnl-wrap">
+                    <input type="email" placeholder="Email Address">
+                    <button type="button">Join</button>
+                </div>
+                <p style="font-size:11px;color:rgba(255,255,255,0.18);margin-top:10px">By subscribing you agree to our Privacy Policy.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="fcopy">© 2026 CLOTHIFY. All Rights Reserved. Made with ♥ in India.</p>
+            <div class="fpay">
+                <i class="bi bi-credit-card-2-front"></i>
+                <i class="bi bi-paypal"></i>
+                <i class="bi bi-wallet2"></i>
+                <i class="bi bi-phone"></i>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+    /* PAGE LOADER */
+    window.addEventListener('load', () => setTimeout(() => document.getElementById('pageLoader').classList.add('hidden'), 1900));
+
+    /* NAVBAR */
+    const bar = document.getElementById('announcementBar');
+    const nav = document.getElementById('mainNavbar');
+    const btt = document.getElementById('btt');
+    window.addEventListener('scroll', () => {
+        const sy = window.scrollY;
+        if (sy > 60) { bar.classList.add('hide'); nav.classList.add('sticky'); }
+        else { bar.classList.remove('hide'); nav.classList.remove('sticky'); }
+        btt.classList.toggle('show', sy > 400);
+    });
+
+    /* MOBILE NAV */
+    function openMob() { document.getElementById('mobileNav').classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closeMob() { document.getElementById('mobileNav').classList.remove('open'); document.body.style.overflow = ''; }
+
+    /* PRODUCT FILTER */
+    document.querySelectorAll('.ftab').forEach(tab => {
+        tab.addEventListener('click', function () {
+            document.querySelectorAll('.ftab').forEach(t => t.classList.remove('active'));
+            this.classList.add('active');
+            const f = this.dataset.f;
+            document.querySelectorAll('.pcard').forEach((c, i) => {
+                c.classList.remove('show');
+                if (f === 'all' || c.dataset.c.includes(f)) setTimeout(() => c.classList.add('show'), i * 40);
+            });
+        });
+    });
+
+    /* WISHLIST TOGGLE */
+    document.querySelectorAll('.pwish').forEach(btn => {
+        btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const on = this.classList.toggle('wishlisted');
+            this.innerHTML = on ? '<i class="bi bi-heart-fill" style="color:#e74c3c"></i>' : '<i class="bi bi-heart"></i>';
+            this.style.transform = 'scale(1.35)';
+            setTimeout(() => this.style.transform = '', 300);
+        });
+    });
+
+    /* SCROLL REVEAL */
+    const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } }), { threshold: 0.1 });
+    document.querySelectorAll('.reveal, .reveal-l, .reveal-r').forEach(el => io.observe(el));
+
+    /* CART */
+    let cartN = 0;
+    function addCart() {
+        cartN++;
+        const badge = document.getElementById('cartCount');
+        badge.textContent = cartN;
+        badge.style.transform = 'scale(1.7)';
+        setTimeout(() => badge.style.transform = 'scale(1)', 350);
+        const t = document.getElementById('toast');
+        t.classList.add('show');
+        clearTimeout(t._t);
+        t._t = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    /* COUNTDOWN */
+    let end = Date.now() + (8 * 3600 + 24 * 60 + 55) * 1000;
+    setInterval(() => {
+        const d = Math.max(0, end - Date.now());
+        document.getElementById('cdH').textContent = String(Math.floor(d / 3600000)).padStart(2, '0');
+        document.getElementById('cdM').textContent = String(Math.floor((d % 3600000) / 60000)).padStart(2, '0');
+        document.getElementById('cdS').textContent = String(Math.floor((d % 60000) / 1000)).padStart(2, '0');
+    }, 1000);
+</script>
+</body>
+</html>

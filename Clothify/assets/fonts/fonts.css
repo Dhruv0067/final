@@ -1,0 +1,92 @@
+/* Playfair Display - Regular 400 */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400;
+  src: url('playfair-display-v30-latin-regular.woff2') format('woff2'),
+       url('playfair-display-v30-latin-regular.woff') format('woff');
+}
+
+/* Playfair Display - Italic 400 */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400;
+  src: url('playfair-display-v30-latin-italic.woff2') format('woff2'),
+       url('playfair-display-v30-latin-italic.woff') format('woff');
+}
+
+/* Playfair Display - Semi-Bold 600 */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 600;
+  src: url('playfair-display-v30-latin-600.woff2') format('woff2'),
+       url('playfair-display-v30-latin-600.woff') format('woff');
+}
+
+/* Playfair Display - Italic 600 */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 600;
+  src: url('playfair-display-v30-latin-600italic.woff2') format('woff2'),
+       url('playfair-display-v30-latin-600italic.woff') format('woff');
+}
+
+/* Playfair Display - Bold 700 */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 700;
+  src: url('playfair-display-v30-latin-700.woff2') format('woff2'),
+       url('playfair-display-v30-latin-700.woff') format('woff');
+}
+
+/* Poppins - Light 300 */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 300;
+  src: url('poppins-v20-latin-300.woff2') format('woff2'),
+       url('poppins-v20-latin-300.woff') format('woff');
+}
+
+/* Poppins - Regular 400 */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  src: url('poppins-v20-latin-regular.woff2') format('woff2'),
+       url('poppins-v20-latin-regular.woff') format('woff');
+}
+
+/* Poppins - Medium 500 */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  src: url('poppins-v20-latin-500.woff2') format('woff2'),
+       url('poppins-v20-latin-500.woff') format('woff');
+}
+
+/* Poppins - Semi-Bold 600 */
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  src: url('poppins-v20-latin-600.woff2') format('woff2'),
+       url('poppins-v20-latin-600.woff') format('woff');
+}
+
+/*
+ * INSTRUCTIONS:
+ * 
+ * 1. Download font files from https://google-webfonts-helper.herokuapp.com/fonts
+ * 2. For Playfair Display, select weights: 400, 600, 700 (with italic variants)
+ * 3. For Poppins, select weights: 300, 400, 500, 600
+ * 4. Download as WOFF2 and WOFF formats
+ * 5. Place all font files in this same directory (assets/fonts/)
+ * 6. The filenames in the src: url() above should match your downloaded files
+ * 7. Adjust filenames if needed to match your downloaded font files
+ */

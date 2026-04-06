@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | Manage Products</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-dark: #212529;
+            --accent: #e6e6e6;
+        }
+        body { font-family: 'Poppins', sans-serif; background-color: #f4f6f9; }
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        /* Sidebar */
+        .admin-sidebar {
+            width: 260px; height: 100vh; position: fixed; left: 0; top: 0;
+            background: linear-gradient(180deg, #212529 0%, #111315 100%); color: white;
+            padding: 20px; overflow-y: auto; z-index: 1050;
+        }
+        .sidebar-brand { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 30px; display: block; text-align: center; color: white; text-decoration: none; }
+        .nav-link-admin { color: rgba(255, 255, 255, 0.7); padding: 12px 15px; border-radius: 8px; display: flex; align-items: center; text-decoration: none; transition: all 0.3s; margin-bottom: 5px; }
+        .nav-link-admin:hover, .nav-link-admin.active { background-color: rgba(255, 255, 255, 0.1); color: white; }
+        .nav-link-admin i { margin-right: 10px; }
+
+        /* Main Content */
+        .admin-main { margin-left: 260px; padding: 30px; }
+        .admin-header { background: white; padding: 20px 30px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center; }
+        .content-card { background: white; border-radius: 12px; padding: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+
+        /* Table */
+        .table-responsive { border-radius: 8px; overflow: hidden; border: 1px solid var(--accent); }
+        .custom-table { margin-bottom: 0; }
+        .custom-table thead th { background-color: #f8f9fa; border-bottom: 2px solid var(--accent); color: var(--primary-dark); font-weight: 600; padding: 15px; }
+        .custom-table td { padding: 15px; vertical-align: middle; }
+        .product-img-thumb { width: 50px; height: 50px; object-fit: cover; border-radius: 6px; border: 1px solid var(--accent); }
+
+        .action-btn { width: 35px; height: 35px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--accent); background: white; transition: all 0.3s; color: var(--primary-dark); }
+        .action-btn:hover { background: var(--primary-dark); color: white; }
+        .action-btn.delete:hover { background: #dc3545; border-color: #dc3545; }
+
+        /* Responsive */
+        @media (max-width: 991.98px) {
+            .admin-sidebar { transform: translateX(-100%); }
+            .admin-main { margin-left: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" id="adminSidebar">
+        <a href="index.html" class="sidebar-brand">CLOTHIFY ADMIN</a>
+        
+        <div class="nav flex-column">
+            <div class="nav-item">
+                <a href="dashboard.html" class="nav-link-admin"><i class="bi bi-speedometer2"></i> Dashboard</a>
+            </div>
+            <div class="nav-item">
+                <a href="admin-products.html" class="nav-link-admin active"><i class="bi bi-box-seam"></i> Products</a>
+            </div>
+            <div class="nav-item mt-5">
+                <a href="products.html" class="nav-link-admin" target="_blank"><i class="bi bi-eye"></i> View Live Site</a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="admin-main">
+        <!-- Header -->
+        <div class="admin-header">
+            <div>
+                <h2 class="mb-1">Product Management</h2>
+                <p class="text-muted mb-0 small">Edit, delete, or add new products</p>
+            </div>
+            <div>
+                <button class="btn btn-outline-danger btn-sm me-2" onclick="resetData()">
+                    <i class="bi bi-arrow-counterclockwise me-1"></i> Reset to Default
+                </button>
+                <button class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#productModal" onclick="openAddModal()">
+                    <i class="bi bi-plus-circle me-2"></i> Add Product
+                </button>
+            </div>
+        </div>
+
+        <!-- Table Card -->
+        <div class="content-card">
+            <div class="table-responsive">
+                <table class="table custom-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Image</th>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productTableBody">
+                        <!-- Rows injected via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Product Modal -->
+    <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="modalTitle">Add New Product</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="productForm">
+                        <input type="hidden" id="productId">
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Product Name</label>
+                                <input type="text" class="form-control" id="productName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Category</label>
+                                <select class="form-control" id="productCategory" required>
+                                    <option value="Mens">Mens</option>
+                                    <option value="Womens">Womens</option>
+                                    <option value="Kids">Kids</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Price (₹)</label>
+                                <input type="number" class="form-control" id="productPrice" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Image URL / Path</label>
+                                <input type="text" class="form-control" id="productImage" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Description</label>
+                            <textarea class="form-control" id="productDescription" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-dark" onclick="saveProduct()">Save Product</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Include your default data file so we can access the list for Reset -->
+    <script src="js/products-data.js"></script>
+
+    <script>
+        const STORAGE_KEY = 'clothifyProducts';
+        const tableBody = document.getElementById('productTableBody');
+        const myModal = new bootstrap.Modal(document.getElementById('productModal'));
+        let currentEditId = null;
+
+        // 1. INITIALIZATION
+        // We grab the 'products' variable from products-data.js (which already checks localStorage)
+        // But for admin purposes, we want to ensure we are working with the object directly.
+        // Actually, simply including the script above gives us the 'products' array.
+        // We will render whatever is in 'products' right now.
+
+        function init() {
+            renderTable();
+        }
+
+        // 2. RENDER TABLE
+        function renderTable() {
+            // Re-fetch from storage in case it changed
+            const storedData = localStorage.getItem(STORAGE_KEY);
+            let currentProducts = storedData ? JSON.parse(storedData) : products;
+
+            tableBody.innerHTML = '';
+            currentProducts.forEach(product => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>#${product.id}</td>
+                    <td><img src="${product.image}" class="product-img-thumb" alt="${product.name}" onerror="this.src='https://via.placeholder.com/50'"></td>
+                    <td><strong>${product.name}</strong><br><small class="text-muted">${product.description ? product.description.substring(0,30)+'...' : ''}</small></td>
+                    <td>${product.category}</td>
+                    <td>₹${product.price.toLocaleString()}</td>
+                    <td>
+                        <button class="action-btn me-1" onclick="openEditModal(${product.id})" title="Edit"><i class="bi bi-pencil"></i></button>
+                        <button class="action-btn delete" onclick="deleteProduct(${product.id})" title="Delete"><i class="bi bi-trash"></i></button>
+                    </td>
+                `;
+                tableBody.appendChild(tr);
+            });
+        }
+
+        // 3. MODAL LOGIC
+        function openAddModal() {
+            currentEditId = null;
+            document.getElementById('productForm').reset();
+            document.getElementById('modalTitle').textContent = "Add New Product";
+        }
+
+        function openEditModal(id) {
+            const storedData = localStorage.getItem(STORAGE_KEY);
+            let currentProducts = storedData ? JSON.parse(storedData) : products;
+            const product = currentProducts.find(p => p.id === id);
+            if (!product) return;
+
+            currentEditId = id;
+            document.getElementById('modalTitle').textContent = "Edit Product";
+            
+            document.getElementById('productName').value = product.name;
+            document.getElementById('productCategory').value = product.category;
+            document.getElementById('productPrice').value = product.price;
+            document.getElementById('productImage').value = product.image;
+            document.getElementById('productDescription').value = product.description || '';
+
+            myModal.show();
+        }
+
+        // 4. SAVE LOGIC
+        function saveProduct() {
+            const name = document.getElementById('productName').value;
+            if (!name) { alert('Name is required'); return; }
+
+            // Gather form data
+            const productData = {
+                id: currentEditId,
+                name: name,
+                category: document.getElementById('productCategory').value,
+                price: parseFloat(document.getElementById('productPrice').value),
+                image: document.getElementById('productImage').value,
+                description: document.getElementById('productDescription').value
+            };
+
+            // Get current list from storage
+            let currentList = JSON.parse(localStorage.getItem(STORAGE_KEY) || JSON.stringify(products));
+
+            if (currentEditId) {
+                // Update existing
+                const index = currentList.findIndex(p => p.id === currentEditId);
+                if (index !== -1) currentList[index] = productData;
+            } else {
+                // Add new
+                const newId = currentList.length > 0 ? Math.max(...currentList.map(p => p.id)) + 1 : 1;
+                productData.id = newId;
+                currentList.push(productData);
+            }
+
+            // Save to storage
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(currentList));
+            
+            // Refresh UI
+            renderTable();
+            myModal.hide();
+            alert('Product saved! Changes will reflect on the main site.');
+        }
+
+        function deleteProduct(id) {
+            if (!confirm('Delete this product?')) return;
+            
+            let currentList = JSON.parse(localStorage.getItem(STORAGE_KEY) || JSON.stringify(products));
+            currentList = currentList.filter(p => p.id !== id);
+            
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(currentList));
+            renderTable();
+        }
+
+        function resetData() {
+            if(confirm('Are you sure? This will clear all your changes and restore the original product list.')) {
+                localStorage.removeItem(STORAGE_KEY);
+                location.reload();
+            }
+        }
+
+        // Initialize
+        init();
+    </script>
+</body>
+</html>

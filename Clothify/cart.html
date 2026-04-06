@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clothify | Shopping Cart</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/bootstrap-icons-1.11.3/font/bootstrap-icons.min.css">
+<style>
+:root{--primary:#1a1a2e;--accent:#c8973a;--al:#e8c97a;--light:#faf9f7;--border:rgba(0,0,0,.07);--sh:0 8px 40px rgba(0,0,0,.10);--ease:cubic-bezier(.16,1,.3,1)}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:var(--light);color:var(--primary);overflow-x:hidden}
+
+/* NAV */
+#nav{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:1000;box-shadow:0 2px 16px rgba(0,0,0,.06)}
+.nwrap{max-width:1320px;margin:0 auto;padding:0 24px;display:flex;align-items:center;height:70px;gap:20px}
+.brand{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;letter-spacing:3px;color:var(--primary)!important;text-decoration:none}
+.brand span{color:var(--accent)}
+.nlinks{display:flex;align-items:center;list-style:none;gap:2px;margin:0;padding:0;flex:1;justify-content:center}
+.nlinks a{padding:7px 13px;font-size:13px;font-weight:500;color:var(--primary);text-decoration:none;border-radius:5px;transition:all .3s;position:relative}
+.nlinks a::after{content:'';position:absolute;bottom:4px;left:13px;right:13px;height:2px;background:var(--accent);transform:scaleX(0);transition:transform .3s;border-radius:2px}
+.nlinks a:hover,.nlinks a.act{color:var(--accent);background:rgba(200,151,58,.07)}
+.nlinks a:hover::after,.nlinks a.act::after{transform:scaleX(1)}
+.has-mega{position:relative}
+.has-mega::after{content:'';position:absolute;top:100%;left:0;right:0;height:20px;background:transparent}
+.mega{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(10px);width:520px;background:#fff;border:1px solid var(--border);box-shadow:var(--sh);display:grid;grid-template-columns:1fr 1fr 1fr;opacity:0;pointer-events:none;transition:all .35s var(--ease);overflow:hidden;z-index:100}
+.has-mega:hover .mega{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.mi{display:block;text-decoration:none;border-right:1px solid var(--border);overflow:hidden;transition:background .3s}
+.mi:last-child{border-right:none}.mi:hover{background:#faf9f7}
+.mi img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .5s var(--ease),filter .4s;filter:brightness(.88)}
+.mi:hover img{transform:scale(1.07);filter:brightness(1)}
+.mi-b{padding:11px 13px}.mi-t{font-family:'Playfair Display',serif;font-size:14px;font-weight:600;color:var(--primary);margin-bottom:2px}.mi-s{font-size:11px;color:var(--accent);font-weight:500}
+.nr{display:flex;align-items:center;gap:6px}
+.nic{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:17px;text-decoration:none;transition:all .3s}
+.nic:hover{background:var(--primary);color:#fff}
+.bnav{background:var(--primary);color:#fff;border:none;padding:8px 20px;font-size:12.5px;font-weight:500;font-family:'Poppins',sans-serif;cursor:pointer;text-decoration:none;transition:all .3s;border-radius:4px}
+.bnav:hover{background:var(--accent);color:var(--primary)}
+.hb{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;margin-left:auto}
+.hb span{width:24px;height:2px;background:var(--primary);border-radius:2px;display:block;transition:all .3s}
+.mobnav{position:fixed;inset:0;background:#fff;z-index:9999;transform:translateX(-100%);transition:transform .4s var(--ease)}
+.mobnav.open{transform:translateX(0)}
+.mobh{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--border)}
+.mobc{width:38px;height:38px;background:#f5f5f5;border:none;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.moblinks a{display:block;padding:16px 24px;font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:var(--primary);text-decoration:none;border-bottom:1px solid var(--border);transition:color .3s}
+.moblinks a:hover{color:var(--accent)}
+
+/* PAGE HEADER */
+.ph{background:var(--primary);padding:52px 0;position:relative;overflow:hidden}
+.ph::before{content:'';position:absolute;inset:0;background:url('../assets/images/hero-bg.jpg') center/cover;opacity:.08}
+.ph-in{position:relative;z-index:2}
+.ph-tag{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px;animation:fu .6s .2s both}
+.ph-h1{font-family:'Playfair Display',serif;font-size:clamp(32px,5vw,56px);font-weight:700;color:#fff;margin-bottom:10px;animation:fu .7s .3s both}
+.ph-h1 em{font-style:italic;color:var(--al)}
+.bc{margin:0;padding:0;background:none;animation:fu .6s .5s both}
+.bc-item a{color:rgba(255,255,255,.5);text-decoration:none;font-size:13px}
+.bc-item a:hover{color:var(--accent)}
+.bc-item.active span{color:rgba(255,255,255,.7);font-size:13px}
+.bc-item+.bc-item::before{color:rgba(255,255,255,.3)!important}
+@keyframes fu{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* CART LAYOUT */
+.cart-wrap{padding:52px 0 90px}
+/* CART TABLE */
+.cart-table{background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden;box-shadow:0 2px 20px rgba(0,0,0,.05)}
+.ct-head{display:grid;grid-template-columns:3fr 1fr 1fr 1fr 40px;padding:14px 24px;background:var(--light);border-bottom:1px solid var(--border);font-size:11.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#6b7280}
+.ct-row{display:grid;grid-template-columns:3fr 1fr 1fr 1fr 40px;padding:20px 24px;border-bottom:1px solid var(--border);align-items:center;transition:background .3s}
+.ct-row:last-child{border-bottom:none}
+.ct-row:hover{background:#fdfcfb}
+.ct-prod{display:flex;align-items:center;gap:16px}
+.ct-img{width:80px;height:96px;object-fit:cover;border-radius:5px;flex-shrink:0;border:1px solid var(--border);transition:transform .3s}
+.ct-row:hover .ct-img{transform:scale(1.04)}
+.ct-name{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;margin-bottom:3px}
+.ct-variant{font-size:11.5px;color:#6b7280}
+.ct-price{font-size:15px;font-weight:600}
+.qty-ctrl{display:flex;align-items:center;border:1px solid var(--border);border-radius:4px;overflow:hidden;width:fit-content}
+.qbtn{width:32px;height:32px;background:transparent;border:none;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#374151;transition:background .3s;font-family:'Poppins',sans-serif}
+.qbtn:hover{background:var(--primary);color:#fff}
+.qval{width:36px;text-align:center;font-size:13.5px;font-weight:600;color:var(--primary);border:none;outline:none;font-family:'Poppins',sans-serif;background:transparent}
+.ct-total{font-size:15px;font-weight:700;color:var(--primary)}
+.ct-del{width:32px;height:32px;background:transparent;border:1px solid #e5e7eb;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:#9ca3af;transition:all .3s}
+.ct-del:hover{background:#fee2e2;border-color:#fca5a5;color:#dc2626}
+.cart-actions{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;background:var(--light);border-top:1px solid var(--border);flex-wrap:wrap;gap:12px}
+.btn-ghost{background:transparent;color:var(--primary);border:1.5px solid var(--primary);padding:10px 22px;font-size:13px;font-weight:500;font-family:'Poppins',sans-serif;cursor:pointer;text-decoration:none;transition:all .3s;border-radius:4px;display:inline-flex;align-items:center;gap:7px}
+.btn-ghost:hover{background:var(--primary);color:#fff}
+/* SUMMARY */
+.summary-card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:28px;box-shadow:0 2px 20px rgba(0,0,0,.05);position:sticky;top:86px}
+.sum-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid var(--border)}
+.sum-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:14px}
+.sum-lbl{color:#6b7280}
+.sum-val{font-weight:500}
+.sum-divider{height:1px;background:var(--border);margin:16px 0}
+.sum-total{display:flex;justify-content:space-between;align-items:center;font-size:17px;font-weight:700}
+.sum-total-val{color:var(--primary)}
+.btn-checkout{width:100%;background:var(--primary);color:#fff;border:none;padding:15px;font-size:14px;font-weight:600;font-family:'Poppins',sans-serif;cursor:pointer;transition:all .3s var(--ease);border-radius:4px;margin-top:18px;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-checkout:hover{background:var(--accent);color:var(--primary);transform:translateY(-2px);box-shadow:0 8px 24px rgba(200,151,58,.3)}
+.promo-row{display:flex;margin-top:16px;background:var(--light);border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.promo-row input{flex:1;background:transparent;border:none;padding:11px 14px;font-size:13px;color:var(--primary);font-family:'Poppins',sans-serif;outline:none}
+.promo-row input::placeholder{color:#9ca3af}
+.promo-row button{background:var(--primary);color:#fff;border:none;padding:11px 18px;font-size:12.5px;font-weight:600;font-family:'Poppins',sans-serif;cursor:pointer;transition:background .3s}
+.promo-row button:hover{background:var(--accent);color:var(--primary)}
+.pay-methods{display:flex;gap:8px;margin-top:16px;justify-content:center}
+.pay-chip{font-size:11px;color:#6b7280;background:#f5f5f5;border:1px solid var(--border);padding:5px 10px;border-radius:4px;display:flex;align-items:center;gap:4px}
+/* TRUST BADGES */
+.trust-row{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.trust-item{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#6b7280}
+.trust-item i{color:var(--accent);font-size:15px;flex-shrink:0}
+/* EMPTY CART */
+.empty-cart{text-align:center;padding:80px 24px;background:#fff;border:1px solid var(--border);border-radius:8px}
+.empty-icon{font-size:64px;color:#e5e7eb;margin-bottom:20px;display:block;animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+/* PROMO BADGE */
+.promo-ok{font-size:12px;color:#16a34a;margin-top:6px;display:none}
+
+/* REVEAL */
+.rev{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s var(--ease)}
+.rev.vis{opacity:1;transform:none}
+
+/* FOOTER */
+.footer{background:var(--primary);padding:60px 0 0;margin-top:0}
+.fl{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;letter-spacing:4px;color:#fff;text-decoration:none;display:block;margin-bottom:12px}
+.fl span{color:var(--accent)}
+.fhd{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.fli{list-style:none;padding:0}
+.fli li{margin-bottom:9px}
+.fli a{font-size:13px;color:rgba(255,255,255,.45);text-decoration:none;transition:color .3s}
+.fli a:hover{color:var(--accent)}
+.fbot{margin-top:48px;padding:18px 0;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.fcp{font-size:12px;color:rgba(255,255,255,.25)}
+
+@media(max-width:992px){.nlinks,.nr{display:none}.hb{display:flex}}
+@media(max-width:768px){.ct-head{display:none}.ct-row{grid-template-columns:1fr;gap:10px}.ct-row>*{display:flex;align-items:center;gap:8px}.ct-row>*::before{font-size:11px;font-weight:600;color:#9ca3af;letter-spacing:1px;text-transform:uppercase;min-width:60px}}
+</style>
+</head>
+<body>
+
+<div class="mobnav" id="mobnav">
+  <div class="mobh"><span class="brand">CLOTH<span>I</span>FY</span><button class="mobc" onclick="closeMob()"><i class="bi bi-x"></i></button></div>
+  <div class="moblinks">
+    <a href="index.html">Home</a><a href="about.html">About</a>
+    <a href="products.html?category=Womens">Womens</a><a href="products.html?category=Mens">Mens</a>
+    <a href="products.html?category=Kids">Kids</a><a href="login.html">Login</a>
+  </div>
+</div>
+
+<nav id="nav">
+  <div class="nwrap">
+    <a class="brand" href="index.html">CLOTH<span>I</span>FY</a>
+    <ul class="nlinks">
+      <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+      <li class="has-mega"><a href="#">Shop <i class="bi bi-chevron-down" style="font-size:10px"></i></a>
+        <div class="mega">
+          <a class="mi" href="products.html?category=Womens"><img src="assets/images/womens-category.jpg" alt=""><div class="mi-b"><div class="mi-t">Womens</div><div class="mi-s">Timeless Grace</div></div></a>
+          <a class="mi" href="products.html?category=Mens"><img src="assets/images/mens-category.jpg" alt=""><div class="mi-b"><div class="mi-t">Mens</div><div class="mi-s">Modern Sophistication</div></div></a>
+          <a class="mi" href="products.html?category=Kids"><img src="assets/images/kids-category.jpg" alt=""><div class="mi-b"><div class="mi-t">Kids</div><div class="mi-s">Playful Elegance</div></div></a>
+        </div>
+      </li>
+      <li><a href="products.html">New Arraival</a></li>
+    </ul>
+    <div class="nr">
+      <a class="nic" href="cart.html" style="position:relative"><i class="bi bi-bag"></i></a>
+      <a class="bnav" href="login.html">Login</a>
+    </div>
+    <div class="hb" onclick="document.getElementById('mobnav').classList.add('open')"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="ph">
+  <div class="container ph-in">
+    <span class="ph-tag">Your Selections</span>
+    <h1 class="ph-h1">Shopping <em>Cart</em></h1>
+    <nav aria-label="breadcrumb"><ol class="bc breadcrumb"><li class="bc-item breadcrumb-item"><a href="index.html">Home</a></li><li class="bc-item breadcrumb-item active"><span>Cart</span></li></ol></nav>
+  </div>
+</div>
+
+<div class="cart-wrap">
+  <div class="container">
+    <div class="row g-4" id="cartContent">
+
+      <!-- CART TABLE -->
+      <div class="col-lg-8 rev">
+        <div class="cart-table" id="cartTable">
+          <div class="ct-head">
+            <div>Product</div><div>Price</div><div>Quantity</div><div>Total</div><div></div>
+          </div>
+
+          <!-- ROW 1 -->
+          <div class="ct-row" id="row1">
+            <div class="ct-prod">
+              <img class="ct-img" src="assets/images/womens-category.jpg" alt="">
+              <div>
+                <div class="ct-name">Ivory Silk Wrap Dress</div>
+                <div class="ct-variant">Size: M &nbsp;·&nbsp; Color: Ivory</div>
+              </div>
+            </div>
+            <div class="ct-price">₹6,999</div>
+            <div>
+              <div class="qty-ctrl">
+                <button class="qbtn" onclick="changeQty('r1',-1)">-</button>
+                <input class="qval" id="r1" value="1" readonly>
+                <button class="qbtn" onclick="changeQty('r1',1)">+</button>
+              </div>
+            </div>
+            <div class="ct-total" id="t1">₹6,999</div>
+            <button class="ct-del" onclick="removeRow('row1',6999)" title="Remove"><i class="bi bi-trash3"></i></button>
+          </div>
+
+          <!-- ROW 2 -->
+          <div class="ct-row" id="row2">
+            <div class="ct-prod">
+              <img class="ct-img" src="assets/images/mens-category.jpg" alt="">
+              <div>
+                <div class="ct-name">Heritage Linen Blazer</div>
+                <div class="ct-variant">Size: L &nbsp;·&nbsp; Color: Navy</div>
+              </div>
+            </div>
+            <div class="ct-price">₹12,499</div>
+            <div>
+              <div class="qty-ctrl">
+                <button class="qbtn" onclick="changeQty('r2',-1)">-</button>
+                <input class="qval" id="r2" value="1" readonly>
+                <button class="qbtn" onclick="changeQty('r2',1)">+</button>
+              </div>
+            </div>
+            <div class="ct-total" id="t2">₹12,499</div>
+            <button class="ct-del" onclick="removeRow('row2',12499)" title="Remove"><i class="bi bi-trash3"></i></button>
+          </div>
+
+          <div class="cart-actions">
+            <a href="products.html" class="btn-ghost"><i class="bi bi-arrow-left"></i> Continue Shopping</a>
+            <button class="btn-ghost" onclick="clearCart()"><i class="bi bi-trash3"></i> Clear Cart</button>
+          </div>
+        </div>
+
+        <!-- EMPTY STATE (hidden by default) -->
+        <div id="emptyCart" style="display:none">
+          <div class="empty-cart">
+            <i class="bi bi-bag-x empty-icon"></i>
+            <h3 style="font-family:'Playfair Display',serif;font-weight:700;margin-bottom:10px">Your cart is empty</h3>
+            <p style="color:#6b7280;margin-bottom:28px">Looks like you haven't added anything yet. Explore our collections!</p>
+            <a href="products.html" style="background:var(--primary);color:#fff;padding:13px 32px;font-size:13.5px;font-weight:600;font-family:'Poppins',sans-serif;border-radius:4px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .3s"><i class="bi bi-bag-heart"></i> Start Shopping</a>
+          </div>
+        </div>
+
+        <!-- YOU MAY ALSO LIKE -->
+        <div class="mt-4 rev" id="recSection">
+          <h5 style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:20px">You May Also <em style="font-style:italic;color:var(--accent)">Like</em></h5>
+          <div class="row g-3">
+            <div class="col-6 col-md-3">
+              <div style="background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:all .4s var(--ease);" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='0 12px 40px rgba(0,0,0,.12)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+                <div style="overflow:hidden;aspect-ratio:3/4"><img src="assets/images/womens-category.jpg" alt="" style="width:100%;height:100%;object-fit:cover;transition:transform .5s" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform=''"></div>
+                <div style="padding:14px">
+                  <div style="font-size:10px;color:var(--accent);font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px">Womens</div>
+                  <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:600;margin-bottom:8px">Embroidered Anarkali</div>
+                  <div style="font-size:15px;font-weight:700">₹7,499</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div style="background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:all .4s var(--ease);" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='0 12px 40px rgba(0,0,0,.12)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+                <div style="overflow:hidden;aspect-ratio:3/4"><img src="assets/images/kids-category.jpg" alt="" style="width:100%;height:100%;object-fit:cover;transition:transform .5s" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform=''"></div>
+                <div style="padding:14px">
+                  <div style="font-size:10px;color:var(--accent);font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px">Kids</div>
+                  <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:600;margin-bottom:8px">Festive Sherwani Set</div>
+                  <div style="font-size:15px;font-weight:700">₹2,799</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div style="background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:all .4s var(--ease);" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='0 12px 40px rgba(0,0,0,.12)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+                <div style="overflow:hidden;aspect-ratio:3/4"><img src="assets/images/product-mens-2.jpg" alt="" style="width:100%;height:100%;object-fit:cover;transition:transform .5s" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform=''"></div>
+                <div style="padding:14px">
+                  <div style="font-size:10px;color:var(--accent);font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px">Mens</div>
+                  <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:600;margin-bottom:8px">Winter Wool Kurta</div>
+                  <div style="font-size:15px;font-weight:700">₹3,299</div>
+                </div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div style="background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden;transition:all .4s var(--ease);" onmouseover="this.style.transform='translateY(-5px)';this.style.boxShadow='0 12px 40px rgba(0,0,0,.12)'" onmouseout="this.style.transform='';this.style.boxShadow=''">
+                <div style="overflow:hidden;aspect-ratio:3/4"><img src="assets/images/product-womens-3.jpg" alt="" style="width:100%;height:100%;object-fit:cover;transition:transform .5s" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform=''"></div>
+                <div style="padding:14px">
+                  <div style="font-size:10px;color:var(--accent);font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px">Womens</div>
+                  <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:600;margin-bottom:8px">Velvet Evening Gown</div>
+                  <div style="font-size:15px;font-weight:700">₹15,200</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ORDER SUMMARY -->
+      <div class="col-lg-4 rev">
+        <div class="summary-card">
+          <div class="sum-title">Order Summary</div>
+
+          <div class="sum-row"><span class="sum-lbl">Subtotal (2 items)</span><span class="sum-val" id="subtotal">₹19,498</span></div>
+          <div class="sum-row"><span class="sum-lbl">Shipping</span><span class="sum-val" style="color:#16a34a">FREE</span></div>
+          <div class="sum-row"><span class="sum-lbl">Discount</span><span class="sum-val" style="color:#dc2626" id="discountRow">— ₹0</span></div>
+          <div class="sum-row"><span class="sum-lbl">Taxes (18% GST)</span><span class="sum-val" id="taxRow">₹3,510</span></div>
+          <div class="sum-divider"></div>
+          <div class="sum-total"><span>Total</span><span class="sum-total-val" id="totalRow">₹23,008</span></div>
+
+          <!-- PROMO CODE -->
+          <div style="margin-top:20px">
+            <div style="font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#374151;margin-bottom:8px">Promo Code</div>
+            <div class="promo-row">
+              <input type="text" id="promoInput" placeholder="Enter code (try SAVE10)">
+              <button onclick="applyPromo()">Apply</button>
+            </div>
+            <div class="promo-ok" id="promoOk"><i class="bi bi-check-circle-fill"></i> Code applied! 10% discount added.</div>
+          </div>
+
+          <button class="btn-checkout" onclick="checkout()"><i class="bi bi-lock-fill"></i> Proceed to Checkout</button>
+
+          <div class="pay-methods">
+            <div class="pay-chip"><i class="bi bi-credit-card-2-front"></i> Card</div>
+            <div class="pay-chip"><i class="bi bi-phone"></i> UPI</div>
+            <div class="pay-chip"><i class="bi bi-wallet2"></i> Wallet</div>
+            <div class="pay-chip"><i class="bi bi-cash"></i> COD</div>
+          </div>
+
+          <div class="sum-divider"></div>
+          <div class="trust-row">
+            <div class="trust-item"><i class="bi bi-shield-lock-fill"></i> 100% Secure Checkout — SSL Encrypted</div>
+            <div class="trust-item"><i class="bi bi-truck"></i> Free shipping on all orders above ₹2,000</div>
+            <div class="trust-item"><i class="bi bi-arrow-counterclockwise"></i> Easy 30-day returns & exchanges</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4"><a class="fl" href="index.html">CLOTH<span>I</span>FY</a><p style="font-size:13px;color:rgba(255,255,255,.4);line-height:1.9;max-width:270px;margin-bottom:20px">Define your elegance with our premium collections.</p></div>
+      <div class="col-6 col-lg-2"><h6 class="fhd">Collections</h6><ul class="fli"><li><a href="products.html?category=Womens">Womens</a></li><li><a href="products.html?category=Mens">Mens</a></li><li><a href="products.html?category=Kids">Kids</a></li></ul></div>
+      <div class="col-6 col-lg-2"><h6 class="fhd">Help</h6><ul class="fli"><li><a href="#">Shipping Info</a></li><li><a href="#">Returns</a></li><li><a href="#">Size Guide</a></li><li><a href="privacy-policy.html">Privacy Policy</a></li></ul></div>
+      <div class="col-lg-4"><h6 class="fhd">Newsletter</h6><div style="display:flex;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:4px;overflow:hidden"><input type="email" placeholder="Email address" style="flex:1;background:transparent;border:none;padding:11px 14px;font-size:13px;color:#fff;font-family:'Poppins',sans-serif;outline:none"><button style="background:var(--accent);color:var(--primary);border:none;padding:11px 18px;font-size:13px;font-weight:700;font-family:'Poppins',sans-serif;cursor:pointer">Join</button></div></div>
+    </div>
+    <div class="fbot"><p class="fcp">© 2026 CLOTHIFY. All Rights Reserved. Made with ♥ in India.</p></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+function closeMob(){document.getElementById('mobnav').classList.remove('open')}
+
+const prices={r1:6999,r2:12499};
+let discount=0;
+
+function changeQty(id,delta){
+  const inp=document.getElementById(id);
+  let v=parseInt(inp.value)+delta;
+  if(v<1)v=1;if(v>10)v=10;
+  inp.value=v;
+  const rowNum=id.replace('r','');
+  const base=prices[id];
+  document.getElementById('t'+rowNum).textContent='₹'+((base*v).toLocaleString('en-IN'));
+  updateSummary();
+}
+
+function updateSummary(){
+  let sub=0;
+  Object.keys(prices).forEach(k=>{
+    const rowNum=k.replace('r','');
+    const row=document.getElementById('row'+rowNum);
+    if(row){const q=parseInt(document.getElementById(k).value);sub+=prices[k]*q;}
+  });
+  const disc=Math.round(sub*discount);
+  const tax=Math.round((sub-disc)*0.18);
+  const total=sub-disc+tax;
+  document.getElementById('subtotal').textContent='₹'+sub.toLocaleString('en-IN');
+  document.getElementById('discountRow').textContent=disc>0?'— ₹'+disc.toLocaleString('en-IN'):'— ₹0';
+  document.getElementById('taxRow').textContent='₹'+tax.toLocaleString('en-IN');
+  document.getElementById('totalRow').textContent='₹'+total.toLocaleString('en-IN');
+}
+
+function removeRow(id,price){
+  const row=document.getElementById(id);
+  row.style.transition='all .4s';row.style.opacity='0';row.style.transform='translateX(20px)';
+  setTimeout(()=>{row.remove();updateSummary();checkEmpty();},400);
+}
+
+function checkEmpty(){
+  const rows=document.querySelectorAll('.ct-row');
+  if(rows.length===0){
+    document.getElementById('cartTable').style.display='none';
+    document.getElementById('emptyCart').style.display='block';
+    document.getElementById('recSection').style.display='none';
+  }
+}
+
+function clearCart(){
+  document.querySelectorAll('.ct-row').forEach(r=>{r.style.transition='all .3s';r.style.opacity='0'});
+  setTimeout(()=>{document.querySelectorAll('.ct-row').forEach(r=>r.remove());updateSummary();checkEmpty();},350);
+}
+
+function applyPromo(){
+  const code=document.getElementById('promoInput').value.trim().toUpperCase();
+  if(code==='SAVE10'){discount=0.10;document.getElementById('promoOk').style.display='block';updateSummary();}
+  else{document.getElementById('promoOk').style.display='none';alert('Invalid promo code. Try SAVE10');}
+}
+
+function checkout(){
+  const btn=document.querySelector('.btn-checkout');
+  btn.innerHTML='<div class="spinner-border spinner-border-sm me-2"></div> Processing...';
+  btn.disabled=true;
+  setTimeout(()=>{btn.innerHTML='<i class="bi bi-check-circle-fill me-2"></i> Order Placed!';btn.style.background='#16a34a';},2200);
+}
+
+// Scroll reveal
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');io.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+
+updateSummary();
+</script>
+</body>
+</html>

@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clothify | Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/bootstrap-icons-1.11.3/font/bootstrap-icons.min.css">
+<style>
+:root{--primary:#1a1a2e;--accent:#c8973a;--accent-light:#e8c97a;--light:#faf9f7;--border:rgba(0,0,0,.07);--shadow:0 8px 40px rgba(0,0,0,.10);--ease:cubic-bezier(.16,1,.3,1)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:var(--light);color:var(--primary);overflow-x:hidden}
+/* NAV — reuse same pattern */
+#nav{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:1000;box-shadow:0 2px 20px rgba(0,0,0,.06)}
+.nav-c{max-width:1320px;margin:0 auto;padding:0 24px;display:flex;align-items:center;height:70px;gap:20px}
+.brand{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;letter-spacing:3px;color:var(--primary)!important;text-decoration:none}
+.brand span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;list-style:none;gap:4px;margin:0;padding:0;flex:1;justify-content:center}
+.nav-links a{padding:7px 13px;font-size:13px;font-weight:500;color:var(--primary);text-decoration:none;border-radius:5px;transition:all .3s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:4px;left:13px;right:13px;height:2px;background:var(--accent);transform:scaleX(0);transition:transform .3s;border-radius:2px}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);background:rgba(200,151,58,.07)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1)}
+.has-mega{position:relative}
+.has-mega::after{content:'';position:absolute;top:100%;left:0;right:0;height:20px;background:transparent}
+.mega{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(10px);width:540px;background:#fff;border:1px solid var(--border);box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 1fr 1fr;opacity:0;pointer-events:none;transition:all .35s var(--ease);overflow:hidden;z-index:100}
+.has-mega:hover .mega{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.mi{display:block;text-decoration:none;border-right:1px solid var(--border);overflow:hidden;transition:background .3s}
+.mi:last-child{border-right:none}.mi:hover{background:#faf9f7}
+.mi-img{overflow:hidden;aspect-ratio:1/1}.mi-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease),filter .4s;filter:brightness(.88)}
+.mi:hover .mi-img img{transform:scale(1.07);filter:brightness(1)}
+.mi-body{padding:12px 14px}.mi-title{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;color:var(--primary);margin-bottom:2px}.mi-sub{font-size:11px;color:var(--accent);font-weight:500}
+.nav-r{display:flex;align-items:center;gap:6px}
+.nav-ic{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:17px;text-decoration:none;transition:all .3s;position:relative}
+.nav-ic:hover{background:var(--primary);color:#fff}
+.cbadge{position:absolute;top:-2px;right:-2px;width:17px;height:17px;background:var(--accent);border-radius:50%;font-size:9px;font-weight:700;color:var(--primary);display:flex;align-items:center;justify-content:center;border:2px solid #fff;transition:transform .2s}
+.btn-nav{background:var(--primary);color:#fff;border:none;padding:8px 20px;font-size:12.5px;font-weight:500;font-family:'Poppins',sans-serif;cursor:pointer;text-decoration:none;transition:all .3s;border-radius:4px}
+.btn-nav:hover{background:var(--accent);color:var(--primary)}
+.hburg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;margin-left:auto}
+.hburg span{width:24px;height:2px;background:var(--primary);border-radius:2px;display:block;transition:all .3s}
+.mob-nav{position:fixed;inset:0;background:#fff;z-index:9999;transform:translateX(-100%);transition:transform .4s var(--ease)}
+.mob-nav.open{transform:translateX(0)}
+.mob-hdr{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--border)}
+.mob-close{width:38px;height:38px;background:#f5f5f5;border:none;border-radius:50%;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.mob-links a{display:block;padding:16px 24px;font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:var(--primary);text-decoration:none;border-bottom:1px solid var(--border);transition:color .3s}
+.mob-links a:hover{color:var(--accent)}
+
+/* PAGE HEADER */
+.page-header{background:var(--primary);padding:60px 0;position:relative;overflow:hidden}
+.page-header::before{content:'';position:absolute;inset:0;background:url('../assets/images/hero-bg.jpg') center/cover;opacity:.08}
+.page-header::after{content:'SHOP';position:absolute;font-family:'Playfair Display',serif;font-size:180px;font-weight:700;font-style:italic;color:rgba(255,255,255,.025);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none}
+.ph-inner{position:relative;z-index:2}
+.ph-tag{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:10px;display:block;animation:fadeUp .6s .2s both}
+.ph-title{font-family:'Playfair Display',serif;font-size:clamp(36px,6vw,64px);font-weight:700;color:#fff;margin-bottom:12px;animation:fadeUp .7s .3s both}
+.ph-title em{font-style:italic;color:var(--accent-light)}
+.breadcrumb{margin:0;padding:0;background:none;animation:fadeUp .6s .5s both}
+.breadcrumb-item a{color:rgba(255,255,255,.5);text-decoration:none;font-size:13px}
+.breadcrumb-item a:hover{color:var(--accent)}
+.breadcrumb-item.active{color:rgba(255,255,255,.7);font-size:13px}
+.breadcrumb-item+.breadcrumb-item::before{color:rgba(255,255,255,.3)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* SHOP LAYOUT */
+.shop-wrapper{display:grid;grid-template-columns:280px 1fr;gap:32px;padding:48px 0 80px;align-items:start}
+
+/* SIDEBAR FILTERS */
+.filter-sidebar{background:#fff;border:1px solid var(--border);border-radius:8px;padding:28px;position:sticky;top:86px}
+.filter-hd{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;margin-bottom:20px;display:flex;align-items:center;justify-content:space-between}
+.filter-clear{font-size:11.5px;color:var(--accent);cursor:pointer;font-family:'Poppins',sans-serif;font-weight:500;border:none;background:none;padding:0}
+.filter-group{border-top:1px solid var(--border);padding:18px 0}
+.filter-group-hd{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#374151;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.filter-group-hd i{transition:transform .3s}
+.filter-group-hd.open i{transform:rotate(180deg)}
+.filter-options{display:flex;flex-direction:column;gap:10px}
+.filter-opt{display:flex;align-items:center;gap:10px;cursor:pointer}
+.fcheck{width:16px;height:16px;border:1.5px solid rgba(200,151,58,.4);border-radius:3px;flex-shrink:0;transition:all .25s;display:flex;align-items:center;justify-content:center}
+.filter-opt.checked .fcheck{background:var(--primary);border-color:var(--primary)}
+.filter-opt.checked .fcheck::after{content:'✓';color:#fff;font-size:10px}
+.filter-opt-label{font-size:13px;color:#374151;transition:color .25s}
+.filter-opt:hover .filter-opt-label{color:var(--accent)}
+.filter-opt-count{margin-left:auto;font-size:11px;color:#9ca3af}
+/* Color swatches */
+.color-opts{display:flex;flex-wrap:wrap;gap:8px}
+.color-sw{width:28px;height:28px;border-radius:50%;cursor:pointer;border:2.5px solid transparent;transition:all .25s}
+.color-sw:hover,.color-sw.active{border-color:var(--primary);transform:scale(1.15)}
+/* Price range */
+.price-range{width:100%;accent-color:var(--accent)}
+.price-vals{display:flex;justify-content:space-between;font-size:12px;color:#6b7280;margin-top:8px}
+
+/* PRODUCTS AREA */
+.products-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:12px}
+.results-count{font-size:13.5px;color:#6b7280}
+.results-count span{font-weight:600;color:var(--primary)}
+.sort-row{display:flex;align-items:center;gap:10px}
+.sort-select{background:#fff;border:1px solid var(--border);padding:8px 14px;font-size:13px;font-family:'Poppins',sans-serif;color:var(--primary);outline:none;border-radius:4px;cursor:pointer;transition:border-color .3s}
+.sort-select:focus{border-color:var(--accent)}
+.view-toggle{display:flex;border:1px solid var(--border);border-radius:4px;overflow:hidden}
+.vbtn{width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;transition:all .3s;border:none;background:#fff;color:#9ca3af}
+.vbtn.active,.vbtn:hover{background:var(--primary);color:#fff}
+
+/* PRODUCT CARDS */
+.pcard{background:#fff;border-radius:8px;overflow:hidden;transition:all .4s var(--ease);box-shadow:0 2px 16px rgba(0,0,0,.06);border:1px solid var(--border);display:none}
+.pcard.show{display:block;animation:pIn .45s var(--ease) both}
+@keyframes pIn{from{opacity:0;transform:scale(.95) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.pcard:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.pimg{position:relative;overflow:hidden;aspect-ratio:3/4}
+.pimg img{width:100%;height:100%;object-fit:cover;transition:transform .65s var(--ease)}
+.pcard:hover .pimg img{transform:scale(1.06)}
+.pbadge-wrap{position:absolute;top:10px;left:10px;display:flex;flex-direction:column;gap:5px}
+.bnew{background:var(--accent);color:var(--primary);font-size:9.5px;font-weight:700;letter-spacing:1.5px;padding:4px 10px;border-radius:3px;text-transform:uppercase}
+.bsale{background:var(--primary);color:#fff;font-size:9.5px;font-weight:700;letter-spacing:1.5px;padding:4px 10px;border-radius:3px;text-transform:uppercase}
+.pwish{position:absolute;top:10px;right:10px;width:36px;height:36px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer;transition:all .3s;opacity:0;transform:translateX(4px);box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.pcard:hover .pwish{opacity:1;transform:translateX(0)}
+.pwish:hover{background:#fee;color:#e74c3c}
+.pactions{position:absolute;bottom:0;left:0;right:0;display:flex;transform:translateY(100%);transition:transform .4s var(--ease)}
+.pcard:hover .pactions{transform:translateY(0)}
+.pac{flex:1;background:var(--primary);color:#fff;border:none;padding:13px;font-size:12px;font-weight:500;font-family:'Poppins',sans-serif;cursor:pointer;transition:background .3s;border-right:1px solid rgba(255,255,255,.1)}
+.pac:last-child{border-right:none}
+.pac:hover{background:var(--accent);color:var(--primary)}
+.pbody{padding:16px}
+.pcat{font-size:10.5px;color:var(--accent);font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px}
+.pname{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:var(--primary);margin-bottom:10px;line-height:1.3}
+.pprices{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pcur{font-size:15.5px;font-weight:700;color:var(--primary)}
+.pold{font-size:13px;color:#9ca3af;text-decoration:line-through}
+.psave{font-size:11px;font-weight:600;color:#16a34a;background:rgba(22,163,74,.1);padding:2px 8px;border-radius:10px}
+.pstars{display:flex;align-items:center;gap:4px;margin-top:7px;font-size:13px;color:var(--accent)}
+.pstars span{font-size:11px;color:#9ca3af}
+
+/* LIST VIEW */
+.pcard.list-v{display:none}
+.pcard.list-v.show{display:flex;flex-direction:row;aspect-ratio:unset}
+.pcard.list-v .pimg{flex-shrink:0;width:200px;aspect-ratio:3/4;height:auto}
+.pcard.list-v .pbody{flex:1;display:flex;flex-direction:column;justify-content:center;padding:24px}
+.pcard.list-v .pactions{position:static;transform:none;margin-top:auto;display:flex;gap:8px}
+.pcard.list-v .pac{border-radius:4px;border:none;padding:10px 20px;font-size:12px}
+
+/* NO RESULTS */
+.no-results{text-align:center;padding:60px 0;display:none}
+.no-results i{font-size:48px;color:#e5e7eb;margin-bottom:16px;display:block}
+
+/* PAGINATION */
+.pagination-wrap{display:flex;justify-content:center;gap:6px;margin-top:48px}
+.ppage{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:4px;font-size:13.5px;font-weight:500;cursor:pointer;transition:all .3s;color:var(--primary)}
+.ppage:hover,.ppage.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+/* TOAST */
+#toast{position:fixed;bottom:30px;right:30px;background:var(--primary);color:#fff;padding:12px 22px;font-size:13px;font-family:'Poppins',sans-serif;border-left:3px solid var(--accent);box-shadow:var(--shadow);z-index:9999;border-radius:4px;opacity:0;transform:translateX(10px);transition:all .35s;pointer-events:none}
+#toast.show{opacity:1;transform:translateX(0)}
+
+/* SEARCH BAR */
+.search-bar{display:flex;background:#fff;border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-bottom:20px}
+.search-bar input{flex:1;border:none;padding:11px 16px;font-size:13px;font-family:'Poppins',sans-serif;outline:none;color:var(--primary)}
+.search-bar input::placeholder{color:#9ca3af}
+.search-bar button{background:var(--primary);color:#fff;border:none;padding:11px 18px;font-size:16px;cursor:pointer;transition:background .3s}
+.search-bar button:hover{background:var(--accent)}
+
+/* FOOTER same as before */
+.footer{background:var(--primary);padding:60px 0 0}
+.fl{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;letter-spacing:4px;color:#fff;text-decoration:none;display:block;margin-bottom:12px}
+.fl span{color:var(--accent)}
+.fhd{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin-bottom:16px}
+.fli{list-style:none;padding:0}
+.fli li{margin-bottom:9px}
+.fli a{font-size:13px;color:rgba(255,255,255,.45);text-decoration:none;transition:color .3s}
+.fli a:hover{color:var(--accent)}
+.fbot{margin-top:50px;padding:18px 0;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.fcp{font-size:12px;color:rgba(255,255,255,.25)}
+
+@media(max-width:992px){.nav-links,.nav-r{display:none}.hburg{display:flex}.shop-wrapper{grid-template-columns:1fr}.filter-sidebar{position:static}}
+@media(max-width:576px){.products-top{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+
+<div id="toast">✓ Added to cart!</div>
+<div class="mob-nav" id="mobNav">
+  <div class="mob-hdr"><span class="brand">CLOTH<span>I</span>FY</span><button class="mob-close" onclick="closeMob()"><i class="bi bi-x"></i></button></div>
+  <div class="mob-links">
+    <a href="index.html">Home</a><a href="about.html">About</a>
+    <a href="products.html?category=Womens">Womens</a><a href="products.html?category=Mens">Mens</a>
+    <a href="products.html?category=Kids">Kids</a><a href="login.html">Login</a>
+  </div>
+</div>
+
+<nav id="nav">
+  <div class="nav-c">
+    <a class="brand" href="index.html">CLOTH<span>I</span>FY</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+      <li class="has-mega"><a href="#" class="active">Shop <i class="bi bi-chevron-down" style="font-size:10px"></i></a>
+        <div class="mega">
+          <a class="mi" href="products.html?category=Womens"><div class="mi-img"><img src="assets/images/womens-category.jpg" alt=""></div><div class="mi-body"><div class="mi-title">Womens</div><div class="mi-sub">Timeless Grace</div></div></a>
+          <a class="mi" href="products.html?category=Mens"><div class="mi-img"><img src="assets/images/mens-category.jpg" alt=""></div><div class="mi-body"><div class="mi-title">Mens</div><div class="mi-sub">Modern Sophistication</div></div></a>
+          <a class="mi" href="products.html?category=Kids"><div class="mi-img"><img src="assets/images/kids-category.jpg" alt=""></div><div class="mi-body"><div class="mi-title">Kids</div><div class="mi-sub">Playful Elegance</div></div></a>
+        </div>
+      </li>
+      <li><a href="products.html">New Arraival</a></li>
+    </ul>
+    <div class="nav-r">
+      <a class="nav-ic" href="cart.html" style="position:relative"><i class="bi bi-bag"></i><span class="cbadge" id="cartBadge">0</span></a>
+      <a class="btn-nav" href="login.html">Login</a>
+    </div>
+    <div class="hburg" onclick="document.getElementById('mobNav').classList.add('open')"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container ph-inner">
+    <span class="ph-tag">Discover</span>
+    <h1 class="ph-title">Our <em>Collections</em></h1>
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="index.html">Home</a></li><li class="breadcrumb-item active" id="bcActive">All Products</li></ol></nav>
+  </div>
+</div>
+
+<div class="container">
+  <div class="shop-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="filter-sidebar">
+      <div class="filter-hd">Filters <button class="filter-clear" onclick="clearAll()">Clear All</button></div>
+
+      <div class="search-bar"><input type="text" id="searchInput" placeholder="Search products..." oninput="applyFilters()"><button onclick="applyFilters()"><i class="bi bi-search"></i></button></div>
+
+      <div class="filter-group">
+        <div class="filter-group-hd open" onclick="toggleGroup(this)">Category <i class="bi bi-chevron-down"></i></div>
+        <div class="filter-options">
+          <label class="filter-opt" data-cat="all"><div class="fcheck"></div><span class="filter-opt-label">All Items</span><span class="filter-opt-count">48</span></label>
+          <label class="filter-opt" data-cat="womens"><div class="fcheck"></div><span class="filter-opt-label">Womens</span><span class="filter-opt-count">24</span></label>
+          <label class="filter-opt" data-cat="mens"><div class="fcheck"></div><span class="filter-opt-label">Mens</span><span class="filter-opt-count">15</span></label>
+          <label class="filter-opt" data-cat="kids"><div class="fcheck"></div><span class="filter-opt-label">Kids</span><span class="filter-opt-count">9</span></label>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-hd open" onclick="toggleGroup(this)">Price Range <i class="bi bi-chevron-down"></i></div>
+        <div>
+          <input type="range" class="price-range" id="priceRange" min="500" max="25000" value="25000" oninput="updatePrice(this.value)">
+          <div class="price-vals"><span>₹500</span><span id="priceMax">₹25,000</span></div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-hd open" onclick="toggleGroup(this)"></div>
+        <div class="filter-options">
+          
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <div class="filter-group-hd open" onclick="toggleGroup(this)"> </div>
+        <div class="filter-options">
+        
+        </div>
+      </div>
+    </aside>
+
+    <!-- PRODUCTS GRID -->
+    <div>
+      <div class="products-top">
+        <div class="results-count">Showing <span id="rCount">8</span> results</div>
+        <div class="sort-row">
+          <select class="sort-select" onchange="applySortSelect(this.value)">
+            <option value="featured">Featured</option>
+            <option value="new">Newest First</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+          </select>
+          <div class="view-toggle">
+            <button class="vbtn active" id="gridBtn" onclick="setView('grid')" title="Grid"><i class="bi bi-grid-3x3-gap"></i></button>
+            <button class="vbtn" id="listBtn" onclick="setView('list')" title="List"><i class="bi bi-list-ul"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3" id="productGrid">
+        <div class="col-6 col-md-4 pcard show" data-c="womens" data-p="6999" data-type="new sale"><div class="pimg"><img src="./assets/images/fernanda-nuso-gLCknOdrsbU-unsplash.jpg" alt=""><div class="pbadge-wrap"><span class="bnew">New</span></div><div class="pwish" onclick="toggleWish(this)"><i class="bi bi-heart"></i></div><div class="pactions"><button class="pac" onclick="addCart()"><i class="bi bi-bag-plus"></i> Add to Cart</button><button class="pac" style="flex:0;padding:13px 14px"><i class="bi bi-eye"></i></button></div></div><div class="pbody"><div class="pcat">Womens</div><div class="pname">Ivory Silk Wrap Dress</div><div class="pprices"><span class="pcur">₹6,999</span><span class="pold">₹8,500</span><span class="psave">18% off</span></div><div class="pstars">★★★★★ <span>(124)</span></div></div></div>
+
+        <div class="col-6 col-md-4 pcard show" data-c="mens" data-p="12499" data-type=""><div class="pimg"><img src="assets/images/mens-category.jpg" alt=""><div class="pbadge-wrap"><span class="bsale">Limited</span></div><div class="pwish" onclick="toggleWish(this)"><i class="bi bi-heart"></i></div><div class="pactions"><button class="pac" onclick="addCart()"><i class="bi bi-bag-plus"></i> Add to Cart</button><button class="pac" style="flex:0;padding:13px 14px"><i class="bi bi-eye"></i></button></div></div><div class="pbody"><div class="pcat">Mens</div><div class="pname">Heritage Linen Blazer</div><div class="pprices"><span class="pcur">₹12,499</span></div><div class="pstars">★★★★☆ <span>(86)</span></div></div></div>
+
+        <div class="col-6 col-md-4 pcard show" data-c="kids" data-p="1899" data-type="new"><div class="pimg"><img src="assets/images/kids-category.jpg" alt=""><div class="pbadge-wrap"><span class="bnew">New</span></div><div class="pwish" onclick="toggleWish(this)"><i class="bi bi-heart"></i></div><div class="pactions"><button class="pac" onclick="addCart()"><i class="bi bi-bag-plus"></i> Add to Cart</button><button class="pac" style="flex:0;padding:13px 14px"><i class="bi bi-eye"></i></button></div></div><div class="pbody"><div class="pcat">Kids</div><div class="pname">Floral Cotton Dress</div><div class="pprices"><span class="pcur">₹1,899</span><span class="pold">₹2,400</span><span class="psave">21% off</span></div><div class="pstars">★★★★★ <span>(203)</span></div></div></div>
+
+        <div class="col-6 col-md-4 pcard show" data-c="womens" data-p="7499" data-type="sale"><div class="pimg"><img src="assets/images/womens-category.jpg" alt=""><div class="pbadge-wrap"><span class="bsale">Sale</span></div><div class="pwish" onclick="toggleWish(this)"><i class="bi bi-heart"></i></div><div class="pactions"><button class="pac" onclick="addCart()"><i class="bi bi-bag-plus"></i> Add to Cart</button><button class="pac" style="flex:0;padding:13px 14px"><i class="bi bi-eye"></i></button></div></div><div class="pbody"><div class="pcat">Womens</div><div class="pname">Embroidered Anarkali</div><div class="pprices"><span class="pcur">₹7,499</span><span class="pold">₹10,000</span><span class="psave">25% off</span></div><div class="pstars">★★★★★ <span>(158)</span></div></div></div>
+
+        <div class="col-6 col-md-4 pcard show" data-c="mens" data-p="3299" data-type="sale"><div class="pimg"><img src="assets/images/product-mens-2.jpg" alt=""><div class="pbadge-wrap"><span class="bsale">Sale</span></div><div class="pwish" onclick="toggleWish(this)"><i class="bi bi-heart"></i></div><div class="pactions"><button class="pac" onclick="addCart()"><i class="bi bi-bag-plus"></i> Add to Cart</button><button class="pac" style="flex:0;padding:13px 14px"><i class="bi bi-eye"></i></button></div></div><div class="pbody"><div class="pcat">Mens</div><div class="pname">Winter Wool Kurta</div><div class="pprices"><span class="pcur">₹3,299</span><span class="pold">₹4,500</span><span class="psave">27% off</span></div><div class="pstars">★★★★☆ <span>(72)</span></div></div></div>
+
+        <div class="col-6 col-md-4 pcard show" data-c="kids" data-p="2799" data-type="new"><div class="pimg"><img src="assets/images/product-kids-2.jpg" alt=""><div class="pbadge-wrap"><span class="bnew">New</span></div><div class="pwish" onclick="toggleWish(this)"><i class="bi bi-heart"></i></div><div class="pactions"><button class="pac" onclick="addCart()"><i class="bi bi-bag-plus"></i> Add to Cart</button><button class="pac" style="flex:0;padding:13px 14px"><i class="bi bi-eye"></i></button></div></div><div class="pbody"><div class="pcat">Kids</div><div class="pname">Festive Sherwani Set</div><div class="pprices"><span class="pcur">₹2,799</span></div><div class="pstars">★★★★★ <span>(41)</span></div></div></div>
+
+        <div class="col-6 col-md-4 pcard show" data-c="womens" data-p="15200" data-type=""><div class="pimg"><img src="assets/images/product-womens-3.jpg" alt=""><div class="pwish" onclick="toggleWish(this)"><i class="bi bi-heart"></i></div><div class="pactions"><button class="pac" onclick="addCart()"><i class="bi bi-bag-plus"></i> Add to Cart</button><button class="pac" style="flex:0;padding:13px 14px"><i class="bi bi-eye"></i></button></div></div><div class="pbody"><div class="pcat">Womens</div><div class="pname">Velvet Evening Gown</div><div class="pprices"><span class="pcur">₹15,200</span></div><div class="pstars">★★★★★ <span>(29)</span></div></div></div>
+
+        <div class="col-6 col-md-4 pcard show" data-c="mens" data-p="18999" data-type="new"><div class="pimg"><img src="assets/images/Screenshot 2026-03-23 171044.png" alt=""><div class="pbadge-wrap"><span class="bnew">New</span></div><div class="pwish" onclick="toggleWish(this)"><i class="bi bi-heart"></i></div><div class="pactions"><button class="pac" onclick="addCart()"><i class="bi bi-bag-plus"></i> Add to Cart</button><button class="pac" style="flex:0;padding:13px 14px"><i class="bi bi-eye"></i></button></div></div><div class="pbody"><div class="pcat">Mens</div><div class="pname">Slim Fit Formal Suit</div><div class="pprices"><span class="pcur">₹18,999</span><span class="pold">₹22,000</span><span class="psave">14% off</span></div><div class="pstars">★★★★★ <span>(55)</span></div></div></div>
+
+        <div class="col-6 col-md-4 pcard show" data-c="womens" data-p="9500" data-type="sale"><div class="pimg"><img src="assets/images/himanshu-dewangan-jFyEr_5d_7A-unsplash.jpg" alt=""><div class="pbadge-wrap"><span class="bsale">Sale</span></div><div class="pwish" onclick="toggleWish(this)"><i class="bi bi-heart"></i></div><div class="pactions"><button class="pac" onclick="addCart()"><i class="bi bi-bag-plus"></i> Add to Cart</button><button class="pac" style="flex:0;padding:13px 14px"><i class="bi bi-eye"></i></button></div></div><div class="pbody"><div class="pcat">Womens</div><div class="pname">Embroidered Silk Saree</div><div class="pprices"><span class="pcur">₹9,500</span><span class="pold">₹12,000</span><span class="psave">21% off</span></div><div class="pstars">★★★★★ <span>(67)</span></div></div></div>
+
+        <div class="col-6 col-md-4 pcard show" data-c="kids" data-p="1299" data-type="new sale"><div class="pimg"><img src="assets/images/product-kids-3.jpg" alt=""><div class="pbadge-wrap"><span class="bnew">New</span></div><div class="pwish" onclick="toggleWish(this)"><i class="bi bi-heart"></i></div><div class="pactions"><button class="pac" onclick="addCart()"><i class="bi bi-bag-plus"></i> Add to Cart</button><button class="pac" style="flex:0;padding:13px 14px"><i class="bi bi-eye"></i></button></div></div><div class="pbody"><div class="pcat">Kids</div><div class="pname">Cotton Salwar Kameez</div><div class="pprices"><span class="pcur">₹1,299</span><span class="pold">₹1,800</span><span class="psave">28% off</span></div><div class="pstars">★★★★☆ <span>(33)</span></div></div></div>
+
+        <div class="col-6 col-md-4 pcard show" data-c="mens" data-p="5499" data-type="new"><div class="pimg"><img src="assets/images/product-mens-4.jpg" alt=""><div class="pbadge-wrap"><span class="bnew">New</span></div><div class="pwish" onclick="toggleWish(this)"><i class="bi bi-heart"></i></div><div class="pactions"><button class="pac" onclick="addCart()"><i class="bi bi-bag-plus"></i> Add to Cart</button><button class="pac" style="flex:0;padding:13px 14px"><i class="bi bi-eye"></i></button></div></div><div class="pbody"><div class="pcat">Mens</div><div class="pname">Ethnic Bandhgala Jacket</div><div class="pprices"><span class="pcur">₹5,499</span></div><div class="pstars">★★★★☆ <span>(48)</span></div></div></div>
+
+        <div class="col-6 col-md-4 pcard show" data-c="womens" data-p="4299" data-type="new"><div class="pimg"><img src="assets/images/product-womens-5.jpg" alt=""><div class="pbadge-wrap"><span class="bnew">New</span></div><div class="pwish" onclick="toggleWish(this)"><i class="bi bi-heart"></i></div><div class="pactions"><button class="pac" onclick="addCart()"><i class="bi bi-bag-plus"></i> Add to Cart</button><button class="pac" style="flex:0;padding:13px 14px"><i class="bi bi-eye"></i></button></div></div><div class="pbody"><div class="pcat">Womens</div><div class="pname">Chanderi Cotton Kurta</div><div class="pprices"><span class="pcur">₹4,299</span></div><div class="pstars">★★★★★ <span>(91)</span></div></div></div>
+      </div>
+
+      <div class="no-results" id="noResults"><i class="bi bi-search"></i><h4>No products found</h4><p style="color:#9ca3af;margin-top:8px">Try adjusting your filters or search term</p></div>
+
+      <div class="pagination-wrap">
+        <div class="ppage active">1</div>
+        
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4"><a class="fl" href="index.html">CLOTH<span>I</span>FY</a><p style="font-size:13px;color:rgba(255,255,255,.4);line-height:1.9;max-width:270px;margin-bottom:20px">Define your elegance with our premium collections.</p></div>
+      <div class="col-6 col-lg-2"><h6 class="fhd">Collections</h6><ul class="fli"><li><a href="products.html?category=Womens">Womens</a></li><li><a href="products.html?category=Mens">Mens</a></li><li><a href="products.html?category=Kids">Kids</a></li></ul></div>
+      <div class="col-6 col-lg-2"><h6 class="fhd">Help</h6><ul class="fli"><li><a href="#">Shipping Info</a></li><li><a href="#">Returns</a></li><li><a href="#">Size Guide</a></li></ul></div>
+      <div class="col-lg-4"><h6 class="fhd">Newsletter</h6><div style="display:flex;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:4px;overflow:hidden"><input type="email" placeholder="Email address" style="flex:1;background:transparent;border:none;padding:11px 14px;font-size:13px;color:#fff;font-family:'Poppins',sans-serif;outline:none"><button style="background:var(--accent);color:var(--primary);border:none;padding:11px 18px;font-size:13px;font-weight:700;font-family:'Poppins',sans-serif;cursor:pointer">Join</button></div></div>
+    </div>
+    <div class="fbot"><p class="fcp">© 2026 CLOTHIFY. All Rights Reserved.</p></div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+function closeMob(){document.getElementById('mobNav').classList.remove('open')}
+
+// URL param filter
+const params=new URLSearchParams(location.search);
+const initCat=params.get('category')||'all';
+document.getElementById('bcActive').textContent=initCat!=='all'?initCat+' Wear':'All Products';
+let activeCat=initCat.toLowerCase();
+if(activeCat!=='all'){const opt=document.querySelector(`[data-cat="${activeCat}"]`);if(opt)opt.classList.add('checked')}
+else{const opt=document.querySelector('[data-cat="all"]');if(opt)opt.classList.add('checked')}
+
+let maxPrice=25000,searchTerm='',currentView='grid';
+
+function applyFilters(){
+  searchTerm=document.getElementById('searchInput').value.toLowerCase();
+  const cards=document.querySelectorAll('.pcard');
+  let visible=0;
+  cards.forEach((c,i)=>{
+    const cat=c.dataset.c;
+    const price=parseInt(c.dataset.p);
+    const name=c.querySelector('.pname').textContent.toLowerCase();
+    const matchCat=activeCat==='all'||cat===activeCat;
+    const matchPrice=price<=maxPrice;
+    const matchSearch=!searchTerm||name.includes(searchTerm);
+    c.classList.remove('show');
+    if(matchCat&&matchPrice&&matchSearch){visible++;setTimeout(()=>c.classList.add('show'),i*30)}
+  });
+  document.getElementById('rCount').textContent=visible;
+  document.getElementById('noResults').style.display=visible===0?'block':'none';
+}
+
+// Category sidebar
+document.querySelectorAll('[data-cat]').forEach(opt=>{
+  opt.addEventListener('click',()=>{
+    document.querySelectorAll('[data-cat]').forEach(o=>o.classList.remove('checked'));
+    opt.classList.add('checked');
+    activeCat=opt.dataset.cat;
+    applyFilters();
+  });
+});
+
+function updatePrice(v){maxPrice=parseInt(v);document.getElementById('priceMax').textContent='₹'+parseInt(v).toLocaleString('en-IN');applyFilters()}
+
+function toggleGroup(hd){
+  hd.classList.toggle('open');
+  const opts=hd.nextElementSibling;
+  opts.style.display=hd.classList.contains('open')?'':'none';
+}
+
+function clearAll(){
+  activeCat='all';maxPrice=25000;searchTerm='';
+  document.getElementById('searchInput').value='';
+  document.getElementById('priceRange').value=25000;
+  document.getElementById('priceMax').textContent='₹25,000';
+  document.querySelectorAll('[data-cat]').forEach(o=>o.classList.remove('checked'));
+  document.querySelector('[data-cat="all"]').classList.add('checked');
+  applyFilters();
+}
+
+function applySortSelect(v){
+  const grid=document.getElementById('productGrid');
+  const cards=[...grid.querySelectorAll('.pcard')];
+  if(v==='low')cards.sort((a,b)=>parseInt(a.dataset.p)-parseInt(b.dataset.p));
+  else if(v==='high')cards.sort((a,b)=>parseInt(b.dataset.p)-parseInt(a.dataset.p));
+  cards.forEach(c=>grid.appendChild(c));
+}
+
+function setView(v){
+  currentView=v;
+  document.getElementById('gridBtn').classList.toggle('active',v==='grid');
+  document.getElementById('listBtn').classList.toggle('active',v==='list');
+  document.querySelectorAll('.pcard').forEach(c=>{
+    if(v==='list'){c.classList.remove('col-6','col-md-4');c.classList.add('col-12','list-v')}
+    else{c.classList.add('col-6','col-md-4');c.classList.remove('col-12','list-v')}
+  });
+}
+
+function toggleWish(el){
+  const on=el.classList.toggle('w-on');
+  el.innerHTML=on?'<i class="bi bi-heart-fill" style="color:#e74c3c"></i>':'<i class="bi bi-heart"></i>';
+  el.style.transform='scale(1.35)';setTimeout(()=>el.style.transform='',300);
+}
+
+let cartN=0;
+function addCart(){
+  cartN++;
+  const b=document.getElementById('cartBadge');b.textContent=cartN;b.style.transform='scale(1.7)';setTimeout(()=>b.style.transform='scale(1)',350);
+  const t=document.getElementById('toast');t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// Init
+applyFilters();
+</script>
+</body>
+</html>

@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clothify | My Account</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/bootstrap-icons-1.11.3/font/bootstrap-icons.min.css">
+<style>
+:root{
+  --primary:#1a1a2e;--accent:#c8973a;--al:#e8c97a;
+  --light:#faf9f7;--white:#ffffff;
+  --border:rgba(0,0,0,.07);--border2:rgba(0,0,0,.11);
+  --sh-sm:0 2px 16px rgba(0,0,0,.06);
+  --sh-md:0 8px 32px rgba(0,0,0,.10);
+  --sh-lg:0 20px 60px rgba(0,0,0,.13);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --sidebar:260px;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:var(--light);color:var(--primary);overflow-x:hidden;display:flex;min-height:100vh}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:var(--sidebar);min-height:100vh;background:var(--white);
+  border-right:1px solid var(--border);
+  position:fixed;top:0;left:0;z-index:200;
+  display:flex;flex-direction:column;
+  transition:transform .4s var(--ease);
+  box-shadow:var(--sh-sm);
+}
+.sidebar-brand{
+  padding:0 24px;height:70px;display:flex;align-items:center;gap:10px;
+  border-bottom:1px solid var(--border);
+}
+.brand-text{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;letter-spacing:3px;color:var(--primary);text-decoration:none}
+.brand-text span{color:var(--accent)}
+
+/* User Card */
+.user-card{padding:20px 24px;border-bottom:1px solid var(--border);background:linear-gradient(135deg,rgba(200,151,58,.06),rgba(200,151,58,.02))}
+.user-av{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--al));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--primary);flex-shrink:0;position:relative;border:3px solid rgba(200,151,58,.2)}
+.av-dot{position:absolute;bottom:1px;right:1px;width:12px;height:12px;background:#16a34a;border-radius:50%;border:2px solid #fff}
+.user-name{font-size:14px;font-weight:600;color:var(--primary);margin-bottom:2px}
+.user-tier{font-size:10.5px;color:var(--accent);font-weight:600;letter-spacing:1.5px;text-transform:uppercase;display:flex;align-items:center;gap:4px}
+
+/* Nav */
+.sidebar-nav{flex:1;padding:12px 0;overflow-y:auto}
+.nav-group-label{font-size:9.5px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#9ca3af;padding:12px 24px 6px;margin-top:8px}
+.nav-item{display:flex;align-items:center;gap:12px;padding:11px 24px;font-size:13px;font-weight:500;color:#6b7280;text-decoration:none;transition:all .28s var(--ease);border-left:3px solid transparent;cursor:pointer;position:relative}
+.nav-item:hover{color:var(--primary);background:rgba(200,151,58,.06);border-left-color:rgba(200,151,58,.3)}
+.nav-item.active{color:var(--primary);background:rgba(200,151,58,.09);border-left-color:var(--accent);font-weight:600}
+.nav-item i{font-size:17px;width:20px;text-align:center;transition:transform .3s}
+.nav-item:hover i{transform:translateX(2px)}
+.nav-badge{margin-left:auto;background:var(--accent);color:var(--primary);font-size:9px;font-weight:800;padding:2px 7px;border-radius:20px;line-height:1.4}
+.sidebar-footer{padding:16px 24px;border-top:1px solid var(--border)}
+.logout-link{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#6b7280;text-decoration:none;transition:color .3s;padding:8px 0}
+.logout-link:hover{color:#dc2626}
+.logout-link i{font-size:16px}
+
+/* ── MAIN ── */
+.main-area{margin-left:var(--sidebar);flex:1;display:flex;flex-direction:column;min-height:100vh}
+
+/* TOPBAR */
+.topbar{
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.95);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);height:70px;
+  padding:0 32px;display:flex;align-items:center;justify-content:space-between;
+  box-shadow:0 1px 12px rgba(0,0,0,.05);
+}
+.topbar-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:var(--primary)}
+.topbar-title em{font-style:italic;color:var(--accent)}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.tb-btn{width:40px;height:40px;border-radius:50%;background:transparent;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:17px;color:#6b7280;cursor:pointer;transition:all .3s;text-decoration:none;position:relative}
+.tb-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.tb-notif-dot{position:absolute;top:5px;right:5px;width:8px;height:8px;background:var(--accent);border-radius:50%;border:2px solid #fff}
+.tb-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--al));display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--primary);cursor:pointer;border:2px solid rgba(200,151,58,.3);transition:transform .3s}
+.tb-av:hover{transform:scale(1.08)}
+.mob-menu-btn{display:none;width:40px;height:40px;border-radius:8px;background:transparent;border:1.5px solid var(--border);align-items:center;justify-content:center;font-size:20px;cursor:pointer;color:var(--primary)}
+
+/* ── PAGE CONTENT ── */
+.page-content{padding:32px;flex:1}
+.screen{display:none;animation:fadeUp .45s var(--ease) both}
+.screen.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* Section Header */
+.sec-hd{margin-bottom:24px}
+.sec-tag{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:4px}
+.sec-title{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--primary);margin-bottom:0}
+.sec-title em{font-style:italic;color:var(--accent)}
+.divider{width:40px;height:3px;background:linear-gradient(90deg,var(--accent),var(--al));border-radius:2px;margin-top:10px}
+
+/* ── STAT CARDS ── */
+.stat-card{
+  background:#fff;border:1px solid var(--border);border-radius:12px;
+  padding:24px;transition:all .4s var(--ease);position:relative;overflow:hidden;height:100%;
+}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--al));transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.stat-card:hover{transform:translateY(-4px);box-shadow:var(--sh-md);border-color:rgba(200,151,58,.15)}
+.stat-card:hover::before{transform:scaleX(1)}
+.stat-icon{width:52px;height:52px;border-radius:12px;background:rgba(200,151,58,.1);border:1px solid rgba(200,151,58,.18);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--accent);margin-bottom:16px;transition:all .4s var(--ease)}
+.stat-card:hover .stat-icon{background:var(--primary);color:#fff;border-color:var(--primary);transform:rotate(5deg) scale(1.05)}
+.stat-val{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--primary);line-height:1;margin-bottom:4px}
+.stat-lbl{font-size:12px;color:#6b7280;font-weight:500}
+.stat-badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;margin-top:8px;padding:3px 10px;border-radius:20px}
+.stat-badge.up{background:rgba(22,163,74,.1);color:#16a34a}
+.stat-badge.info{background:rgba(200,151,58,.1);color:var(--accent)}
+
+/* ── WHITE CARD ── */
+.wcard{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;box-shadow:var(--sh-sm);transition:box-shadow .3s}
+.wcard:hover{box-shadow:var(--sh-md)}
+.wcard-hd{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.wcard-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:600}
+.wcard-action{font-size:12.5px;color:var(--accent);font-weight:600;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:4px;transition:gap .3s}
+.wcard-action:hover{gap:8px;color:var(--primary)}
+
+/* ── TABLE ── */
+.dash-table{width:100%;border-collapse:collapse}
+.dash-table th{font-size:10.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#9ca3af;padding:12px 16px;background:#faf9f7;border-bottom:1px solid var(--border);white-space:nowrap}
+.dash-table td{font-size:13.5px;padding:14px 16px;border-bottom:1px solid var(--border);color:#374151;vertical-align:middle}
+.dash-table tr:last-child td{border-bottom:none}
+.dash-table tr{transition:background .25s}
+.dash-table tbody tr:hover{background:rgba(200,151,58,.03)}
+.status-pill{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;padding:4px 12px;border-radius:20px;letter-spacing:.5px}
+.s-delivered{background:rgba(22,163,74,.1);color:#16a34a}
+.s-shipped{background:rgba(59,130,246,.1);color:#2563eb}
+.s-processing{background:rgba(200,151,58,.1);color:#b57a0f}
+.s-cancelled{background:rgba(220,38,38,.1);color:#dc2626}
+
+/* ── PRODUCT MINI CARDS ── */
+.mini-product{background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:all .4s var(--ease);cursor:pointer}
+.mini-product:hover{transform:translateY(-5px);box-shadow:var(--sh-md);border-color:rgba(200,151,58,.2)}
+.mini-product-img{aspect-ratio:3/3.5;overflow:hidden}
+.mini-product-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.mini-product:hover .mini-product-img img{transform:scale(1.06)}
+.mini-product-body{padding:14px}
+.mini-product-cat{font-size:10px;color:var(--accent);font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px}
+.mini-product-name{font-family:'Playfair Display',serif;font-size:14px;font-weight:600;margin-bottom:6px}
+.mini-product-price{font-size:14px;font-weight:700}
+.mini-product-btn{width:100%;background:var(--primary);color:#fff;border:none;padding:10px;font-size:12px;font-weight:600;font-family:'Poppins',sans-serif;cursor:pointer;transition:background .3s}
+.mini-product-btn:hover{background:var(--accent);color:var(--primary)}
+
+/* ── WISHLIST ── */
+.wish-card{background:#fff;border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:all .4s var(--ease)}
+.wish-card:hover{transform:translateY(-4px);box-shadow:var(--sh-md)}
+.wish-card-img{aspect-ratio:3/3.5;overflow:hidden;position:relative}
+.wish-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.wish-card:hover .wish-card-img img{transform:scale(1.05)}
+.wish-card-del{position:absolute;top:10px;right:10px;width:32px;height:32px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:#dc2626;transition:all .3s;box-shadow:var(--sh-sm)}
+.wish-card-del:hover{background:#dc2626;color:#fff}
+.wish-card-body{padding:14px}
+
+/* ── ADDRESS CARDS ── */
+.addr-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:22px;transition:all .3s;position:relative;height:100%}
+.addr-card.default-addr{border-color:rgba(200,151,58,.35);box-shadow:0 0 0 3px rgba(200,151,58,.08)}
+.addr-card:hover{box-shadow:var(--sh-md);transform:translateY(-2px)}
+.addr-default-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(200,151,58,.1);border:1px solid rgba(200,151,58,.25);color:var(--accent);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin-bottom:14px}
+.addr-type{font-size:11.5px;font-weight:700;color:var(--primary);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.addr-text{font-size:13.5px;color:#374151;line-height:1.85}
+.addr-actions{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.btn-addr{padding:6px 16px;font-size:12px;font-weight:500;font-family:'Poppins',sans-serif;border-radius:4px;cursor:pointer;transition:all .3s}
+.btn-addr-edit{background:transparent;border:1.5px solid var(--primary);color:var(--primary)}
+.btn-addr-edit:hover{background:var(--primary);color:#fff}
+.btn-addr-del{background:transparent;border:1.5px solid #dc2626;color:#dc2626}
+.btn-addr-del:hover{background:#dc2626;color:#fff}
+.btn-addr-def{background:var(--accent);border:1.5px solid var(--accent);color:var(--primary);font-weight:700}
+.addr-add-card{background:var(--light);border:2px dashed rgba(200,151,58,.3);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 20px;cursor:pointer;transition:all .3s;height:100%}
+.addr-add-card:hover{border-color:var(--accent);background:rgba(200,151,58,.05)}
+.addr-add-icon{width:52px;height:52px;border-radius:50%;background:rgba(200,151,58,.1);display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--accent);margin-bottom:12px}
+
+/* ── PROFILE ── */
+.profile-section{background:#fff;border:1px solid var(--border);border-radius:12px;padding:28px;margin-bottom:20px}
+.profile-av-wrap{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--al));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:38px;font-weight:700;color:var(--primary);position:relative;border:4px solid rgba(200,151,58,.25);cursor:pointer;transition:all .3s;flex-shrink:0}
+.profile-av-wrap:hover{transform:scale(1.05);box-shadow:0 8px 24px rgba(200,151,58,.3)}
+.profile-av-edit{position:absolute;bottom:0;right:0;width:28px;height:28px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;border:2px solid #fff}
+.form-label-custom{font-size:12px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;color:#6b7280;margin-bottom:6px;display:block}
+.form-input{width:100%;border:1.5px solid var(--border);border-radius:6px;padding:11px 14px;font-size:13.5px;font-family:'Poppins',sans-serif;color:var(--primary);transition:border-color .3s,box-shadow .3s;background:#fff;outline:none}
+.form-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(200,151,58,.12)}
+.btn-save{background:var(--primary);color:#fff;border:none;padding:12px 32px;font-size:13.5px;font-weight:600;font-family:'Poppins',sans-serif;cursor:pointer;transition:all .35s var(--ease);border-radius:6px;display:inline-flex;align-items:center;gap:8px}
+.btn-save:hover{background:var(--accent);color:var(--primary);transform:translateY(-2px);box-shadow:0 6px 20px rgba(200,151,58,.35)}
+
+/* ── SETTINGS ── */
+.toggle-wrap{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--border)}
+.toggle-wrap:last-child{border-bottom:none}
+.toggle-info h6{font-size:14px;font-weight:600;margin-bottom:3px}
+.toggle-info p{font-size:12.5px;color:#6b7280}
+.toggle{width:44px;height:24px;background:#e5e7eb;border-radius:20px;position:relative;cursor:pointer;transition:background .3s;flex-shrink:0}
+.toggle.on{background:var(--accent)}
+.toggle::after{content:'';position:absolute;top:2px;left:2px;width:20px;height:20px;background:#fff;border-radius:50%;transition:transform .3s var(--ease);box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.toggle.on::after{transform:translateX(20px)}
+
+/* ── BANNER ── */
+.dash-banner{background:linear-gradient(120deg,var(--primary),#2d2d4e);border-radius:12px;padding:28px 32px;color:#fff;position:relative;overflow:hidden;margin-bottom:24px}
+.dash-banner::before{content:'CLOTHIFY';position:absolute;font-family:'Playfair Display',serif;font-size:120px;font-weight:700;font-style:italic;color:rgba(255,255,255,.04);top:50%;right:-20px;transform:translateY(-50%);pointer-events:none;white-space:nowrap}
+.dash-banner-tag{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--al);margin-bottom:8px;display:block}
+.dash-banner-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;margin-bottom:6px}
+.dash-banner-sub{font-size:13px;color:rgba(255,255,255,.6);margin-bottom:20px}
+.btn-banner{background:var(--accent);color:var(--primary);border:none;padding:10px 24px;font-size:12.5px;font-weight:700;font-family:'Poppins',sans-serif;cursor:pointer;border-radius:4px;transition:all .3s;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn-banner:hover{background:var(--al);transform:translateY(-2px)}
+.banner-points{position:absolute;right:32px;top:50%;transform:translateY(-50%);text-align:right}
+.banner-pts-val{font-family:'Playfair Display',serif;font-size:48px;font-weight:700;color:var(--accent);line-height:1}
+.banner-pts-lbl{font-size:11px;color:rgba(255,255,255,.5);letter-spacing:1.5px;text-transform:uppercase}
+
+/* ── ANIMATIONS ── */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s var(--ease)}
+.reveal.vis{opacity:1;transform:none}
+.d1{transition-delay:.05s!important}.d2{transition-delay:.1s!important}.d3{transition-delay:.15s!important}.d4{transition-delay:.2s!important}
+
+/* ── SIDEBAR OVERLAY (mobile) ── */
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:199}
+.sidebar-overlay.show{display:block}
+
+@media(max-width:992px){
+  .sidebar{transform:translateX(-100%)}
+  .sidebar.open{transform:translateX(0)}
+  .main-area{margin-left:0}
+  .mob-menu-btn{display:flex}
+  .topbar{padding:0 20px}
+  .page-content{padding:20px}
+  .banner-points{display:none}
+}
+@media(max-width:576px){
+  .stats-grid-4{grid-template-columns:1fr 1fr!important}
+}
+</style>
+</head>
+<body>
+
+<div class="sidebar-overlay" id="overlay" onclick="closeSidebar()"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <a class="brand-text" href="index.html">CLOTH<span>I</span>FY</a>
+  </div>
+
+  <div class="user-card">
+    <div class="d-flex align-items-center gap-3">
+      <div class="user-av">A<div class="av-dot"></div></div>
+      <div>
+        <div class="user-name">Arjun Sharma</div>
+        <div class="user-tier"><i class="bi bi-gem" style="font-size:10px"></i> Premium Member</div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-group-label">Main</div>
+    <a class="nav-item active" onclick="showScreen('overview',this)">
+      <i class="bi bi-grid-1x2"></i> Overview
+    </a>
+    <a class="nav-item" onclick="showScreen('orders',this)">
+      <i class="bi bi-bag-check"></i> My Orders
+      <span class="nav-badge">3</span>
+    </a>
+    <a class="nav-item" onclick="showScreen('wishlist',this)">
+      <i class="bi bi-heart"></i> Wishlist
+      <span class="nav-badge">5</span>
+    </a>
+    <a class="nav-item" href="products.html">
+      <i class="bi bi-shop"></i> Shop Now
+    </a>
+
+    <div class="nav-group-label">Account</div>
+    <a class="nav-item" onclick="showScreen('profile',this)">
+      <i class="bi bi-person-circle"></i> My Profile
+    </a>
+    <a class="nav-item" onclick="showScreen('addresses',this)">
+      <i class="bi bi-geo-alt"></i> Addresses
+    </a>
+    <a class="nav-item" onclick="showScreen('settings',this)">
+      <i class="bi bi-gear"></i> Settings
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <a class="logout-link" href="login.html">
+      <i class="bi bi-box-arrow-left"></i> Sign Out
+    </a>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main-area">
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="d-flex align-items-center gap-3">
+      <button class="mob-menu-btn" onclick="openSidebar()"><i class="bi bi-list"></i></button>
+      <div class="topbar-title" id="topbarTitle">My <em>Overview</em></div>
+    </div>
+    <div class="topbar-right">
+      <a class="tb-btn" href="products.html" title="Shop"><i class="bi bi-shop"></i></a>
+      <div class="tb-btn" title="Notifications" style="position:relative">
+        <i class="bi bi-bell"></i>
+        <div class="tb-notif-dot"></div>
+      </div>
+      <a class="tb-btn" href="cart.html" title="Cart"><i class="bi bi-bag"></i></a>
+      <div class="tb-av" title="Profile" onclick="showScreen('profile',null)">A</div>
+    </div>
+  </header>
+
+  <div class="page-content">
+
+    <!-- ══════════ OVERVIEW ══════════ -->
+    <div class="screen active" id="screen-overview">
+
+      <!-- Banner -->
+      <div class="dash-banner reveal">
+        <span class="dash-banner-tag"><i class="bi bi-gem me-1"></i> Premium Member</span>
+        <h2 class="dash-banner-title">Good Morning, Arjun! 👋</h2>
+        <p class="dash-banner-sub">You have 3 active orders and 2,840 loyalty points ready to use.</p>
+        <a href="products.html" class="btn-banner"><i class="bi bi-bag-heart"></i> Shop New Arraival</a>
+        <div class="banner-points">
+          <div class="banner-pts-val">2,840</div>
+          <div class="banner-pts-lbl">Loyalty Points</div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3 reveal d1">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-bag-check"></i></div>
+            <div class="stat-val" data-n="12">0</div>
+            <div class="stat-lbl">Total Orders</div>
+            <div class="stat-badge up"><i class="bi bi-arrow-up-short"></i> +2 this month</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 reveal d2">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-currency-rupee"></i></div>
+            <div class="stat-val" data-n="28450" data-prefix="₹">₹0</div>
+            <div class="stat-lbl">Total Spent</div>
+            <div class="stat-badge info"><i class="bi bi-star-fill"></i> Elite Spender</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 reveal d3">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-heart"></i></div>
+            <div class="stat-val" data-n="5">0</div>
+            <div class="stat-lbl">Wishlist Items</div>
+            <div class="stat-badge up"><i class="bi bi-plus"></i> 1 new arrival</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3 reveal d4">
+          <div class="stat-card">
+            <div class="stat-icon"><i class="bi bi-gem"></i></div>
+            <div class="stat-val" data-n="2840">0</div>
+            <div class="stat-lbl">Loyalty Points</div>
+            <div class="stat-badge info"><i class="bi bi-gift"></i> Redeem now</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Recent Orders -->
+        <div class="col-lg-8 reveal">
+          <div class="wcard">
+            <div class="wcard-hd">
+              <div class="wcard-title">Recent Orders</div>
+              <a class="wcard-action" onclick="showScreen('orders',null)">View All <i class="bi bi-arrow-right"></i></a>
+            </div>
+            <div class="table-responsive">
+              <table class="dash-table">
+                <thead><tr><th>Order</th><th>Items</th><th>Date</th><th>Total</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>#CLF-2841</strong></td><td>Ivory Silk Dress</td><td>Mar 5, 2026</td><td>₹6,999</td><td><span class="status-pill s-delivered"><i class="bi bi-check-circle-fill"></i> Delivered</span></td></tr>
+                  <tr><td><strong>#CLF-2788</strong></td><td>Heritage Blazer</td><td>Feb 28, 2026</td><td>₹12,499</td><td><span class="status-pill s-shipped"><i class="bi bi-truck"></i> Shipped</span></td></tr>
+                  <tr><td><strong>#CLF-2701</strong></td><td>Kids Sherwani Set</td><td>Feb 14, 2026</td><td>₹2,799</td><td><span class="status-pill s-processing"><i class="bi bi-clock"></i> Processing</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="col-lg-4 reveal d2">
+          <div class="wcard">
+            <div class="wcard-hd">
+              <div class="wcard-title">For You</div>
+              <a class="wcard-action" href="products.html">See All <i class="bi bi-arrow-right"></i></a>
+            </div>
+            <div class="p-3">
+              <div class="row g-2">
+                <div class="col-6">
+                  <div class="mini-product">
+                    <div class="mini-product-img"><img src="assets/images/hero.jpg" alt=""></div>
+                    <div class="mini-product-body">
+                      <div class="mini-product-cat">Womens</div>
+                      <div class="mini-product-name">Silk Wrap Dress</div>
+                      <div class="mini-product-price">₹6,999</div>
+                    </div>
+                    <button class="mini-product-btn" onclick="showToast('Added to cart!')">Add to Cart</button>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="mini-product">
+                    <div class="mini-product-img"><img src="assets/images/mens-category.jpg" alt=""></div>
+                    <div class="mini-product-body">
+                      <div class="mini-product-cat">Mens</div>
+                      <div class="mini-product-name">Linen Blazer</div>
+                      <div class="mini-product-price">₹12,499</div>
+                    </div>
+                    <button class="mini-product-btn" onclick="showToast('Added to cart!')">Add to Cart</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ ORDERS ══════════ -->
+    <div class="screen" id="screen-orders">
+      <div class="sec-hd reveal">
+        <span class="sec-tag">History</span>
+        <h2 class="sec-title">My <em>Orders</em></h2>
+        <div class="divider"></div>
+      </div>
+      <div class="wcard reveal">
+        <div class="wcard-hd">
+          <div class="wcard-title">All Orders (12)</div>
+          <div style="display:flex;gap:8px">
+            <select style="border:1px solid var(--border);border-radius:4px;padding:6px 12px;font-size:12.5px;font-family:'Poppins',sans-serif;outline:none;cursor:pointer">
+              <option>All Status</option><option>Delivered</option><option>Shipped</option><option>Processing</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="dash-table">
+            <thead><tr><th>Order ID</th><th>Product</th><th>Date</th><th>Qty</th><th>Total</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td><strong>#CLF-2841</strong></td><td>Ivory Silk Wrap Dress</td><td>Mar 5, 2026</td><td>1</td><td>₹6,999</td><td><span class="status-pill s-delivered"><i class="bi bi-check-circle-fill"></i> Delivered</span></td><td><button onclick="showToast('Reordering...')" style="background:var(--primary);color:#fff;border:none;padding:5px 12px;font-size:11.5px;font-weight:500;font-family:'Poppins',sans-serif;cursor:pointer;border-radius:4px;transition:background .3s" onmouseover="this.style.background='var(--accent)';this.style.color='var(--primary)'" onmouseout="this.style.background='var(--primary)';this.style.color='#fff'">Reorder</button></td></tr>
+              <tr><td><strong>#CLF-2788</strong></td><td>Heritage Linen Blazer</td><td>Feb 28, 2026</td><td>1</td><td>₹12,499</td><td><span class="status-pill s-shipped"><i class="bi bi-truck"></i> Shipped</span></td><td><button onclick="showToast('Tracking updated!')" style="background:rgba(37,99,235,.1);color:#2563eb;border:none;padding:5px 12px;font-size:11.5px;font-weight:600;font-family:'Poppins',sans-serif;cursor:pointer;border-radius:4px">Track</button></td></tr>
+              <tr><td><strong>#CLF-2701</strong></td><td>Festive Sherwani Set</td><td>Feb 14, 2026</td><td>2</td><td>₹5,598</td><td><span class="status-pill s-processing"><i class="bi bi-clock"></i> Processing</span></td><td><button onclick="showToast('Order details sent!')" style="background:rgba(200,151,58,.1);color:var(--accent);border:none;padding:5px 12px;font-size:11.5px;font-weight:600;font-family:'Poppins',sans-serif;cursor:pointer;border-radius:4px">Details</button></td></tr>
+              <tr><td><strong>#CLF-2645</strong></td><td>Velvet Evening Gown</td><td>Jan 28, 2026</td><td>1</td><td>₹15,200</td><td><span class="status-pill s-delivered"><i class="bi bi-check-circle-fill"></i> Delivered</span></td><td><button onclick="showToast('Reordering...')" style="background:var(--primary);color:#fff;border:none;padding:5px 12px;font-size:11.5px;font-weight:500;font-family:'Poppins',sans-serif;cursor:pointer;border-radius:4px;transition:background .3s" onmouseover="this.style.background='var(--accent)';this.style.color='var(--primary)'" onmouseout="this.style.background='var(--primary)';this.style.color='#fff'">Reorder</button></td></tr>
+              <tr><td><strong>#CLF-2580</strong></td><td>Embroidered Anarkali</td><td>Jan 12, 2026</td><td>1</td><td>₹7,499</td><td><span class="status-pill s-cancelled"><i class="bi bi-x-circle-fill"></i> Cancelled</span></td><td><button onclick="showToast('Support opened!')" style="background:rgba(220,38,38,.1);color:#dc2626;border:none;padding:5px 12px;font-size:11.5px;font-weight:600;font-family:'Poppins',sans-serif;cursor:pointer;border-radius:4px">Support</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ WISHLIST ══════════ -->
+    <div class="screen" id="screen-wishlist">
+      <div class="sec-hd reveal">
+        <span class="sec-tag">Saved Items</span>
+        <h2 class="sec-title">My <em>Wishlist</em></h2>
+        <div class="divider"></div>
+      </div>
+      <div class="row g-3">
+        <div class="col-6 col-md-3 reveal d1"><div class="wish-card"><div class="wish-card-img"><img src="assets/images/hero.jpg" alt=""><div class="wish-card-del" onclick="removeWish(this)" title="Remove"><i class="bi bi-heart-fill"></i></div></div><div class="wish-card-body"><div class="mini-product-cat">Womens</div><div class="mini-product-name">Ivory Silk Wrap Dress</div><div class="mini-product-price mb-2">₹6,999</div><button class="mini-product-btn" onclick="showToast('Added to cart!')">Add to Cart</button></div></div></div>
+        <div class="col-6 col-md-3 reveal d2"><div class="wish-card"><div class="wish-card-img"><img src="assets/images/mens-category.jpg" alt=""><div class="wish-card-del" onclick="removeWish(this)" title="Remove"><i class="bi bi-heart-fill"></i></div></div><div class="wish-card-body"><div class="mini-product-cat">Mens</div><div class="mini-product-name">Heritage Linen Blazer</div><div class="mini-product-price mb-2">₹12,499</div><button class="mini-product-btn" onclick="showToast('Added to cart!')">Add to Cart</button></div></div></div>
+        <div class="col-6 col-md-3 reveal d3"><div class="wish-card"><div class="wish-card-img"><img src="assets/images/product-womens-3.jpg" alt=""><div class="wish-card-del" onclick="removeWish(this)" title="Remove"><i class="bi bi-heart-fill"></i></div></div><div class="wish-card-body"><div class="mini-product-cat">Womens</div><div class="mini-product-name">Embroidered Anarkali</div><div class="mini-product-price mb-2">₹7,499 <small style="text-decoration:line-through;color:#9ca3af;font-size:11px">₹10,000</small></div><button class="mini-product-btn" onclick="showToast('Added to cart!')">Add to Cart</button></div></div></div>
+        <div class="col-6 col-md-3 reveal d4"><div class="wish-card"><div class="wish-card-img"><img src="assets/images/kids-category.jpg" alt=""><div class="wish-card-del" onclick="removeWish(this)" title="Remove"><i class="bi bi-heart-fill"></i></div></div><div class="wish-card-body"><div class="mini-product-cat">Kids</div><div class="mini-product-name">Festive Sherwani Set</div><div class="mini-product-price mb-2">₹2,799</div><button class="mini-product-btn" onclick="showToast('Added to cart!')">Add to Cart</button></div></div></div>
+        <div class="col-6 col-md-3 reveal d1"><div class="wish-card"><div class="wish-card-img"><img src="assets/images/product-womens-5.jpg" alt=""><div class="wish-card-del" onclick="removeWish(this)" title="Remove"><i class="bi bi-heart-fill"></i></div></div><div class="wish-card-body"><div class="mini-product-cat">Womens</div><div class="mini-product-name">Velvet Evening Gown</div><div class="mini-product-price mb-2">₹15,200</div><button class="mini-product-btn" onclick="showToast('Added to cart!')">Add to Cart</button></div></div></div>
+      </div>
+    </div>
+
+    <!-- ══════════ PROFILE ══════════ -->
+    <div class="screen" id="screen-profile">
+      <div class="sec-hd reveal">
+        <span class="sec-tag">Account</span>
+        <h2 class="sec-title">My <em>Profile</em></h2>
+        <div class="divider"></div>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4 reveal">
+          <div class="profile-section text-center">
+            <div class="profile-av-wrap mx-auto mb-3">A<div class="profile-av-edit"><i class="bi bi-camera"></i></div></div>
+            <h5 style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;margin-bottom:4px">Arjun Sharma</h5>
+            <div style="font-size:12px;color:var(--accent);font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px"><i class="bi bi-gem me-1"></i> Premium Member</div>
+            <div class="row g-3 text-center">
+              <div class="col-4"><div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700">12</div><div style="font-size:11px;color:#6b7280">Orders</div></div>
+              <div class="col-4"><div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700">5</div><div style="font-size:11px;color:#6b7280">Wishlist</div></div>
+              <div class="col-4"><div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700">2.8K</div><div style="font-size:11px;color:#6b7280">Points</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-8 reveal d2">
+          <div class="profile-section">
+            <h5 style="font-family:'Playfair Display',serif;font-size:18px;font-weight:600;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border)">Edit Profile</h5>
+            <form onsubmit="return false;">
+              <div class="row g-3">
+                <div class="col-md-6"><label class="form-label-custom">First Name</label><input class="form-input" type="text" value="Arjun"></div>
+                <div class="col-md-6"><label class="form-label-custom">Last Name</label><input class="form-input" type="text" value="Sharma"></div>
+                <div class="col-md-6"><label class="form-label-custom">Email Address</label><input class="form-input" type="email" value="arjun.sharma@gmail.com"></div>
+                <div class="col-md-6"><label class="form-label-custom">Phone Number</label><input class="form-input" type="tel" value="+91 98765 43210"></div>
+                <div class="col-md-6"><label class="form-label-custom">Date of Birth</label><input class="form-input" type="date" value="1992-06-15"></div>
+                <div class="col-md-6"><label class="form-label-custom">Gender</label><select class="form-input"><option>Male</option><option>Female</option><option>Other</option></select></div>
+                <div class="col-12 mt-2"><button class="btn-save" onclick="showToast('Profile updated successfully!')"><i class="bi bi-check-circle"></i> Save Changes</button></div>
+              </div>
+            </form>
+          </div>
+          <div class="profile-section reveal">
+            <h5 style="font-family:'Playfair Display',serif;font-size:18px;font-weight:600;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border)">Change Password</h5>
+            <div class="row g-3">
+              <div class="col-md-4"><label class="form-label-custom">Current Password</label><input class="form-input" type="password" placeholder="••••••••"></div>
+              <div class="col-md-4"><label class="form-label-custom">New Password</label><input class="form-input" type="password" placeholder="••••••••"></div>
+              <div class="col-md-4"><label class="form-label-custom">Confirm Password</label><input class="form-input" type="password" placeholder="••••••••"></div>
+              <div class="col-12 mt-2"><button class="btn-save" onclick="showToast('Password updated!')"><i class="bi bi-shield-lock"></i> Update Password</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ ADDRESSES ══════════ -->
+    <div class="screen" id="screen-addresses">
+      <div class="sec-hd reveal">
+        <span class="sec-tag">Delivery</span>
+        <h2 class="sec-title">My <em>Addresses</em></h2>
+        <div class="divider"></div>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6 reveal d1">
+          <div class="addr-card default-addr">
+            <div class="addr-default-badge"><i class="bi bi-check-circle-fill"></i> Default Address</div>
+            <div class="addr-type"><i class="bi bi-house-fill" style="color:var(--accent)"></i> Home</div>
+            <div class="addr-text">Arjun Sharma<br>Flat 4B, Sunflower CHS<br>Andheri West, Mumbai<br>Maharashtra – 400 053<br>📞 +91 98765 43210</div>
+            <div class="addr-actions">
+              <button class="btn-addr btn-addr-edit" onclick="showToast('Edit mode enabled!')"><i class="bi bi-pencil"></i> Edit</button>
+              <button class="btn-addr btn-addr-del" onclick="showToast('Address removed!')"><i class="bi bi-trash3"></i> Delete</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 reveal d2">
+          <div class="addr-card">
+            <div class="addr-type"><i class="bi bi-building" style="color:#6b7280"></i> Office</div>
+            <div class="addr-text">Arjun Sharma<br>Clothify Corp, 8th Floor<br>Bandra Kurla Complex, Mumbai<br>Maharashtra – 400 051<br>📞 +91 98765 43210</div>
+            <div class="addr-actions">
+              <button class="btn-addr btn-addr-def" onclick="showToast('Set as default!')"><i class="bi bi-check"></i> Set Default</button>
+              <button class="btn-addr btn-addr-edit" onclick="showToast('Edit mode enabled!')">Edit</button>
+              <button class="btn-addr btn-addr-del" onclick="showToast('Address removed!')">Delete</button>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 reveal d3">
+          <div class="addr-add-card" onclick="showToast('Add address form coming soon!')">
+            <div class="addr-add-icon"><i class="bi bi-plus-lg"></i></div>
+            <div style="font-size:14px;font-weight:600;color:var(--primary);margin-bottom:4px">Add New Address</div>
+            <div style="font-size:12.5px;color:#6b7280">Click to add a new delivery address</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════ SETTINGS ══════════ -->
+    <div class="screen" id="screen-settings">
+      <div class="sec-hd reveal">
+        <span class="sec-tag">Preferences</span>
+        <h2 class="sec-title">Account <em>Settings</em></h2>
+        <div class="divider"></div>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-6 reveal">
+          <div class="wcard">
+            <div class="wcard-hd"><div class="wcard-title">Notifications</div></div>
+            <div class="px-4 pb-2">
+              <div class="toggle-wrap"><div class="toggle-info"><h6>Order Updates</h6><p>Get notified about order status changes</p></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+              <div class="toggle-wrap"><div class="toggle-info"><h6>New Arraival</h6><p>Be first to know about new collections</p></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+              <div class="toggle-wrap"><div class="toggle-info"><h6>Exclusive Offers</h6><p>Receive special discounts and promo codes</p></div><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+              <div class="toggle-wrap"><div class="toggle-info"><h6>Members Club Events</h6><p>Invitations to exclusive atelier events</p></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+              <div class="toggle-wrap"><div class="toggle-info"><h6>SMS Alerts</h6><p>Text messages for critical order updates</p></div><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 reveal d2">
+          <div class="wcard mb-4">
+            <div class="wcard-hd"><div class="wcard-title">Privacy</div></div>
+            <div class="px-4 pb-2">
+              <div class="toggle-wrap"><div class="toggle-info"><h6>Data Personalisation</h6><p>Allow us to personalise your experience</p></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+              <div class="toggle-wrap"><div class="toggle-info"><h6>Analytics Sharing</h6><p>Help us improve by sharing usage data</p></div><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+              <div class="toggle-wrap"><div class="toggle-info"><h6>Two-Factor Auth</h6><p>Extra security layer for your account</p></div><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+            </div>
+          </div>
+          <div class="wcard">
+            <div class="wcard-hd"><div class="wcard-title">Danger Zone</div></div>
+            <div class="p-4">
+              <p style="font-size:13.5px;color:#6b7280;margin-bottom:16px">Deleting your account will permanently remove all data, order history, and loyalty points. This action cannot be undone.</p>
+              <button onclick="showToast('Please contact support@clothify.in')" style="background:rgba(220,38,38,.08);color:#dc2626;border:1.5px solid rgba(220,38,38,.25);padding:10px 22px;font-size:13px;font-weight:600;font-family:'Poppins',sans-serif;cursor:pointer;border-radius:4px;transition:all .3s" onmouseover="this.style.background='#dc2626';this.style.color='#fff'" onmouseout="this.style.background='rgba(220,38,38,.08)';this.style.color='#dc2626'"><i class="bi bi-trash3 me-2"></i>Delete My Account</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end page-content -->
+</div><!-- end main-area -->
+
+<!-- TOAST -->
+<div id="toast" style="position:fixed;bottom:28px;right:28px;background:var(--primary);color:#fff;padding:13px 22px;font-size:13px;font-family:'Poppins',sans-serif;border-left:3px solid var(--accent);box-shadow:0 8px 28px rgba(0,0,0,.15);z-index:9999;border-radius:6px;opacity:0;transform:translateX(12px);transition:all .35s;pointer-events:none;max-width:280px"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+// Screen navigation
+const titles={overview:"My <em>Overview</em>",orders:"My <em>Orders</em>",wishlist:"My <em>Wishlist</em>",profile:"My <em>Profile</em>",addresses:"My <em>Addresses</em>",settings:"Account <em>Settings</em>"};
+function showScreen(id,link){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('screen-'+id).classList.add('active');
+  document.getElementById('topbarTitle').innerHTML=titles[id]||id;
+  if(link)link.classList.add('active');
+  else{document.querySelectorAll('.nav-item').forEach(n=>{if(n.textContent.trim().toLowerCase().includes(id.split('-')[0]))n.classList.add('active')})}
+  window.scrollTo({top:0,behavior:'smooth'});
+  // Retrigger reveals
+  setTimeout(()=>{
+    document.querySelectorAll('#screen-'+id+' .reveal').forEach(el=>{
+      el.classList.remove('vis');
+      setTimeout(()=>el.classList.add('vis'),50);
+    });
+    // Rerun countups
+    document.querySelectorAll('#screen-'+id+' [data-n]').forEach(el=>countUp(el));
+  },80);
+}
+
+// Toast
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.style.opacity='1';t.style.transform='translateX(0)';
+  clearTimeout(t._t);t._t=setTimeout(()=>{t.style.opacity='0';t.style.transform='translateX(12px)'},2800);
+}
+
+// Count up
+function countUp(el){
+  const target=parseInt(el.dataset.n);
+  const prefix=el.dataset.prefix||'';
+  let cur=0;const step=target/50;
+  const ti=setInterval(()=>{
+    cur+=step;if(cur>=target){cur=target;clearInterval(ti)}
+    const val=target>=1000?'₹'+Math.floor(cur).toLocaleString('en-IN'):Math.floor(cur)+'+';
+    el.textContent=prefix&&target>=1000?val:Math.floor(cur)+(target>20?'+':'');
+    if(target===5||target===12||target===2840)el.textContent=Math.floor(cur);
+    if(target===28450)el.textContent='₹'+Math.floor(cur).toLocaleString('en-IN');
+    if(target===2840)el.textContent=Math.floor(cur).toLocaleString('en-IN');
+  },22);
+}
+
+// Scroll reveal
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');io.unobserve(x.target)}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Count up on visible stats
+const io2=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){countUp(x.target);io2.unobserve(x.target)}}),{threshold:.5});
+document.querySelectorAll('[data-n]').forEach(el=>io2.observe(el));
+
+// Wishlist remove
+function removeWish(btn){
+  const card=btn.closest('.col-6');
+  card.style.transition='all .4s';card.style.opacity='0';card.style.transform='scale(.9)';
+  setTimeout(()=>{card.remove();showToast('Removed from wishlist')},400);
+}
+
+// Mobile sidebar
+function openSidebar(){document.getElementById('sidebar').classList.add('open');document.getElementById('overlay').classList.add('show');document.body.style.overflow='hidden'}
+function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('show');document.body.style.overflow=''}
+</script>
+</body>
+</html>

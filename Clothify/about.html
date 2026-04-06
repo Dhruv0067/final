@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clothify | Our Story</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+<style>
+:root{--primary:#1a1a2e;--accent:#c8973a;--light:#faf9f7;--border:rgba(0,0,0,.07);--shadow:0 8px 40px rgba(0,0,0,.10);--ease:cubic-bezier(.16,1,.3,1)}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;background:#fff;color:var(--primary)}
+
+/* NAV */
+#nav{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:1000;transition:box-shadow .4s}
+#nav.scrolled{box-shadow:var(--shadow)}
+.nav-c{max-width:1320px;margin:0 auto;padding:0 24px;display:flex;align-items:center;height:70px;gap:24px}
+.brand{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;letter-spacing:3px;color:var(--primary)!important;text-decoration:none}
+.brand span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;list-style:none;gap:4px;margin:0;padding:0;flex:1;justify-content:center}
+.nav-links a{padding:7px 14px;font-size:13px;font-weight:500;color:var(--primary);text-decoration:none;border-radius:5px;transition:all .3s}
+.nav-links a:hover,.nav-links a.active{color:var(--accent);background:rgba(200,151,58,.07)}
+.nav-r{display:flex;align-items:center;gap:6px}
+.nav-ic{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:17px;text-decoration:none;transition:all .3s}
+.nav-ic:hover{background:var(--primary);color:#fff}
+.btn-nav{background:var(--primary);color:#fff;border:none;padding:8px 20px;font-size:12.5px;font-weight:500;font-family:'Poppins',sans-serif;cursor:pointer;text-decoration:none;transition:all .3s;border-radius:4px}
+.btn-nav:hover{background:var(--accent);color:var(--primary)}
+.hburg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;margin-left:auto}
+.hburg span{width:24px;height:2px;background:var(--primary);border-radius:2px;display:block;transition:all .3s}
+
+/* MOBILE NAV */
+.mob-nav{position:fixed;inset:0;background:#fff;z-index:9999;transform:translateX(-100%);transition:transform .4s var(--ease)}
+.mob-nav.open{transform:translateX(0)}
+.mob-hdr{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid var(--border)}
+.mob-close{width:38px;height:38px;background:#f5f5f5;border:none;border-radius:50%;font-size:20px;cursor:pointer}
+.mob-links a{display:block;padding:16px 24px;font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:var(--primary);text-decoration:none;border-bottom:1px solid var(--border)}
+.mob-links a:hover{color:var(--accent)}
+
+/* HERO */
+.about-hero{min-height:55vh;background:linear-gradient(135deg,var(--primary) 0%,#2d2d4e 100%);display:flex;align-items:center;position:relative;overflow:hidden}
+.about-hero::before{content:'';position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&q=80&w=2000') center/cover;opacity:.1}
+.hero-content{position:relative;z-index:2;text-align:center;padding:60px 0}
+.h-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(200,151,58,.15);border:1px solid rgba(200,151,58,.3);color:var(--accent);font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;padding:6px 16px;border-radius:20px;margin-bottom:16px}
+.h-title{font-family:'Playfair Display',serif;font-size:clamp(40px,7vw,80px);font-weight:700;color:#fff;line-height:1;margin-bottom:16px}
+.h-title em{font-style:italic;color:var(--accent)}
+.h-sub{font-size:15px;color:rgba(255,255,255,.55);max-width:480px;margin:0 auto;line-height:1.8}
+
+/* STATS */
+.stats-bar{background:var(--accent);padding:28px 0}
+.stat-val{font-family:'Playfair Display',serif;font-size:34px;font-weight:700;color:var(--primary)}
+.stat-lbl{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:rgba(26,26,46,.6)}
+
+/* SECTION */
+.section{padding:80px 0}
+.sec-tag{font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:8px}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,44px);font-weight:700;color:var(--primary);line-height:1.15;margin-bottom:14px}
+.sec-title em{font-style:italic;color:var(--accent)}
+.divider{width:50px;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent-light));border-radius:2px;margin:12px 0 20px}
+
+/* STORY */
+.story-img{border-radius:8px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.12);position:relative}
+.story-img img{width:100%;display:block;transition:transform .6s var(--ease)}
+.story-img:hover img{transform:scale(1.03)}
+.story-badge{position:absolute;bottom:24px;right:-12px;background:var(--primary);color:#fff;padding:16px 20px;border-radius:6px;text-align:center;box-shadow:0 12px 32px rgba(0,0,0,.2)}
+.story-badge-val{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--accent)}
+.story-badge-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.story-text{font-size:15px;color:#374151;line-height:1.9;margin-bottom:16px}
+
+/* VALUES */
+.values-section{background:var(--light)}
+.val-card{background:#fff;border:1px solid var(--border);border-radius:8px;padding:32px 24px;text-align:center;transition:all .4s var(--ease);height:100%;position:relative}
+.val-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),#e8c97a);transform:scaleX(0);transition:transform .4s}
+.val-card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.val-card:hover::before{transform:scaleX(1)}
+.val-icon{width:60px;height:60px;border-radius:50%;background:rgba(200,151,58,.1);display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--accent);margin:0 auto 16px;transition:all .4s}
+.val-card:hover .val-icon{background:var(--primary);color:#fff;transform:rotate(8deg) scale(1.05)}
+.val-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:600;margin-bottom:8px}
+.val-text{font-size:13px;color:#6b7280;line-height:1.75}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:'';position:absolute;left:7px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),rgba(200,151,58,.1))}
+.tl-item{position:relative;padding-bottom:28px}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot{position:absolute;left:-24px;top:3px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 0 0 3px rgba(200,151,58,.2)}
+.tl-year{font-size:10px;font-weight:700;color:var(--accent);letter-spacing:2px;margin-bottom:4px}
+.tl-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:600;margin-bottom:4px}
+.tl-text{font-size:13px;color:#6b7280;line-height:1.7}
+
+/* TEAM */
+.team-card{text-align:center;transition:transform .4s}
+.team-card:hover{transform:translateY(-6px)}
+.team-img{width:140px;height:140px;border-radius:50%;object-fit:cover;border:3px solid rgba(200,151,58,.25);margin:0 auto 12px;transition:border-color .3s,box-shadow .3s}
+.team-card:hover .team-img{border-color:var(--accent);box-shadow:0 8px 24px rgba(200,151,58,.2)}
+.team-name{font-family:'Playfair Display',serif;font-size:17px;font-weight:600}
+.team-role{font-size:11px;color:var(--accent);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.team-bio{font-size:12.5px;color:#6b7280;line-height:1.7;max-width:200px;margin:0 auto}
+
+/* CTA */
+.cta-section{background:var(--primary);padding:60px 0;text-align:center}
+.cta-title{font-family:'Playfair Display',serif;font-size:clamp(28px,5vw,48px);font-weight:700;color:#fff;margin-bottom:12px}
+.cta-title em{font-style:italic;color:var(--accent)}
+.cta-sub{font-size:14px;color:rgba(255,255,255,.5);margin-bottom:28px}
+.btn-main{background:var(--accent);color:var(--primary);padding:12px 28px;font-size:13px;font-weight:700;font-family:'Poppins',sans-serif;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .35s;border-radius:4px}
+.btn-main:hover{background:#e8c97a;transform:translateY(-2px)}
+.btn-outline{background:transparent;color:#fff;padding:12px 28px;font-size:13px;font-weight:500;border:2px solid rgba(255,255,255,.25);text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .35s;border-radius:4px;margin-left:12px}
+.btn-outline:hover{border-color:#fff;background:rgba(255,255,255,.05)}
+
+/* FOOTER */
+.footer{background:var(--primary);padding:70px 0 0}
+.footer-logo{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;letter-spacing:4px;color:#fff;text-decoration:none;display:block;margin-bottom:14px}
+.footer-logo span{color:var(--accent)}
+.footer-desc{font-size:13px;color:rgba(255,255,255,.4);line-height:1.9;margin-bottom:22px;max-width:280px}
+.footer-socials{display:flex;gap:8px}
+.fsocial{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);font-size:15px;transition:all .3s;text-decoration:none}
+.fsocial:hover{background:var(--accent);color:var(--primary);border-color:var(--accent);transform:translateY(-3px)}
+.fhd{font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+.flinks{list-style:none;padding:0}
+.flinks li{margin-bottom:10px}
+.flinks a{font-size:13px;color:rgba(255,255,255,.45);text-decoration:none;transition:color .3s}
+.flinks a:hover{color:var(--accent)}
+.fnl-wrap{display:flex;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:4px;overflow:hidden}
+.fnl-wrap input{flex:1;background:transparent;border:none;padding:11px 14px;font-size:13px;color:#fff;font-family:'Poppins',sans-serif;outline:none}
+.fnl-wrap input::placeholder{color:rgba(255,255,255,.4)}
+.fnl-wrap button{background:var(--accent);color:var(--primary);border:none;padding:11px 18px;font-size:13px;font-weight:700;font-family:'Poppins',sans-serif;cursor:pointer;transition:background .3s}
+.fnl-wrap button:hover{background:#e8c97a}
+.footer-bottom{margin-top:55px;padding:20px 0;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.fcopy{font-size:12px;color:rgba(255,255,255,.25);margin:0}
+.fpay{display:flex;gap:14px;font-size:22px;color:rgba(255,255,255,.2)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s var(--ease)}
+.reveal-l{opacity:0;transform:translateX(-30px);transition:opacity .7s,transform .7s var(--ease)}
+.reveal-r{opacity:0;transform:translateX(30px);transition:opacity .7s,transform .7s var(--ease)}
+.reveal.vis,.reveal-l.vis,.reveal-r.vis{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+@media(max-width:992px){.nav-links,.nav-r{display:none}.hburg{display:flex}}
+@media(max-width:768px){.story-badge{position:static;margin-top:12px}.footer-bottom{flex-direction:column;text-align:center}}
+</style>
+</head>
+<body>
+
+<div class="mob-nav" id="mobNav">
+  <div class="mob-hdr"><span class="brand">CLOTH<span>I</span>FY</span><button class="mob-close" onclick="closeMob()"><i class="bi bi-x"></i></button></div>
+  <div class="mob-links">
+    <a href="index.html">Home</a>
+    <a href="about.html" style="color:var(--accent)">About</a>
+    <a href="products.html">Shop</a>
+    <a href="login.html">Login</a>
+  </div>
+</div>
+
+<nav id="nav">
+  <div class="nav-c">
+    <a class="brand" href="index.html">CLOTH<span>I</span>FY</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="products.html">Shop</a></li>
+      <li><a href="products.html">New Arraival</a></li>
+    </ul>
+    <div class="nav-r">
+      <a class="nav-ic" href="cart.html"><i class="bi bi-bag"></i></a>
+      <a class="btn-nav" href="login.html">Login</a>
+    </div>
+    <div class="hburg" onclick="document.getElementById('mobNav').classList.add('open')"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="about-hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="h-eyebrow"><i class="bi bi-stars"></i> Est. 2020 · Mumbai</div>
+      <h1 class="h-title">Our <em>Story</em></h1>
+      <p class="h-sub">From a Mumbai atelier to India's beloved premium fashion brand — crafting elegance since 2020.</p>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-6 col-md-3"><div class="stat-val">500+</div><div class="stat-lbl">Curated Pieces</div></div>
+      <div class="col-6 col-md-3"><div class="stat-val">12K+</div><div class="stat-lbl">Happy Clients</div></div>
+      <div class="col-6 col-md-3"><div class="stat-val">6</div><div class="stat-lbl">Years of Craft</div></div>
+      <div class="col-6 col-md-3"><div class="stat-val">15</div><div class="stat-lbl">Artisan Partners</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="section">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 reveal-l">
+        <div class="story-img">
+          <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&q=85&w=800" alt="Our Story">
+          <div class="story-badge"><span class="story-badge-val">2020</span><span class="story-badge-lbl">Founded</span></div>
+        </div>
+      </div>
+      <div class="col-lg-6 reveal-r">
+        <span class="sec-tag">Who We Are</span>
+        <h2 class="sec-title">Born from <em>Passion</em></h2>
+        <div class="divider"></div>
+        <p class="story-text">Clothify was born in 2020 from a simple belief — premium fashion should feel like a second skin. Founded by Priya and Arjun Khanna in Mumbai, we started with 12 handpicked silk pieces.</p>
+        <p class="story-text">Today, we partner with 15+ artisan families across India, blending centuries-old traditions with modern silhouettes. Every stitch tells a story.</p>
+        <a href="products.html" class="btn-main" style="background:var(--primary);color:#fff"><i class="bi bi-bag-heart"></i> Shop Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="section values-section">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="sec-tag">Our Philosophy</span>
+      <h2 class="sec-title">What We <em>Stand For</em></h2>
+      <div class="divider mx-auto"></div>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 reveal d1">
+        <div class="val-card">
+          <div class="val-icon"><i class="bi bi-gem"></i></div>
+          <div class="val-title">Uncompromising Quality</div>
+          <div class="val-text">Hand-loomed silk, organic cotton, heritage wool — sourced from trusted artisan families.</div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal d2">
+        <div class="val-card">
+          <div class="val-icon"><i class="bi bi-leaf"></i></div>
+          <div class="val-title">Sustainable Fashion</div>
+          <div class="val-text">Zero-waste cutting, biodegradable packaging, and fair-wage partnerships woven into every decision.</div>
+        </div>
+      </div>
+      <div class="col-md-4 reveal d3">
+        <div class="val-card">
+          <div class="val-icon"><i class="bi bi-heart"></i></div>
+          <div class="val-title">Made with Intention</div>
+          <div class="val-text">Timeless over trendy. Fewer, better pieces you'll reach for season after season.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="section">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-5 reveal-l">
+        <span class="sec-tag">Our Journey</span>
+        <h2 class="sec-title">Six Years of <em>Growth</em></h2>
+        <div class="divider"></div>
+        <p class="text-muted" style="font-size:14px;line-height:1.8">From a Bandra workshop to national recognition — every year brought new lessons and deeper love for our craft.</p>
+      </div>
+      <div class="col-lg-7 reveal-r">
+        <div class="timeline">
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2020</div><div class="tl-title">The Beginning</div><div class="tl-text">Founded in Bandra with 12 silk pieces and a vision.</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2022</div><div class="tl-title">E-Commerce Launch</div><div class="tl-text">Went digital. Reached 22 cities in the first month.</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2024</div><div class="tl-title">National Recognition</div><div class="tl-text">Elle India Award for Best Emerging Fashion Brand.</div></div>
+          <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2025-26</div><div class="tl-title">The Next Chapter</div><div class="tl-text">500+ pieces, 12,000+ customers. Delhi flagship on the horizon.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container reveal">
+    <h2 class="cta-title">Ready to Elevate <em>Your Wardrobe?</em></h2>
+    <p class="cta-sub">Browse our latest collections and find pieces that speak to your story.</p>
+    <a href="products.html" class="btn-main"><i class="bi bi-bag-heart"></i> Shop Collections</a>
+    <a href="login.html" class="btn-outline">Join Members Club</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="row g-5">
+            <div class="col-lg-4">
+                <a href="index.html" class="footer-logo">CLOTH<span>I</span>FY</a>
+                <p class="footer-desc">Define your elegance with our premium collections. Crafted for those who appreciate the finer things in life.</p>
+                <div class="footer-socials">
+                    <a class="fsocial" href="#"><i class="bi bi-instagram"></i></a>
+                    <a class="fsocial" href="#"><i class="bi bi-facebook"></i></a>
+                    <a class="fsocial" href="#"><i class="bi bi-twitter-x"></i></a>
+                    <a class="fsocial" href="#"><i class="bi bi-youtube"></i></a>
+                    <a class="fsocial" href="#"><i class="bi bi-pinterest"></i></a>
+                </div>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6 class="fhd">Collections</h6>
+                <ul class="flinks">
+                    <li><a href="products.html?category=Mens">Mens Wear</a></li>
+                    <li><a href="products.html?category=Womens">Womens Wear</a></li>
+                    <li><a href="products.html?category=Kids">Kids Wear</a></li>
+                    <li><a href="products.html">New Arraival</a></li>
+                    <li><a href="#">Sale Items</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h6 class="fhd">Brand</h6>
+                <ul class="flinks">
+                    <li><a href="about.html">Our Story</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="privacy-policy.html">Privacy Policy</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press Kit</a></li>
+                </ul>
+            </div>
+            <div class="col-lg-4">
+                <h6 class="fhd">Newsletter</h6>
+                <p style="font-size:13.5px;color:rgba(255,255,255,0.38);line-height:1.8;margin-bottom:16px">Subscribe to receive updates, New Arraival and exclusive offers.</p>
+                <div class="fnl-wrap">
+                    <input type="email" placeholder="Email Address">
+                    <button type="button">Join</button>
+                </div>
+                <p style="font-size:11px;color:rgba(255,255,255,0.18);margin-top:10px">By subscribing you agree to our Privacy Policy.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="fcopy">© 2026 CLOTHIFY. All Rights Reserved. Made with ♥ in India.</p>
+            <div class="fpay">
+                <i class="bi bi-credit-card-2-front"></i>
+                <i class="bi bi-paypal"></i>
+                <i class="bi bi-wallet2"></i>
+                <i class="bi bi-phone"></i>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+function closeMob(){document.getElementById('mobNav').classList.remove('open')}
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',window.scrollY>10));
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');io.unobserve(x.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

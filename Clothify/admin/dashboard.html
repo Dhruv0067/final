@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Clothify Premium</title>
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+
+    <aside class="admin-sidebar">
+        <h3 class="display-font accent-color mb-5">CLOTHIFY</h3>
+        <nav>
+            <a href="dashboard.html" class="sidebar-link active"><i class="bi bi-speedometer2 me-2"></i> Dashboard</a>
+            <a href="products.html" class="sidebar-link"><i class="bi bi-box-seam me-2"></i> Products</a>
+            <a href="orders.html" class="sidebar-link"><i class="bi bi-cart3 me-2"></i> Orders</a>
+            <a href="users.html" class="sidebar-link"><i class="bi bi-people me-2"></i> Users</a>
+            <hr class="opacity-25 my-4">
+            <a href="../index.html" class="sidebar-link"><i class="bi bi-house me-2"></i> View Site</a>
+            <a href="../login.html" class="sidebar-link text-danger"><i class="bi bi-box-arrow-right me-2"></i>
+                Logout</a>
+        </nav>
+    </aside>
+
+    <main class="admin-content">
+        <div class="d-flex justify-content-between align-items-center mb-5">
+            <h2 class="display-font mb-0">Dashboard Overview</h2>
+            <div class="admin-user d-flex align-items-center gap-3">
+                <span class="small text-muted">Welcome, Admin</span>
+                <i class="bi bi-person-circle fs-4 text-accent"></i>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-3">
+                <div class="admin-card">
+                    <p class="text-muted small text-uppercase letter-spacing-1 mb-2">Total Sales</p>
+                    <div class="stat-number text-accent">₹45,230</div>
+                    <div class="small text-success mt-2"><i class="bi bi-arrow-up"></i> 12% growth</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="admin-card">
+                    <p class="text-muted small text-uppercase letter-spacing-1 mb-2">Total Orders</p>
+                    <div class="stat-number">342</div>
+                    <div class="small text-success mt-2"><i class="bi bi-arrow-up"></i> 5% growth</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="admin-card">
+                    <p class="text-muted small text-uppercase letter-spacing-1 mb-2">Total Users</p>
+                    <div class="stat-number">1,205</div>
+                    <div class="small text-success mt-2"><i class="bi bi-arrow-up"></i> 8% growth</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="admin-card">
+                    <p class="text-muted small text-uppercase mb-2">Avg Session</p>
+                    <div class="stat-number">12:45</div>
+                    <div class="small text-muted mt-2">Steady</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Orders Table -->
+        <div class="admin-card border-0 shadow-sm">
+            <h4 class="display-font mb-4">Recent Transactions</h4>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="bg-light">
+                        <tr class="small text-uppercase letter-spacing-1">
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Status</th>
+                            <th>Amount</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#ORD-7342</td>
+                            <td>John Doe</td>
+                            <td><span class="badge bg-success-subtle text-success px-3 py-2 rounded-0">Delivered</span>
+                            </td>
+                            <td class="fw-bold">₹299.00</td>
+                            <td><button class="btn btn-sm btn-outline-dark rounded-0">View</button></td>
+                        </tr>
+                        <tr>
+                            <td>#ORD-7343</td>
+                            <td>Jane Smith</td>
+                            <td><span class="badge bg-warning-subtle text-warning px-3 py-2 rounded-0">Processing</span>
+                            </td>
+                            <td class="fw-bold">₹150.00</td>
+                            <td><button class="btn btn-sm btn-outline-dark rounded-0">View</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bootstrap JS -->
+    <script src="../js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clothify | Create Account</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#c9a96e;--gold-light:#e8d5b0;--dark:#0d0d0d;--dark-2:#1a1a1a;--dark-3:#242424;--white:#fff}
+body{font-family:'Montserrat',sans-serif;background:var(--dark-2);color:var(--white);min-height:100vh;display:flex;align-items:center;justify-content:center;overflow-x:hidden;position:relative}
+
+/* BG grid */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(201,169,110,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,169,110,.04) 1px,transparent 1px);
+  background-size:60px 60px;pointer-events:none;z-index:0;
+}
+body::after{
+  content:'';position:fixed;inset:0;
+  background:radial-gradient(ellipse 70% 60% at 50% 50%,rgba(201,169,110,.05) 0%,transparent 70%);
+  pointer-events:none;z-index:0;
+}
+
+.register-wrap{
+  position:relative;z-index:1;width:100%;max-width:960px;
+  display:grid;grid-template-columns:1fr 1.1fr;
+  border:1px solid rgba(201,169,110,.12);
+  animation:wrapIn .8s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes wrapIn{from{opacity:0;transform:translateY(30px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+
+/* LEFT SIDE INFO */
+.reg-left{
+  background:linear-gradient(160deg,var(--dark-3),var(--dark));
+  padding:64px 48px;display:flex;flex-direction:column;justify-content:space-between;
+  border-right:1px solid rgba(201,169,110,.08);
+  position:relative;overflow:hidden;
+}
+.reg-left::before{
+  content:'';position:absolute;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(201,169,110,.08),transparent 70%);
+  bottom:-80px;left:-80px;pointer-events:none;
+}
+.brand-logo{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;letter-spacing:8px;color:var(--white);text-decoration:none}
+.brand-logo span{color:var(--gold)}
+.reg-headline{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:300;line-height:1;margin-top:64px}
+.reg-headline em{color:var(--gold);font-style:italic;display:block}
+.reg-desc{font-size:12px;color:rgba(255,255,255,.35);letter-spacing:.5px;line-height:2;margin-top:16px}
+.benefits{list-style:none;margin-top:32px}
+.benefits li{display:flex;align-items:flex-start;gap:12px;margin-bottom:16px;font-size:12px;color:rgba(255,255,255,.45);letter-spacing:.5px;line-height:1.6}
+.benefits li::before{content:'✦';color:var(--gold);font-size:9px;margin-top:2px;flex-shrink:0}
+.reg-already{font-size:11px;color:rgba(255,255,255,.3)}
+.reg-already a{color:var(--gold);text-decoration:none;margin-left:6px}
+
+/* RIGHT SIDE FORM */
+.reg-right{background:var(--dark-2);padding:52px 48px}
+.auth-eyebrow{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.auth-eyebrow::before{content:'';width:24px;height:1px;background:var(--gold)}
+.auth-title{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;margin-bottom:6px}
+.auth-sub{font-size:11px;color:rgba(255,255,255,.3);letter-spacing:.5px;margin-bottom:32px;line-height:1.8}
+
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.form-group{margin-bottom:22px;position:relative}
+.form-label{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:8px;display:block;transition:color .3s}
+.form-group:focus-within .form-label{color:var(--gold)}
+.form-input{
+  width:100%;background:transparent;
+  border:none;border-bottom:1px solid rgba(255,255,255,.1);
+  padding:12px 0;font-size:13px;color:var(--white);
+  font-family:'Montserrat',sans-serif;outline:none;transition:all .3s;letter-spacing:.5px;
+}
+.form-input:focus{border-bottom-color:var(--gold)}
+.form-input::placeholder{color:rgba(255,255,255,.15);font-size:12px}
+
+/* Password strength */
+.pw-strength{margin-top:8px;display:flex;gap:4px}
+.pw-bar{height:2px;flex:1;background:rgba(255,255,255,.1);border-radius:2px;transition:background .4s}
+.pw-bar.weak{background:#e05252}
+.pw-bar.fair{background:#e0a052}
+.pw-bar.strong{background:#52c67a}
+.pw-bar.very-strong{background:var(--gold)}
+.pw-label{font-size:9px;letter-spacing:2px;color:rgba(255,255,255,.3);margin-top:6px;text-transform:uppercase}
+
+.terms-wrap{display:flex;align-items:flex-start;gap:10px;margin-bottom:28px;cursor:pointer}
+.terms-box{width:16px;height:16px;border:1px solid rgba(201,169,110,.3);flex-shrink:0;margin-top:2px;position:relative;transition:border-color .3s;cursor:pointer}
+.terms-box.checked{border-color:var(--gold);background:rgba(201,169,110,.1)}
+.terms-box.checked::after{content:'✓';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:var(--gold);font-size:10px}
+.terms-text{font-size:11px;color:rgba(255,255,255,.3);line-height:1.7;letter-spacing:.3px}
+.terms-text a{color:var(--gold);text-decoration:none}
+
+.btn-submit{
+  width:100%;background:var(--gold);color:var(--dark);border:none;
+  padding:15px;font-size:11px;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;font-family:'Montserrat',sans-serif;
+  cursor:pointer;position:relative;overflow:hidden;transition:all .4s;
+  clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);
+}
+.btn-submit::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:rgba(255,255,255,.2);transform:skewX(-20deg);transition:left .5s}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(201,169,110,.3)}
+.btn-submit:hover::before{left:120%}
+
+.form-error{background:rgba(220,60,60,.1);border:1px solid rgba(220,60,60,.3);color:#ff7070;font-size:11px;padding:12px 16px;letter-spacing:.5px;margin-bottom:16px;display:none;animation:shake .4s}
+.form-success{background:rgba(201,169,110,.1);border:1px solid rgba(201,169,110,.3);color:var(--gold);font-size:11px;padding:12px 16px;letter-spacing:.5px;margin-bottom:16px;display:none}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+@media(max-width:768px){
+  .register-wrap{grid-template-columns:1fr;max-width:480px}
+  .reg-left{padding:40px 32px;display:none}
+  .reg-right{padding:40px 32px}
+  .form-row-2{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="register-wrap">
+  <!-- LEFT -->
+  <div class="reg-left">
+    <a class="brand-logo" href="index.html">CLOTH<span>I</span>FY</a>
+    <div>
+      <h2 class="reg-headline">Join the<br><em>Inner Circle</em></h2>
+      <p class="reg-desc">Become a member of an exclusive community of fashion connoisseurs.</p>
+      <ul class="benefits">
+        <li>Early access to limited edition drops and private collections</li>
+        <li>Complimentary express shipping on every order</li>
+        <li>Personal style concierge and atelier consultations</li>
+        <li>Invitations to exclusive member events and runway previews</li>
+      </ul>
+    </div>
+    <p class="reg-already">Already a member?<a href="login.html">Sign In</a></p>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="reg-right">
+    <div class="auth-eyebrow">New Member</div>
+    <h2 class="auth-title">Create Account</h2>
+    <p class="auth-sub">Fill in your details to join the Clothify circle</p>
+
+    <div class="form-error" id="formError"></div>
+    <div class="form-success" id="formSuccess">Account created! Redirecting to login...</div>
+
+    <div class="form-row-2">
+      <div class="form-group">
+        <label class="form-label">First Name</label>
+        <input class="form-input" id="fname" type="text" placeholder="Arjun">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Last Name</label>
+        <input class="form-input" id="lname" type="text" placeholder="Sharma">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Email Address</label>
+      <input class="form-input" id="email" type="email" placeholder="arjun@email.com">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Username</label>
+      <input class="form-input" id="username" type="text" placeholder="arjun_sharma">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Password</label>
+      <input class="form-input" id="password" type="password" placeholder="••••••••" oninput="checkStrength(this.value)">
+      <div class="pw-strength"><div class="pw-bar" id="b1"></div><div class="pw-bar" id="b2"></div><div class="pw-bar" id="b3"></div><div class="pw-bar" id="b4"></div></div>
+      <div class="pw-label" id="pwLabel">Enter password</div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Confirm Password</label>
+      <input class="form-input" id="confirm" type="password" placeholder="••••••••">
+    </div>
+
+    <label class="terms-wrap">
+      <div class="terms-box" id="termsBox" onclick="this.classList.toggle('checked')"></div>
+      <span class="terms-text">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a> of Clothify. I understand I will receive exclusive member communications.</span>
+    </label>
+
+    <button class="btn-submit" onclick="handleRegister()">Create Account</button>
+  </div>
+</div>
+
+<script>
+function checkStrength(val){
+  const bars=[document.getElementById('b1'),document.getElementById('b2'),document.getElementById('b3'),document.getElementById('b4')];
+  const lbl=document.getElementById('pwLabel');
+  bars.forEach(b=>{b.className='pw-bar'});
+  let score=0;
+  if(val.length>=6)score++;
+  if(val.length>=10)score++;
+  if(/[A-Z]/.test(val)&&/[0-9]/.test(val))score++;
+  if(/[^A-Za-z0-9]/.test(val))score++;
+  const classes=['weak','fair','strong','very-strong'];
+  const labels=['Weak','Fair','Strong','Very Strong'];
+  for(let i=0;i<score;i++)bars[i].classList.add(classes[score-1]);
+  lbl.textContent=score>0?labels[score-1]:'Enter password';
+}
+
+function handleRegister(){
+  const err=document.getElementById('formError');
+  const succ=document.getElementById('formSuccess');
+  err.style.display='none';
+  const fields={fname:document.getElementById('fname').value.trim(),lname:document.getElementById('lname').value.trim(),email:document.getElementById('email').value.trim(),username:document.getElementById('username').value.trim(),password:document.getElementById('password').value,confirm:document.getElementById('confirm').value};
+  if(!fields.fname||!fields.lname||!fields.email||!fields.username||!fields.password){err.textContent='Please fill in all required fields.';err.style.display='block';return}
+  if(fields.password!==fields.confirm){err.textContent='Passwords do not match. Please try again.';err.style.display='block';return}
+  if(fields.password.length<6){err.textContent='Password must be at least 6 characters.';err.style.display='block';return}
+  if(!document.getElementById('termsBox').classList.contains('checked')){err.textContent='Please accept the Terms of Service.';err.style.display='block';return}
+  succ.style.display='block';
+  setTimeout(()=>window.location.href='login.html',2000);
+}
+</script>
+</body>
+</html>
